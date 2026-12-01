@@ -302,9 +302,12 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   let showSincePurchase = true;
   let performanceRequest = 0;
 
+  function marketToday(): string {
+    return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Kolkata' });
+  }
+
   function shiftDate(value: string, range: string): string {
     const date = new Date(`${value}T00:00:00Z`);
-    if (range === '1d') date.setUTCDate(date.getUTCDate() - 1);
     if (range === '1w') date.setUTCDate(date.getUTCDate() - 7);
     if (range === '1m') date.setUTCMonth(date.getUTCMonth() - 1);
     if (range === '3m') date.setUTCMonth(date.getUTCMonth() - 3);
@@ -330,10 +333,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
       firstTradeDate = data.firstTradeDate;
       performanceFrom.min = firstTradeDate;
       performanceTo.min = firstTradeDate;
-      performanceFrom.max = data.latestAvailableDate;
-      performanceTo.max = data.latestAvailableDate;
-      if (performanceFrom.value < firstTradeDate) performanceFrom.value = data.actualRange.from;
-      if (performanceTo.value > data.latestAvailableDate) performanceTo.value = data.actualRange.to;
+      if (from < firstTradeDate && performanceFrom.value === from) performanceFrom.value = data.actualRange.from;
       selectedHoldingMovements = new Map(
         (data.holdingMovements || []).map((holding: any) => [holding.symbol, holding.returnPct])
       );
@@ -364,8 +364,8 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
         ${warnings}`;
 
       const pageUrl = new URL(window.location.href);
-      pageUrl.searchParams.set('from', performanceFrom.value);
-      pageUrl.searchParams.set('to', performanceTo.value);
+      pageUrl.searchParams.set('from', from < firstTradeDate ? data.actualRange.from : from);
+      pageUrl.searchParams.set('to', to);
       window.history.replaceState({}, '', pageUrl);
     } catch (error) {
       if (requestId !== performanceRequest) return;
@@ -416,13 +416,14 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
     }
     showSincePurchase = false;
     performanceForm.hidden = true;
-    performanceTo.value = performanceAsOf;
-    performanceFrom.value = shiftDate(performanceAsOf, range);
+    performanceTo.value = range === '1d' ? marketToday() : performanceAsOf;
+    performanceFrom.value = range === '1d' ? performanceTo.value : shiftDate(performanceAsOf, range);
     loadPerformance(performanceFrom.value, performanceTo.value);
   }));
 
   function initializePerformance(asOfDate: string) {
     performanceAsOf = asOfDate;
+    performanceFrom.max = performanceTo.max = marketToday();
     const pageParams = new URLSearchParams(window.location.search);
     if (pageParams.has('from') || pageParams.has('to')) {
       showSincePurchase = false;

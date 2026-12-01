@@ -28,9 +28,9 @@ function fixture() {
   } } };
   return {
     sqlite,
-    async get(path) {
+    async get(path, expectedStatus = 200) {
       const response = await worker.fetch(new Request(`https://example.test${path}`), env);
-      assert.equal(response.status, 200);
+      assert.equal(response.status, expectedStatus);
       return response.json();
     },
   };
@@ -67,5 +67,30 @@ test('performance API does not substitute a stale index close for a missing date
     const data = await f.get('/api/portfolio/performance?from=2026-10-01&to=2026-10-09');
     assert.equal(data.benchmarks[0].returnPct, null);
     assert.ok(data.warnings.some((warning) => warning.includes('Missing Nifty 50')));
+  } finally { f.sqlite.close(); }
+});
+
+test('one-day performance uses consecutive stored closes even when the end close is pending', async () => {
+  const f = fixture();
+  try {
+    f.sqlite.exec(`INSERT INTO price_history
+      SELECT symbol, kind, '2026-10-12', open, high, low, close * 1.02, volume
+      FROM price_history WHERE price_date = '2026-10-09'`);
+    for (const day of ['2026-10-12', '2026-10-13']) {
+      const data = await f.get(`/api/portfolio/performance?from=${day}&to=${day}`);
+      assert.deepEqual(data.requestedRange, { from: day, to: day });
+      assert.deepEqual(data.actualRange, { from: '2026-10-09', to: '2026-10-12' });
+      assert.equal(data.portfolioReturnPct, 2);
+      assert.deepEqual(data.holdingMovements, [{ symbol: 'ABC', returnPct: 2 }]);
+      assert.deepEqual(data.benchmarks.map((index) => index.returnPct), [2, 2, 2]);
+    }
+  } finally { f.sqlite.close(); }
+});
+
+test('one-day performance reports when only one portfolio close exists', async () => {
+  const f = fixture();
+  try {
+    const data = await f.get('/api/portfolio/performance?from=2026-10-01&to=2026-10-01', 422);
+    assert.match(data.error, /two trading closes/);
   } finally { f.sqlite.close(); }
 });

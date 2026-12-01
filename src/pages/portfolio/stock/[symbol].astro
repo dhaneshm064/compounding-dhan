@@ -116,11 +116,6 @@ const approvedThesis = [...thesisCards]
     border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); padding: 0.5rem;
   }
   .chart-wrapper.maximized .chart-container { height: 100%; }
-  .chart-line-label {
-    position: absolute; left: 0.4rem; z-index: 15; transform: translateY(-50%);
-    font-size: 0.68rem; font-weight: 800; background: var(--paper); padding: 0 0.3rem;
-    border-radius: 4px; pointer-events: none;
-  }
   .stock-page h1 { margin-bottom: 0.25rem; }
   .thesis-card { margin: 1rem 0 1.75rem; padding: 1.15rem 1.25rem; background: var(--mint); border: 2px solid var(--leaf); border-radius: var(--radius); }
   .thesis-card h2 { margin: .15rem 0 0; font-size: 1.25rem; }
@@ -205,7 +200,7 @@ const approvedThesis = [...thesisCards]
 </style>
 
 <script>
-  import { createChart, CandlestickSeries, HistogramSeries, LineSeries } from 'lightweight-charts';
+  import { createChart, CandlestickSeries, HistogramSeries, LineSeries, type IPrimitivePaneRenderer } from 'lightweight-charts';
 
   const API_URL = import.meta.env.PUBLIC_API_URL || 'http://localhost:8787';
   const { symbol } = JSON.parse(document.querySelector('#symbol-data')?.textContent || '{}');
@@ -436,11 +431,10 @@ const approvedThesis = [...thesisCards]
     });
     // Leave the bottom ~22% of the pane clear for the volume histogram below.
     series.priceScale().applyOptions({ scaleMargins: { top: 0.08, bottom: 0.22 } });
-    series.setData(
-      prices
-        .filter((p) => p.open != null && p.high != null && p.low != null)
-        .map((p) => ({ time: p.date, open: p.open, high: p.high, low: p.low, close: p.close }))
-    );
+    const candles = prices
+      .filter((p) => p.open != null && p.high != null && p.low != null && Number.isFinite(p.close))
+      .map((p) => ({ time: p.date, open: p.open, high: p.high, low: p.low, close: p.close }));
+    series.setData(candles);
 
     // Volume bars pinned to the bottom of the same pane, own price scale (an
     // overlay, not the shared right-hand price axis) so it never fights candle scaling.
@@ -468,47 +462,115 @@ const approvedThesis = [...thesisCards]
     });
     dma200LineSeries.setData(dma200Series);
 
-    // Support (floor) below current price, resistance (ceiling) above, and where
-    // you actually bought in — drawn as horizontal reference lines. lightweight-charts'
-    // built-in `title` only shows up combined with the axis badge (not as a separate
-    // on-pane label in this version), so labels are custom-positioned DOM elements
-    // pinned to the left edge, at the exact pixel Y the library reports for that price —
-    // see updateLabelPositions() below, always visible, no hover needed.
-    // S1/R1 = nearest to current price, S2/R2 next, etc. (both arrays already sorted that way).
-    const priceLevels: { price: number; label: string; color: string }[] = [];
+    const labels: { price: number; text: string; ink: string; background: string }[] = [];
+    const latestClose = candles.at(-1)?.close;
+    const position = avgBuyPrice != null && Number.isFinite(avgBuyPrice) && avgBuyPrice > 0 && latestClose != null
+      ? { buy: avgBuyPrice, close: latestClose, returnPct: ((latestClose - avgBuyPrice) / avgBuyPrice) * 100 }
+      : null;
+    if (position) {
+      series.createPriceLine({ price: position.buy, color: '#F59E0B', lineWidth: 2, lineStyle: 0, axisLabelVisible: false });
+    }
     support.forEach((price, i) => {
       series.createPriceLine({ price, color: '#16A34A', lineWidth: 1, lineStyle: 2, axisLabelVisible: false });
-      priceLevels.push({ price, label: `S${i + 1}`, color: '#16A34A' });
+      labels.push({ price, text: `S${i + 1}`, ink: '#10572A', background: '#DEF4E4' });
     });
     resistance.forEach((price, i) => {
       series.createPriceLine({ price, color: '#FB5E5E', lineWidth: 1, lineStyle: 2, axisLabelVisible: false });
-      priceLevels.push({ price, label: `R${i + 1}`, color: '#FB5E5E' });
+      labels.push({ price, text: `R${i + 1}`, ink: '#862A2A', background: '#FFE1E1' });
     });
-    if (avgBuyPrice != null) {
-      series.createPriceLine({ price: avgBuyPrice, color: '#F59E0B', lineWidth: 2, lineStyle: 0, axisLabelVisible: false });
-      priceLevels.push({ price: avgBuyPrice, label: 'Avg buy', color: '#F59E0B' });
-    }
 
-    const labelEls = priceLevels.map((l) => {
-      const el = document.createElement('div');
-      el.className = 'chart-line-label';
-      el.style.color = l.color;
-      el.textContent = l.label;
-      container.appendChild(el);
-      return { el, price: l.price };
+    const renderer: IPrimitivePaneRenderer = {
+      draw(target) {
+        target.useMediaCoordinateSpace(({ context, mediaSize }) => {
+          const arrowX = mediaSize.width - 9;
+          const right = arrowX - 16;
+          const labelHeight = 20;
+          if (right <= 20 || mediaSize.height < labelHeight) return;
+          context.font = '600 12px system-ui, sans-serif';
+          context.textBaseline = 'middle';
+          context.textAlign = 'right';
+          const occupied: number[] = [];
+          function drawLabel(y: number, text: string, ink: string, background: string, anchorX: number) {
+            if (y < 0 || y >= mediaSize.height) return;
+            const ideal = Math.max(0, Math.min(y - labelHeight / 2, mediaSize.height - labelHeight));
+            // Nearby levels share the right margin. Use the nearest free row
+            // and connect a displaced label back to its exact price.
+            const gap = labelHeight + 2;
+            const top = [ideal, ...occupied.flatMap(t => [t - gap, t + gap])]
+              .filter(t => t >= 0 && t + labelHeight <= mediaSize.height && occupied.every(other => Math.abs(t - other) >= gap))
+              .sort((a, b) => Math.abs(a - ideal) - Math.abs(b - ideal))[0];
+            if (top == null) return;
+            occupied.push(top);
+            const center = top + labelHeight / 2;
+            if (Math.abs(center - y) > 1) {
+              context.beginPath();
+              context.moveTo(right, center);
+              context.lineTo(anchorX, y);
+              context.strokeStyle = ink;
+              context.lineWidth = 1;
+              context.stroke();
+            }
+            const width = Math.min(context.measureText(text).width + 12, right - 4);
+            context.fillStyle = background;
+            context.fillRect(right - width, top, width, labelHeight);
+            context.fillStyle = ink;
+            context.fillText(text, right - 6, center, width - 12);
+          }
+
+          if (position) {
+            const buyY = series.priceToCoordinate(position.buy);
+            const closeY = series.priceToCoordinate(position.close);
+            if (buyY != null && closeY != null) {
+              drawLabel(buyY, `Avg buy ${fmtPrice(position.buy)}`, '#523000', '#FFE6B5', arrowX);
+              const direction = Math.sign(closeY - buyY);
+              const gain = position.returnPct > 0;
+              const ink = direction === 0 ? '#36453A' : gain ? '#10572A' : '#862A2A';
+              const background = direction === 0 ? '#E6ECE6' : gain ? '#DEF4E4' : '#FFE1E1';
+              context.beginPath();
+              context.strokeStyle = background;
+              context.fillStyle = ink;
+              if (direction === 0) {
+                context.arc(arrowX, closeY, 3, 0, 2 * Math.PI);
+                context.fill();
+                context.lineWidth = 1;
+                context.stroke();
+              } else {
+                context.moveTo(arrowX - 4, buyY);
+                context.lineTo(arrowX + 4, buyY);
+                context.moveTo(arrowX, buyY);
+                context.lineTo(arrowX, closeY);
+                const head = Math.min(6, Math.abs(closeY - buyY));
+                context.moveTo(arrowX - 4, closeY - direction * head);
+                context.lineTo(arrowX, closeY);
+                context.lineTo(arrowX + 4, closeY - direction * head);
+                context.lineWidth = 4;
+                context.stroke();
+                context.lineWidth = 2;
+                context.strokeStyle = ink;
+                context.stroke();
+              }
+              const visibleTop = Math.max(0, Math.min(buyY, closeY));
+              const visibleBottom = Math.min(mediaSize.height - 1, Math.max(buyY, closeY));
+              if (visibleTop <= visibleBottom) {
+                const text = position.returnPct === 0 ? '0.00%' : fmtPct(position.returnPct);
+                drawLabel((visibleTop + visibleBottom) / 2, text, ink, background, arrowX);
+              }
+            }
+          }
+          for (const label of labels) {
+            const y = series.priceToCoordinate(label.price);
+            if (y != null) drawLabel(y, label.text, label.ink, label.background, right + 7);
+          }
+        });
+      },
+    };
+    const views = [{ zOrder: () => 'top' as const, renderer: () => renderer }];
+    series.attachPrimitive({
+      paneViews: () => views,
+      autoscaleInfo: () => position
+        ? { priceRange: { minValue: Math.min(position.buy, position.close), maxValue: Math.max(position.buy, position.close) } }
+        : null,
     });
-    function updateLabelPositions() {
-      for (const { el, price } of labelEls) {
-        const y = series.priceToCoordinate(price);
-        if (y == null) {
-          el.style.display = 'none';
-          continue;
-        }
-        el.style.display = 'block';
-        el.style.top = `${y}px`;
-      }
-    }
-    chart.timeScale().subscribeVisibleLogicalRangeChange(updateLabelPositions);
 
     // All loaded history stays in the series (needed for DMA200/golden-cross/volume
     // profile) — only the *default view* is the last year; scroll/zoom out for the rest.
@@ -522,11 +584,9 @@ const approvedThesis = [...thesisCards]
       from: Math.max(0, lastLogicalIndex - visibleTradingDays + 1),
       to: lastLogicalIndex + trailingGapBars,
     });
-    updateLabelPositions();
 
     new ResizeObserver(() => {
       chart.applyOptions({ width: container.clientWidth, height: container.clientHeight });
-      updateLabelPositions();
     }).observe(container);
   }
 

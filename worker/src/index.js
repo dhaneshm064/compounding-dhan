@@ -536,10 +536,19 @@ async function getPerformance(url, env, cors) {
   const benchmarkDates = benchmarkPrices.map((row) => row.price_date);
   const latestAvailable = benchmarkDates[benchmarkDates.length - 1];
   const effectiveFrom = requestedFrom < firstTrade.date ? firstTrade.date : requestedFrom;
-  const actualTo = [...benchmarkDates].reverse().find((date) => date <= requestedTo);
-  const actualFrom = effectiveFrom === firstTrade.date
-    ? benchmarkDates.find((date) => date >= effectiveFrom && date <= actualTo)
-    : [...benchmarkDates].reverse().find((date) => date <= effectiveFrom);
+  const actualTo = latestAvailable;
+  let actualFrom;
+  if (requestedFrom === requestedTo && actualTo >= firstTrade.date) {
+    // A single date requests the latest trading session through that date.
+    actualFrom = benchmarkDates.at(-2);
+    if (!actualFrom || actualFrom < firstTrade.date) {
+      return json({ error: 'A one-day return needs two trading closes since the first portfolio trade.', firstTradeDate: firstTrade.date, latestAvailableDate: latestAvailable }, 422, cors);
+    }
+  } else {
+    actualFrom = effectiveFrom === firstTrade.date
+      ? benchmarkDates.find((date) => date >= effectiveFrom && date <= actualTo)
+      : [...benchmarkDates].reverse().find((date) => date <= effectiveFrom);
+  }
 
   if (!actualFrom || !actualTo || actualFrom > actualTo) {
     return json({ error: 'No usable trading dates in the selected range', firstTradeDate: firstTrade.date, latestAvailableDate: latestAvailable }, 422, cors);
