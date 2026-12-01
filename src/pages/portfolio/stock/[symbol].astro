@@ -482,6 +482,14 @@ const approvedThesis = [...thesisCards]
     const renderer: IPrimitivePaneRenderer = {
       draw(target) {
         target.useMediaCoordinateSpace(({ context, mediaSize }) => {
+            context.save();
+            context.font = '700 14px system-ui, sans-serif';
+            context.textAlign = 'right';
+            context.textBaseline = 'top';
+            context.fillStyle = '#5C6B5F';
+            context.fillText(symbol, mediaSize.width - 12, 10);
+            context.restore();
+
           const arrowX = mediaSize.width - 9;
           const right = arrowX - 16;
           const labelHeight = 20;
