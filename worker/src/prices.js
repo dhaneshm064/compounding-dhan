@@ -16,6 +16,8 @@ export const TRACKED_STOCKS = {
   HSCL: 'HSCL.NS',
   SHREEREF: 'SHREEREF.BO',
   RATNAVEER: 'RATNAVEER.NS',
+  ADVAIT: 'ADVAIT.NS',
+  MANAKCOAT: 'MANAKCOAT.NS',
 };
 
 const PEER_TICKERS = [...new Set(Object.values(PORTFOLIO_POLICY.approvedPeers).flat().map((peer) => peer.ticker))];
