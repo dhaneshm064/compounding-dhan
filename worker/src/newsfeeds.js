@@ -15,6 +15,8 @@ const COMPANY_SEARCH_NAMES = {
   CNCRD: 'Concord Control Systems',
   HSCL: 'Himadri Speciality Chemical',
   RATNAVEER: 'Ratnaveer Precision Engineering',
+  ADVAIT: 'Advait Energy Transitions',
+  MANAKCOAT: 'Manaksia Coated Metals & Industries',
 };
 
 export async function fetchNews(companyName, { googleEnabled = true } = {}) {
@@ -148,6 +150,8 @@ function isRelevantNews(symbol, title) {
     CNCRD: ['cncrd', 'concord control'],
     HSCL: ['hscl', 'himadri speciality', 'himadri specialty'],
     RATNAVEER: ['ratnaveer', 'ratnaveer precision engineering'],
+    ADVAIT: ['advait energy', 'advait infratech', 'advait'],
+    MANAKCOAT: ['manakcoat', 'manaksia coated metals', 'manaksia coated'],
   }[symbol] || [String(symbol).toLowerCase()];
   return aliases.some((alias) => value.includes(alias));
 }
