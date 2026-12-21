@@ -1,3 +1,5 @@
+import classificationFallbacks from './classification-fallbacks.json' with { type: 'json' };
+import sectorAudit from './sector-audit.json' with { type: 'json' };
 /**
  * Comments + Likes + Portfolio API — a Cloudflare Worker backed by a D1 (SQLite) database.
  *
@@ -706,7 +708,7 @@ async function getFundamentals(url, env, cors) {
   const fundamentalsRow = await env.DB.prepare('SELECT * FROM fundamentals WHERE symbol = ?').bind(symbol).first();
   const fundamentals = fundamentalsRow
     ? {
-        sector: fundamentalsRow.sector,
+        sector: sectorAudit[symbol]?.sector || fundamentalsRow.sector,
         industry: fundamentalsRow.industry,
         marketCap: fundamentalsRow.market_cap,
         marketCapTier: marketCapTier(fundamentalsRow.market_cap),
@@ -1356,7 +1358,7 @@ const MID_CAP_CUTOFF_CR = 33500;
 const SMALL_CAP_CUTOFF_CR = 5000;
 
 function marketCapTier(marketCap) {
-  if (marketCap == null) return null;
+  if (!Number.isFinite(marketCap) || marketCap <= 0) return null;
   const crore = marketCap / 1e7;
   if (crore >= LARGE_CAP_CUTOFF_CR) return 'Large';
   if (crore >= MID_CAP_CUTOFF_CR) return 'Mid';
@@ -1373,23 +1375,27 @@ async function getAllocation(env, cors) {
 
   const bySector = new Map();
   const byCapTier = new Map();
+  const classificationFallbackSymbols = [];
 
   for (const h of holdings) {
     if (h.latestPrice == null || totalMarketValue <= 0) continue;
     const weightPct = ((h.netQty * h.latestPrice) / totalMarketValue) * 100;
     const f = fundamentalsBySymbol.get(h.symbol);
 
-    const sector = f?.sector || 'Unknown';
+    const fallback = classificationFallbacks[h.symbol];
+    const sector = sectorAudit[h.symbol]?.sector || f?.sector || fallback?.sector || 'Unknown';
     bySector.set(sector, (bySector.get(sector) || 0) + weightPct);
 
-    const tier = f ? marketCapTier(f.market_cap) || 'Unknown' : 'Unknown';
+    const liveTier = marketCapTier(f?.market_cap);
+    const tier = liveTier || (fallback ? marketCapTier(fallback.marketCap) : null) || 'Unknown';
+    if (fallback && (!f?.sector || !liveTier || f?.market_cap === fallback.marketCap)) classificationFallbackSymbols.push({ symbol: h.symbol, asOf: fallback.asOf });
     byCapTier.set(tier, (byCapTier.get(tier) || 0) + weightPct);
   }
 
   const toSortedArray = (map) =>
     [...map.entries()].map(([name, weightPct]) => ({ name, weightPct: round2(weightPct) })).sort((a, b) => b.weightPct - a.weightPct);
 
-  return json({ bySector: toSortedArray(bySector), byCapTier: toSortedArray(byCapTier) }, 200, { ...cors, 'Cache-Control': 'public, max-age=900, stale-while-revalidate=300' });
+  return json({ bySector: toSortedArray(bySector), byCapTier: toSortedArray(byCapTier), classificationFallbacks: classificationFallbackSymbols }, 200, { ...cors, 'Cache-Control': 'public, max-age=900, stale-while-revalidate=300' });
 }
 
 async function postTrades(request, env, cors) {

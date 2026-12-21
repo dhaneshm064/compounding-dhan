@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { activeTheses } from '../../lib/theses';
+import classificationFallbacks from '../../../worker/src/classification-fallbacks.json';
+import sectorAudit from '../../../worker/src/sector-audit.json';
 
 // Build-time map of each holding's live thesis, linked from its card to the
 // thesis page under My Journey. A new thesis card links on the next site build.
@@ -9,572 +11,647 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
 );
 ---
 
-<Base title="Portfolio · Compounding Dhan" description="Live returns and benchmarks. No amounts shown, just the journey.">
+<Base title="Portfolio · Compounding Dhan" description="Track the Compounding Dhan portfolio, returns, benchmarks and allocation. Position amounts stay private.">
   <section class="portfolio">
-    <div class="portfolio-heading">
-      <h1>Portfolio</h1>
-    </div>
-    <p class="hint">A 12 to 18 month experiment to see how much this can actually generate.</p>
-    <p class="hint">Real holdings, real returns. Position sizes stay private: everything here is a percentage.</p>
-
-    <p class="hint">The badges below show position size, not performance: every new stock starts as a small Starter and only grows to Standard or High-conviction once its thesis is actually confirmed. Building toward ~15 positions over that same 12-18 months, not all at once.</p>
+    <header class="portfolio-heading">
+      <div>
+        <h1>Portfolio</h1>
+        <p class="portfolio-subtitle">A 12–18 month investing experiment, tracked in public.</p>
+      </div>
+      <div class="portfolio-actions">
+        <a href="/portfolio/analyze/" class="action-link">Analyze <span aria-hidden="true">↗</span></a>
+        <a href="/portfolio/reports/" class="action-link">Monthly reports <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
 
     <section class="since-inception" aria-labelledby="since-inception-heading">
-      <h2 id="since-inception-heading">Since inception</h2>
-      <div id="kpis">
-        <p class="loading">Loading overall returns…</p>
-      </div>
+      <div class="section-heading"><h2 id="since-inception-heading">Portfolio overview</h2><span id="portfolio-asof" class="asof"></span></div>
+      <div id="kpis" aria-live="polite"><p class="loading">Loading portfolio…</p></div>
     </section>
 
-    <section class="performance-section" aria-labelledby="period-heading">
-      <div class="movement-controls">
-        <div><p class="period-eyebrow">The same dates. A clearer comparison.</p><h2 id="period-heading">Performance over time</h2><p class="performance-intro">See how your portfolio and the market moved.</p></div>
-
-      </div>
-      <div class="performance-presets" role="group" aria-label="Performance period">
-        <button type="button" class="performance-preset active" data-range="since-purchase">Since purchase</button>
-        <button type="button" class="performance-preset" data-range="1d">1D</button>
-        <button type="button" class="performance-preset" data-range="1w">1W</button>
-        <button type="button" class="performance-preset" data-range="1m">1M</button>
-        <button type="button" class="performance-preset" data-range="3m">3M</button>
-        <button type="button" class="performance-preset" data-range="ytd">YTD</button>
-        <button type="button" class="performance-preset" data-range="custom">Custom</button>
+    <section class="performance-section panel" aria-labelledby="period-heading">
+      <div class="performance-header">
+        <div><h2 id="period-heading">Performance vs market</h2><p class="section-note">Compare returns over the same trading dates.</p></div>
+        <div class="performance-presets" role="group" aria-label="Performance period">
+          <button type="button" class="performance-preset" data-range="since-inception" aria-pressed="false">All</button>
+          <button type="button" class="performance-preset" data-range="1d" aria-pressed="false">1D</button>
+          <button type="button" class="performance-preset" data-range="1w" aria-pressed="false">1W</button>
+          <button type="button" class="performance-preset active" data-range="1m" aria-pressed="true">1M</button>
+          <button type="button" class="performance-preset" data-range="3m" aria-pressed="false">3M</button>
+          <button type="button" class="performance-preset" data-range="6m" aria-pressed="false">6M</button>
+          <button type="button" class="performance-preset" data-range="ytd" aria-pressed="false">YTD</button>
+          <button type="button" class="performance-preset" data-range="custom" aria-pressed="false">Custom</button>
+        </div>
       </div>
       <form id="performance-form" class="performance-form" hidden>
         <label>From <input id="performance-from" type="date" required /></label>
         <label>To <input id="performance-to" type="date" required /></label>
-        <button type="submit">Calculate</button>
+        <button type="submit">Apply</button>
       </form>
-      <div id="performance-result" aria-live="polite">
-        <p class="performance-range">Each holding is measured from its own purchase history.</p>
-      </div>
+      <div id="performance-result" aria-live="polite"><p class="loading">Loading benchmark comparison…</p></div>
     </section>
-    <div class="holdings-heading"><h2>Holdings</h2>        <label class="holding-sort">Sort
-          <select id="holding-sort">
-            <option value="return-desc" selected>Return: high to low</option>
-            <option value="return-asc">Return: low to high</option>
-            <option value="symbol">Company: A–Z</option>
-          </select>
-        </label></div>
-    <div class="tier-legend">
-      <span class="legend-item"><span class="legend-dot tier-dot-starter"></span>Starter</span>
-      <span class="legend-item"><span class="legend-dot tier-dot-standard"></span>Standard</span>
-      <span class="legend-item"><span class="legend-dot tier-dot-high-conviction"></span>High-conviction</span>
-    </div>
 
-    <div id="holdings" class="holdings-table-wrap" aria-live="polite">
-      <p class="loading">Loading holdings…</p>
-    </div>
+    <section class="holdings-section" aria-labelledby="holdings-heading">
+      <div class="section-heading holdings-heading">
+        <div><h2 id="holdings-heading">Holdings <span id="holding-count" class="count"></span></h2><p id="holding-context" class="section-note">Current holdings, with returns since purchase.</p></div>
+        <div class="holdings-controls">
+          <label class="holding-sort"><span>Sort by</span>
+            <select id="holding-sort">
+              <option value="return-desc" selected>Since purchase: high to low</option>
+              <option value="return-asc">Since purchase: low to high</option>
+              <option value="period-desc">Period: high to low</option>
+              <option value="weight-desc">Weight: high to low</option>
+              <option value="symbol">Company: A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="holdings" class="holdings-table-wrap panel" aria-live="polite" tabindex="0" aria-label="Holdings table"><p class="loading">Loading holdings…</p></div>
+      <details class="tier-explanation">
+        <summary>How position sizes work</summary>
+        <p>Starter, Standard and High-conviction indicate position size, not performance. Every new holding starts small; its position grows as the thesis is confirmed. The portfolio is being built toward approximately 15 holdings. Share quantities and invested amounts remain private.</p>
+      </details>
+    </section>
 
-    <div id="allocation"></div>
+    <section id="allocation" aria-label="Portfolio allocation"></section>
 
-    <h2>Analyze</h2>
-    <p class="hint">For each holding: did it touch an all-time high this month (and if not, how far off and how long ago), is profit at a recent high, and is it beating Nifty 500 and its sector.</p>
-    <a href="/portfolio/analyze/" class="analyze-btn">Analyze portfolio →</a>
-
-    <h2 class="reports-heading">Monthly reports</h2>
-    <p class="hint">Portfolio performance, important developments, governance review points and linked evidence for each calendar month.</p>
-    <a href="/portfolio/reports/" class="analyze-btn">View monthly reports →</a>
-
+    <section class="research-links" aria-label="Portfolio research">
+      <a href="/portfolio/analyze/" class="panel research-link"><div><h2>Portfolio analysis</h2><p>All-time highs, profit momentum and performance against the market and sectors.</p></div><span aria-hidden="true">↗</span></a>
+      <a href="/portfolio/reports/" class="panel research-link"><div><h2>Monthly reports</h2><p>Performance, business developments, governance and linked evidence.</p></div><span aria-hidden="true">↗</span></a>
+    </section>
+    <p class="portfolio-disclaimer">Personal investing journal. Not investment advice. Share prices and returns are as of the available market close; past performance does not guarantee future results.</p>
   </section>
 
   <script type="application/json" id="thesis-map" set:html={JSON.stringify(thesisBySymbol)} />
+  <script type="application/json" id="classification-map" set:html={JSON.stringify(classificationFallbacks)} />
+  <script type="application/json" id="sector-audit-map" set:html={JSON.stringify(sectorAudit)} />
 </Base>
 
 <style is:global>
-  .portfolio-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; }
-  .portfolio-heading h1 { margin: 0; }
-  .portfolio { padding: 2rem 0 4rem; }
-  .hint { color: var(--muted); margin-bottom: 1.5rem; }
-  .loading { color: var(--muted); }
+  /* Only this page uses the wider research-dashboard layout. */
+  body:has(.portfolio) { background-image: none; }
+  body:has(.portfolio) .site-header .container,
+  main:has(> .container > .portfolio) > .container { max-width: 76rem; }
+  main:has(> .container > .portfolio) { padding-top: 2.4rem; }
 
-
-  /* ---- KPI row ---- */
-  .kpi-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0; }
-  .kpi-tile {
-    background: var(--mint); border-radius: var(--radius); padding: 1.25rem 1.5rem;
-    flex: 1 1 12rem;
-  }
-  .kpi-tile.primary { background: linear-gradient(135deg, var(--mint), var(--paper)); border: 2px solid var(--leaf); }
-  .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
-  .kpi-value { font-size: 2.2rem; font-weight: 800; font-family: var(--font-display); line-height: 1; }
-  .kpi-tile.secondary .kpi-value { font-size: 1.6rem; }
-  .kpi-value.positive { color: var(--leaf-deep); }
-  .kpi-value.negative { color: var(--coral); }
-  .kpi-asof { font-size: 0.78rem; color: var(--muted); margin: 0.55rem 0 0; }
-
-  /* ---- Date-range performance ---- */
-  .performance-section {
-    background: linear-gradient(145deg, var(--paper-2), var(--paper)); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.75rem); margin: 0 0 2rem;
-  }
-  .period-eyebrow { color: var(--leaf-deep); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.4rem; }
-  #period-heading { font-family: var(--font-display); font-size: 1.45rem; margin: 0 0 0.4rem; }
-  .period-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.2rem; }
-  .period-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem; }
-  .portfolio-period-card { background: var(--mint); border: 2px solid var(--leaf); }
-  .period-card-label { color: var(--muted); font-size: 0.8rem; font-weight: 700; margin: 0 0 0.8rem; }
-  .portfolio-period-card .period-card-label { color: var(--leaf-deep); }
-  .period-card-value { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin: 0 0 0.6rem; line-height: 1.1; }
-  .period-card-note { color: var(--muted); font-size: 0.72rem; margin: 0; }
-  .holdings-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-  .holdings-heading h2 { margin: 0; }
-  @media (max-width: 760px) { .period-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .period-cards { grid-template-columns: 1fr; } }
-  .movement-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .performance-intro { color: var(--muted); font-size: 0.88rem; margin: 0 0 1rem; }
-  .performance-presets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
-  .performance-preset {
-    border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink);
-    padding: 0.35rem 0.75rem; font: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
-  }
-  .performance-preset:hover { border-color: var(--leaf); }
-  .performance-preset.active { border-color: var(--leaf); background: var(--leaf); color: #fff; }
-  .performance-form { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: end; margin-bottom: 1.15rem; }
-  .performance-form[hidden] { display: none; }
-  .performance-form label { display: grid; gap: 0.25rem; color: var(--muted); font-size: 0.75rem; font-weight: 700; }
-  .performance-form input {
-    min-height: 42px; border: 2px solid var(--line); border-radius: 9px; background: var(--paper);
-    color: var(--ink); padding: 0.45rem 0.6rem; font: inherit; font-size: 0.85rem;
-  }
-  .performance-form button {
-    min-height: 42px; border: 0; border-radius: 9px; background: var(--ink); color: var(--paper);
-    padding: 0.5rem 1rem; font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
-  }
-  .performance-form button:disabled { opacity: 0.55; cursor: wait; }
-  .performance-range { color: var(--muted); font-size: 0.76rem; margin: 0.45rem 0 0; }
-  .performance-warning { background: #fff6e3; color: var(--marigold-deep); border-radius: 8px; padding: 0.55rem 0.7rem; font-size: 0.78rem; margin: 0.65rem 0 0; }
-  .performance-error { color: var(--coral); font-weight: 700; font-size: 0.88rem; }
-  .holding-sort { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
-  .holding-sort select { border: 2px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); padding: 0.4rem 0.55rem; font: inherit; font-size: 0.78rem; }
-  .since-inception { margin: 1.75rem 0 2.5rem; }
-  .since-inception > h2 { margin: 0 0 0.9rem; }
-  @media (max-width: 520px) {
-    .movement-controls { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
-    .performance-form label { flex: 1 1 8rem; }
-    .performance-form input { width: 100%; }
-  }
-
-  /* ---- Holdings ---- */
-  .holdings-table-wrap { overflow-x: auto; margin-bottom: 2.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
-  .holdings-table { width: 100%; min-width: 43rem; border-collapse: collapse; font-size: 0.88rem; }
-  .holdings-table th, .holdings-table td { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
-  .holdings-table tbody tr:last-child td { border-bottom: 0; }
-  .holdings-table th { color: var(--muted); background: var(--paper-2); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; }
-  .holdings-table th:first-child, .holdings-table td:first-child { text-align: left; }
-  .holding-row { cursor: pointer; }
-  .holding-row:hover, .holding-row:focus-visible { background: var(--mint); outline: none; }
-  .holding-row:focus-visible { box-shadow: inset 0 0 0 2px var(--leaf); }
-  .holding-symbol { font-weight: 800; margin-right: 0.45rem; }
-  .tier-badge {
-    font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
-    padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--paper); color: var(--muted);
-    border: 1px solid var(--line);
-  }
-  .tier-badge.tier-standard { color: var(--marigold-deep); border-color: var(--marigold); }
-  .tier-badge.tier-high-conviction { color: var(--leaf-deep); border-color: var(--leaf); }
-  .tier-legend { display: flex; gap: 1.1rem; font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
-  .legend-item { display: flex; align-items: center; gap: 0.35rem; }
-  .legend-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; display: inline-block; border: 2px solid var(--line); }
-  .tier-dot-starter { background: var(--paper); border-color: var(--muted); }
-  .tier-dot-standard { background: var(--paper); border-color: var(--marigold); }
-  .tier-dot-high-conviction { background: var(--paper); border-color: var(--leaf); }
-  .holding-thesis-link { color: var(--leaf-deep); font-size: 0.72rem; font-weight: 600; }
-  .holding-thesis-missing { color: var(--muted); font-size: 0.72rem; }
-  .positive { color: var(--leaf-deep); font-weight: 700; }
-  .negative { color: var(--coral); font-weight: 700; }
-
-  /* ---- Info tooltip ---- */
-  .info-icon {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 0.95rem; height: 0.95rem; border-radius: 50%; flex-shrink: 0;
-    background: var(--line); color: var(--muted); font-size: 0.65rem; font-weight: 800;
-    cursor: help; position: relative; margin-left: 0.3rem; text-transform: none;
-  }
-  .info-icon:hover, .info-icon:focus { background: var(--leaf); color: #fff; outline: none; }
-  .info-icon .tooltip {
-    visibility: hidden; opacity: 0; position: absolute; bottom: 135%; left: 50%; transform: translateX(-50%);
-    background: var(--ink); color: var(--paper); padding: 0.55rem 0.75rem; border-radius: 8px;
-    font-size: 0.75rem; font-weight: 500; line-height: 1.4; text-align: left;
-    width: 15rem; max-width: 60vw; transition: opacity 0.15s; z-index: 20; pointer-events: none;
-  }
-  .info-icon:hover .tooltip, .info-icon:focus .tooltip { visibility: visible; opacity: 1; }
-  .holding-headline-label { display: flex; align-items: center; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
-  .label-with-info { display: inline-flex; align-items: center; }
-
-  /* ---- Allocation treemaps ---- */
-  .allocation { margin-bottom: 2.5rem; }
-  .allocation h2 { font-size: 1.1rem; margin: 0 0 1rem; }
-  .alloc-block { margin-bottom: 1.4rem; }
-  .alloc-block:last-child { margin-bottom: 0; }
-  .alloc-block h3 { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.03em; }
-  .treemap { display: grid; height: 7rem; border-radius: var(--radius); overflow: hidden; gap: 2px; }
-  .treemap-cell {
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0.6rem 0.7rem; color: #fff; min-width: 0; overflow: hidden;
-  }
-  .treemap-name { font-size: 0.78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .treemap-value { font-size: 1.15rem; font-weight: 800; font-family: var(--font-display); }
-
-  /* ---- Analyze ---- */
-  .analyze-btn {
-    display: inline-block; background: var(--leaf); color: #fff; border: none; border-radius: 10px;
-    padding: 0.65rem 1.4rem; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
-  }
-  .analyze-btn:hover { background: var(--leaf-deep); }
-  .reports-heading { margin-top: 2.5rem; }
+  .portfolio { --panel: #fffdf7; --panel2: #f8f5ec; --gain: #0c7036; --loss: #b7303d; --chart-benchmark: #b2750b; padding: 0 0 1rem; font-variant-numeric: tabular-nums; }
+  :root[data-theme='dark'] .portfolio { --panel: #151e18; --panel2: #1b2820; --gain: #78e6a1; --loss: #ff9297; --chart-benchmark: #eab65c; }
+  .portfolio h1 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.055em; margin: 0 0 .35rem; }
+  .portfolio h2 { font-size: 1.27rem; margin: 0; letter-spacing: -.025em; }
+  .portfolio h3 { margin: 0; }
+  .portfolio-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:2rem; }
+  .portfolio-subtitle, .section-note { color:var(--muted); margin: .3rem 0 0; font-size:.9rem; }
+  .portfolio-subtitle { font-size:1rem; }
+  .portfolio-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+  .action-link { display:inline-flex; align-items:center; gap:.6rem; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:.55rem .85rem; text-decoration:none; font-size:.82rem; font-weight:700; white-space:nowrap; }
+  .action-link:hover, .research-link:hover { border-color:var(--leaf); color:var(--leaf-deep); }
+  .portfolio a:focus-visible, .portfolio button:focus-visible, .portfolio select:focus-visible, .portfolio input:focus-visible, .portfolio summary:focus-visible { outline:2px solid var(--leaf); outline-offset:3px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+  .section-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:0 0 .8rem; }
+  .asof { font-size:.78rem; color:var(--muted); white-space:nowrap; }
+  .since-inception { margin-bottom:1.3rem; }
+  .loading { color:var(--muted); padding:1rem; margin:0; }
+  .kpi-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; }
+  .kpi-tile { min-width:0; padding:1.1rem 1.15rem; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+  .kpi-tile.primary { background:var(--mint); border-color:var(--leaf-deep); }
+  .kpi-label { font-weight:700; color:var(--muted); font-size:.8rem; margin-bottom:.65rem; display:flex; align-items:center; gap:.2rem; }
+  .kpi-value { font-family:var(--font-display); font-size:clamp(1.7rem,3vw,2.5rem); font-weight:800; line-height:1; letter-spacing:-.045em; }
+  .kpi-value small { font-size:.48em; color:var(--muted); letter-spacing:0; font-family:var(--font-body); font-weight:600; }
+  .kpi-note { font-size:.77rem; color:var(--muted); margin:.6rem 0 0; }
+  .positive { color:var(--gain); font-weight:700; }
+  .negative { color:var(--loss); font-weight:700; }
+  .mini-track { height:5px; border-radius:10px; background:var(--line); overflow:hidden; margin-top:.85rem; }
+  .mini-track > span { display:block; height:100%; background:var(--leaf); border-radius:10px; }
+  .info-icon { position:relative; display:inline-grid; place-items:center; border:1px solid var(--line); border-radius:50%; width:1rem; height:1rem; font-size:.68rem; cursor:help; }
+  .info-icon .tooltip { position:absolute; z-index:5; bottom:140%; left:0; width:13rem; padding:.55rem; border-radius:8px; background:var(--ink); color:var(--paper); visibility:hidden; font-size:.75rem; line-height:1.4; font-weight:500; }
+  .info-icon:hover .tooltip,.info-icon:focus .tooltip { visibility:visible; }
+  .performance-section { padding:1.25rem; margin-bottom:2rem; }
+  .performance-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
+  .performance-presets { display:flex; flex-wrap:wrap; gap:3px; background:var(--panel2); padding:4px; border:1px solid var(--line); border-radius:10px; }
+  .performance-preset { border:1px solid transparent; border-radius:7px; background:transparent; color:var(--muted); font:inherit; font-size:.81rem; font-weight:700; padding:.35rem .65rem; cursor:pointer; min-height:34px; }
+  .performance-preset:hover { color:var(--ink); }
+  .performance-preset.active { background:var(--mint); color:var(--leaf-deep); border-color:var(--leaf-deep); }
+  .performance-form { display:flex; flex-wrap:wrap; gap:.65rem; align-items:end; padding-top:1rem; }
+  .performance-form[hidden] { display:none; }
+  .performance-form label { display:grid; gap:.24rem; color:var(--muted); font-size:.75rem; font-weight:700; }
+  .performance-form input,.holding-sort select { border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); padding:.5rem .65rem; font:inherit; }
+  .performance-form button { border:0; border-radius:8px; padding:.6rem .9rem; background:var(--leaf-deep); color:var(--paper); font:inherit; font-size:.85rem; font-weight:800; cursor:pointer; }
+  .performance-form button:disabled { opacity:.55; }
+  .performance-grid { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); gap:1.5rem; margin-top:1.4rem; }
+  .chart-area { min-width:0; }
+  .chart-metrics { display:flex; flex-wrap:wrap; align-items:baseline; gap:1.1rem; margin:0 0 .85rem; }
+  .chart-metrics .chart-metric { display:flex; flex-direction:column; gap:.15rem; }
+  .chart-metric-label { color:var(--muted); font-size:.77rem; font-weight:700; }
+  .chart-return { font-size:2rem; font-family:var(--font-display); font-weight:800; letter-spacing:-.04em; line-height:1.15; }
+  .chart-alpha { font-family:var(--font-display); font-size:1.3rem; line-height:1.2; }
+  .chart-key { display:flex; gap:1rem; flex-wrap:wrap; color:var(--muted); font-size:.76rem; margin-bottom:.35rem; }
+  .key-item { display:flex; align-items:center; gap:.35rem; }
+  .key-dot { width:18px; height:3px; background:var(--leaf); border-radius:8px; }
+  .key-dot.benchmark { background:var(--chart-benchmark); }
+  .chart-wrap { position:relative; height:236px; }
+  .chart-wrap canvas { display:block; width:100%; height:100%; }
+  .chart-tooltip { position:absolute; display:none; font-size:.75rem; line-height:1.45; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:.5rem .7rem; color:var(--ink); pointer-events:none; z-index:1; white-space:nowrap; }
+  .benchmark-list { border-left:1px solid var(--line); padding-left:1.35rem; min-width:0; }
+  .benchmark-list h3 { font-size:.9rem; font-weight:800; margin-bottom:.55rem; }
+  .benchmark-row { display:grid; grid-template-columns:minmax(0,1fr) auto; padding:.61rem 0; border-bottom:1px solid var(--line); gap:.25rem .7rem; }
+  .benchmark-row:last-child { border-bottom:0; }
+  .benchmark-label { font-size:.85rem; font-weight:700; }
+  .benchmark-value { font-size:.92rem; font-weight:800; }
+  .benchmark-detail { font-size:.73rem; color:var(--muted); grid-column:1/-1; }
+  .benchmark-track { grid-column:1/-1; height:5px; background:var(--line); border-radius:3px; position:relative; overflow:hidden; }
+  .benchmark-track::after { content:""; position:absolute; width:1px; height:100%; left:50%; background:var(--muted); opacity:.8; }
+  .benchmark-track span { height:100%; display:block; position:absolute; border-radius:4px; background:var(--gain); }
+  .benchmark-track span.loss { background:var(--loss); }
+  .period-insights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin-top:1rem; }
+  .period-insight { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:.85rem .95rem; min-width:0; }
+  .period-insight h3 { font-size:.83rem; color:var(--muted); margin:0 0 .55rem; }
+  .period-insight p { margin:0; }
+  .insight-risk { display:flex; justify-content:space-between; gap:.7rem; flex-wrap:wrap; }
+  .insight-label { font-size:.72rem; color:var(--muted); }
+  .insight-value { display:block; font-size:1.25rem; font-weight:800; font-family:var(--font-display); line-height:1.25; }
+  .mover-row { display:flex; align-items:center; justify-content:space-between; gap:.35rem; padding:.18rem 0; font-size:.8rem; }
+  .mover-row a { color:var(--ink); text-decoration:none; font-weight:700; }
+  .mover-row a:hover { color:var(--leaf-deep); text-decoration:underline; }
+  .insight-note { font-size:.72rem; color:var(--muted); margin:.5rem 0 0; }
+  .performance-range { color:var(--muted); font-size:.77rem; margin:.65rem 0 0; }
+  .performance-warning { border-left:2px solid var(--marigold); padding-left:.65rem; color:var(--muted); font-size:.76rem; margin:.55rem 0 0; }
+  .performance-error { color:var(--loss); font-weight:700; font-size:.85rem; }
+  .holdings-section { margin-bottom:2rem; }
+  .holdings-heading { flex-wrap:wrap; align-items:end; }
+  .count { color:var(--muted); font-size:.85rem; font-weight:600; margin-left:.3rem; }
+  .holdings-controls { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; }
+  .holding-sort { display:flex; align-items:center; gap:.5rem; color:var(--muted); font-size:.8rem; }
+  .holding-sort select { font-size:.8rem; }
+  .holdings-table-wrap { overflow:auto; scrollbar-width:thin; }
+  .holdings-table { width:100%; min-width:58rem; border-collapse:collapse; font-size:.88rem; text-align:right; }
+  .holdings-table th,.holdings-table td { padding:.76rem 1rem; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .holdings-table thead th { background:var(--panel2); color:var(--muted); text-align:right; font-size:.74rem; font-weight:700; }
+  .holdings-table th:first-child,.holdings-table td:first-child { text-align:left; position:sticky; left:0; z-index:1; background:var(--panel); }
+  .holdings-table thead th:first-child { background:var(--panel2); z-index:2; }
+  .holdings-table tbody tr:last-child td { border-bottom:0; }
+  .holdings-table tbody tr:hover td { background:var(--mint); }
+  .holding-symbol { font-size:.95rem; font-weight:800; color:var(--ink); text-decoration:none; }
+  .holding-symbol:hover { color:var(--leaf-deep); text-decoration:underline; }
+  .holding-thesis-link { color:var(--leaf-deep); font-size:.73rem; font-weight:700; text-decoration:none; }
+  .holding-thesis-link:hover { text-decoration:underline; }
+  .holding-thesis-missing { color:var(--muted); font-size:.73rem; }
+  .stock-meta { display:flex; align-items:center; gap:.55rem; margin-top:.3rem; }
+  .tier-badge { font-size:.65rem; font-weight:700; padding:.13rem .45rem; border-radius:5px; color:var(--muted); border:1px solid var(--line); }
+  .tier-badge.tier-standard { color:var(--marigold-deep); border-color:var(--marigold); }
+  .tier-badge.tier-high-conviction { color:var(--leaf-deep); border-color:var(--leaf); }
+  .weight-cell { min-width:7.1rem; }
+  .weight-bar { height:4px; background:var(--line); border-radius:4px; margin:.25rem 0 0 auto; width:4.5rem; overflow:hidden; }
+  .weight-bar span { display:block; height:100%; background:var(--leaf); border-radius:4px; }
+  .tier-explanation { color:var(--muted); font-size:.8rem; margin-top:.65rem; }
+  .tier-explanation summary { cursor:pointer; font-weight:700; }
+  .tier-explanation p { max-width:56rem; }
+  .allocation-heading { margin-bottom:.8rem; }
+  .allocation-grid { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; }
+  .alloc-block { padding:1.1rem 1.2rem; min-width:0; }
+  .alloc-block h3 { font-size:1rem; margin-bottom:.7rem; }
+  .alloc-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.18rem .7rem; align-items:center; margin:.65rem 0; font-size:.85rem; }
+  .sector-companies { grid-column:1/-1; font-size:.72rem; color:var(--muted); margin-top:-.05rem; }
+  .sector-companies a { color:var(--muted); text-decoration:none; }
+  .sector-companies a:hover { color:var(--leaf-deep); text-decoration:underline; }
+  .alloc-value { font-weight:800; }
+  .alloc-track { grid-column:1/-1; height:6px; background:var(--line); border-radius:4px; overflow:hidden; }
+  .alloc-track span { display:block; height:100%; border-radius:4px; }
+  .alloc-side { display:grid; gap:.85rem; grid-template-rows:auto 1fr; }
+  .cap-method { font-size:.73rem; color:var(--muted); margin:.75rem 0 0; }
+  .thesis-meter { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; }
+  .thesis-meter strong { font-family:var(--font-display); font-size:1.35rem; }
+  .thesis-meter span { font-size:.8rem; color:var(--muted); }
+  .tier-row { display:flex; justify-content:space-between; font-size:.83rem; margin:.52rem 0; }
+  .tier-row strong { font-variant-numeric:tabular-nums; }
+  .position-strip { display:flex; height:7px; border-radius:6px; overflow:hidden; gap:2px; background:var(--line); margin:.65rem 0 .45rem; }
+  .position-strip span { height:100%; }
+  .allocation-summary { display:flex; gap:1.5rem; flex-wrap:wrap; padding:1rem 1.2rem; margin-bottom:.85rem; }
+  .allocation-summary div { flex:1 1 8rem; }
+  .allocation-summary .asof { display:block; white-space:normal; }
+  .allocation-stat { font-family:var(--font-display); font-size:1.5rem; font-weight:800; }
+  .research-links { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; margin-top:2rem; }
+  .research-link { color:var(--ink); text-decoration:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 1.2rem; }
+  .research-link h2 { font-size:1.08rem; }
+  .research-link p { margin:.3rem 0 0; color:var(--muted); font-size:.85rem; }
+  .research-link > span { font-size:1.2rem; color:var(--leaf-deep); }
+  .portfolio-disclaimer { color:var(--muted); font-size:.75rem; margin:1.25rem 0 0; }
+  @media(max-width:940px) { .performance-grid { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:.95rem; } .benchmark-list { padding-left:.9rem; } }
+  @media(max-width:720px) { .period-insights { grid-template-columns:1fr; } .period-insight { padding:.75rem; } .portfolio-heading { align-items:flex-start; flex-direction:column; margin-bottom:1.5rem; } .kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; } .kpi-tile { padding:.85rem; } .performance-grid { grid-template-columns:minmax(0,1fr); } .benchmark-list { padding:1rem 0 0; border-left:0; border-top:1px solid var(--line); } .chart-wrap { height:205px; } .allocation-grid,.research-links { grid-template-columns:1fr; } .performance-section { padding:1rem; } .holdings-table th,.holdings-table td { padding:.65rem .7rem; } .info-icon .tooltip { left:auto; right:0; } }
+  @media(max-width:400px) { .portfolio-actions { width:100%; } .performance-preset { padding:.35rem .46rem; } .kpi-note { line-height:1.35; } .asof { font-size:.68rem; } .kpi-label { font-size:.75rem; } .section-heading { gap:.5rem; } }
 </style>
 
 <script>
   const API_URL = import.meta.env.PUBLIC_API_URL || 'http://localhost:8787';
-  function apiGet(path: string) {
-    const url = new URL(`${API_URL}${path}`);
-    return fetch(url);
-  }
-
-  const thesisMap: Record<string, { title: string; href: string }> = JSON.parse(
-    document.querySelector('#thesis-map')?.textContent || '{}'
-  );
-
-  function escapeHtml(value: unknown): string {
-    return String(value ?? '').replace(/[&<>'"]/g, (character) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;',
-    })[character] || character);
-  }
-
-  function pctClass(n: number | null): string {
-    if (n == null) return '';
-    return n >= 0 ? 'positive' : 'negative';
-  }
-
-  function fmtPct(n: number | null): string {
-    return n == null ? 'N/A' : `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`;
-  }
-
-  function fmtPrice(n: number | null): string {
-    return n == null ? 'N/A' : `₹${n.toFixed(2)}`;
-  }
-
-  const XIRR_INFO =
-    'XIRR (annualized return) accounts for the exact date and size of every trade. A short holding period with even a modest gain can annualize to a very large number, that\'s expected, not a bug.';
-  const SIMPLE_RETURN_INFO =
-    'Absolute return is (current value minus invested) divided by invested, with no adjustment for how long the money was invested. A quick trade and a multi-year hold with the same % gain look identical here.';
-
-  function infoIcon(text: string): string {
-    return `<span class="info-icon" tabindex="0">i<span class="tooltip">${text}</span></span>`;
-  }
-
-  function renderKpis(summary: any) {
-    const el = document.querySelector('#kpis')!;
-    el.innerHTML = `
-      <div class="kpi-row">
-        <div class="kpi-tile primary">
-          <div class="kpi-label">Absolute return since purchase${infoIcon(SIMPLE_RETURN_INFO)}</div>
-          <div class="kpi-value ${pctClass(summary.portfolioSimpleReturnPct)}">${fmtPct(summary.portfolioSimpleReturnPct)}</div>
-        </div>
-        <div class="kpi-tile secondary">
-          <div class="kpi-label">Overall XIRR${infoIcon(XIRR_INFO)}</div>
-          <div class="kpi-value ${pctClass(summary.portfolioXirrPct)}">${fmtPct(summary.portfolioXirrPct)}</div>
-        </div>
-      </div>
-      <p class="kpi-asof">As of ${summary.asOfDate}</p>
-    `;
-  }
-
-  const performanceFrom = document.querySelector<HTMLInputElement>('#performance-from')!;
-  const performanceTo = document.querySelector<HTMLInputElement>('#performance-to')!;
-  const performanceForm = document.querySelector<HTMLFormElement>('#performance-form')!;
-  const performanceResult = document.querySelector<HTMLElement>('#performance-result')!;
+  const apiGet = (path: string) => fetch(new URL(`${API_URL}${path}`));
+  const thesisMap: Record<string, {title: string; href: string}> = JSON.parse(document.querySelector('#thesis-map')?.textContent || '{}');
+  const classificationMap: Record<string,{sector:string;capTier:string;asOf:string;source:string}> = JSON.parse(document.querySelector('#classification-map')?.textContent || '{}');
+  const auditedSectors:Record<string,{sector:string;source:string;reason:string}> = JSON.parse(document.querySelector('#sector-audit-map')?.textContent || '{}');
+  const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c] || c));
+  const valid = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
+  const fmtPct = (n: unknown) => valid(n) ? `${n > 0 ? '+' : ''}${n.toFixed(2)}%` : '—';
+  const fmtWeight = (n: unknown) => valid(n) ? `${(Math.round(n*10)/10).toFixed(1)}%` : '—';
+  const fmtPrice = (n: unknown) => valid(n) ? `₹${n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}` : '—';
+  const pctClass = (n: unknown) => valid(n) && n !== 0 ? n > 0 ? 'positive' : 'negative' : '';
+  const clamp = (n: unknown) => valid(n) ? Math.min(100, Math.max(0,n)) : 0;
+  const fmtDate = (date: string) => new Date(date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  const info = (message: string) => `<span class="info-icon" tabindex="0" aria-label="${escapeHtml(message)}">i<span aria-hidden="true" class="tooltip">${escapeHtml(message)}</span></span>`;
+  const marketToday = () => new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'});
+  const performanceFrom = $<HTMLInputElement>('#performance-from');
+  const performanceTo = $<HTMLInputElement>('#performance-to');
+  const performanceForm = $<HTMLFormElement>('#performance-form');
+  const performanceResult = $('#performance-result');
   const performanceSubmit = performanceForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const performancePresets = [...document.querySelectorAll<HTMLButtonElement>('.performance-preset')];
-  const holdingSort = document.querySelector<HTMLSelectElement>('#holding-sort')!;
+  const presets = [...document.querySelectorAll<HTMLButtonElement>('.performance-preset')];
+  const holdingSort = $<HTMLSelectElement>('#holding-sort');
   let performanceAsOf = '';
   let firstTradeDate = '';
-  let currentHoldings: any[] = [];
-  let selectedHoldingMovements = new Map<string, number | null>();
-  let selectedActualRange: { from: string; to: string } | null = null;
-  let showSincePurchase = true;
-  let performanceRequest = 0;
-
-  function marketToday(): string {
-    return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Kolkata' });
-  }
-
-  function shiftDate(value: string, range: string): string {
-    const date = new Date(`${value}T00:00:00Z`);
-    if (range === '1w') date.setUTCDate(date.getUTCDate() - 7);
-    if (range === '1m') date.setUTCMonth(date.getUTCMonth() - 1);
-    if (range === '3m') date.setUTCMonth(date.getUTCMonth() - 3);
+  let holdings: any[] = [];
+  let summary: any = {};
+  let selectedMovements = new Map<string, number | null>();
+  let selectedRange: {from: string; to: string} | null = null;
+  let requestId = 0;
+  let chartCleanup: (() => void) | undefined;
+  const setActive = (range: string) => presets.forEach(button => {
+    const active = button.dataset.range === range;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  function shiftDate(value: string, range: string) {
+    const date = new Date(value+'T00:00:00Z');
+    if (range === '1w') date.setUTCDate(date.getUTCDate()-7);
+    if (range === '1m' || range === '3m' || range === '6m') {
+      const day = date.getUTCDate();
+      date.setUTCDate(1);
+      date.setUTCMonth(date.getUTCMonth() - (range === '1m' ? 1 : range === '3m' ? 3 : 6));
+      const end = new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();
+      date.setUTCDate(Math.min(day,end));
+    }
     if (range === 'ytd') return `${date.getUTCFullYear()}-01-01`;
-    return date.toISOString().slice(0, 10);
+    // API accepts at most 1825 days. First trade will be resolved by the endpoint.
+    if (range === 'since-inception') date.setUTCDate(date.getUTCDate()-1825);
+    return date.toISOString().slice(0,10);
+  }
+  function renderKpis() {
+    const count = holdings.length;
+    const winners = holdings.filter(h => valid(h.simpleReturnPct) && h.simpleReturnPct > 0).length;
+    const losers = holdings.filter(h => valid(h.simpleReturnPct) && h.simpleReturnPct < 0).length;
+    const unchanged = holdings.filter(h => h.simpleReturnPct === 0).length;
+    const missing = count-winners-losers-unchanged;
+    $('#portfolio-asof').textContent = summary.asOfDate ? `As of ${fmtDate(summary.asOfDate)}` : '';
+    $('#kpis').innerHTML = `<div class="kpi-row">
+      <article class="kpi-tile primary">
+        <div class="kpi-label">Absolute return ${info('Actual return on invested capital, including trade cash flows; not annualized.')}</div>
+        <div class="kpi-value ${pctClass(summary.portfolioSimpleReturnPct)}">${fmtPct(summary.portfolioSimpleReturnPct)}</div>
+        <p class="kpi-note">Since inception</p>
+      </article>
+      <article class="kpi-tile">
+        <div class="kpi-label">Annualized XIRR ${info('Money-weighted annualized return using trade dates. Short holding periods can lead to unusually high annualized values.')}</div>
+        <div class="kpi-value ${pctClass(summary.portfolioXirrPct)}">${fmtPct(summary.portfolioXirrPct)}</div>
+        <p class="kpi-note">Since inception · money-weighted</p>
+      </article>
+      <article class="kpi-tile">
+        <div class="kpi-label">Capital deployed ${info('Based on invested cost relative to planned capital, not the market value of holdings.')}</div>
+        <div class="kpi-value">${fmtWeight(summary.deployedPct)}</div>
+        <div class="mini-track" aria-hidden="true"><span style="width:${clamp(summary.deployedPct)}%"></span></div>
+        <p class="kpi-note">${valid(summary.cashPct) ? fmtWeight(summary.cashPct)+' cash remaining' : 'Capital split unavailable'}</p>
+      </article>
+      <article class="kpi-tile">
+        <div class="kpi-label">Open positions</div>
+        <div class="kpi-value">${count} <small>/ ~15 target</small></div>
+        <p class="kpi-note"><span class="positive">${winners} gaining</span> · <span class="negative">${losers} losing</span>${unchanged ? ' · '+unchanged+' flat' : ''}${missing ? ' · '+missing+' unavailable' : ''}</p>
+      </article>
+    </div>`;
   }
 
-  async function loadPerformance(from: string, to: string) {
-    if (!from || !to) return;
-    const requestId = ++performanceRequest;
-    selectedHoldingMovements.clear();
-    selectedActualRange = null;
-    if (currentHoldings.length) renderHoldings(currentHoldings);
-    performanceSubmit.disabled = true;
-    performanceResult.innerHTML = '<p class="loading">Calculating performance…</p>';
-    try {
-      const params = new URLSearchParams({ from, to });
-      const response = await apiGet(`/api/portfolio/performance?${params}`);
-      const data = await response.json();
-      if (requestId !== performanceRequest) return;
-      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+  // Canvas is drawn only from the API's real daily indexed series, not inferred
+  // from end returns. All key values are also available in ordinary DOM text.
+  function renderChart(points: any[]) {
+    chartCleanup?.();
+    chartCleanup = undefined;
+    const wrap = $<HTMLElement>('#performance-chart');
+    const canvas = wrap.querySelector<HTMLCanvasElement>('canvas')!;
+    const tip = wrap.querySelector<HTMLElement>('.chart-tooltip')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx || points.length < 2) { wrap.innerHTML = '<p class="loading">Daily chart data unavailable for this period.</p>'; return; }
+    const clean = points.filter(p => valid(p.portfolioIndex) && valid(p.benchmarkIndex) && typeof p.date === 'string');
+    if (clean.length < 2) { wrap.innerHTML = '<p class="loading">Daily chart data unavailable for this period.</p>'; return; }
+    let layout: {left:number;top:number;right:number;bottom:number;x:(i:number)=>number;y:(v:number)=>number} | null = null;
+    function draw(active = -1) {
+      if (!ctx) return;
+      const {width,height} = wrap.getBoundingClientRect();
+      if (!width || !height) return;
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width*scale); canvas.height = Math.round(height*scale);
+      ctx.setTransform(scale,0,0,scale,0,0);
+      const css = getComputedStyle(wrap);
+      const grid = css.getPropertyValue('--line').trim();
+      const muted = css.getPropertyValue('--muted').trim();
+      const green = css.getPropertyValue('--leaf').trim();
+      const gold = css.getPropertyValue('--chart-benchmark').trim();
+      const left=47, right=width-10, top=9, bottom=height-29;
+      const values = clean.flatMap(p=>[p.portfolioIndex-100,p.benchmarkIndex-100,0]);
+      const rawMin = Math.min(...values), rawMax=Math.max(...values);
+      const rawSpan = Math.max(rawMax-rawMin,.5);
+      const rough = rawSpan/4;
+      const magnitude = Math.pow(10,Math.floor(Math.log10(rough)));
+      const step = [1,2,2.5,5,10].map(v=>v*magnitude).find(v=>v>=rough) || magnitude*10;
+      const low=Math.floor(rawMin/step)*step, high=Math.max(low+step,Math.ceil(rawMax/step)*step);
+      const x = (i:number)=>left+(right-left)*i/(clean.length-1);
+      const y = (v:number)=>top+(bottom-top)*(high-v)/(high-low);
+      layout={left,top,right,bottom,x,y};
+      ctx.font='11px system-ui,sans-serif';ctx.fillStyle=muted;ctx.textAlign='right';ctx.textBaseline='middle';
+      const decimals = step < 1 ? 2 : step % 1 ? 1 : 0;
+      for(let tick=low;tick<=high+step/10;tick+=step) {
+        const lineY=y(tick);
+        ctx.strokeStyle=grid;ctx.lineWidth=1;ctx.setLineDash(Math.abs(tick)<1e-8?[4,4]:[]);
+        ctx.beginPath();ctx.moveTo(left,lineY);ctx.lineTo(right,lineY);ctx.stroke();
+        ctx.fillText(`${Math.abs(tick)<1e-8 ? '0' : tick.toFixed(decimals)}%`,left-7,lineY);
+      }
+      ctx.setLineDash([]);
+      const tickIndices = width<430 ? [0,clean.length-1] : [0,Math.round((clean.length-1)/2),clean.length-1];
+      tickIndices.forEach((i, position)=>{
+        ctx.textAlign=position===0?'left':position===tickIndices.length-1?'right':'center';
+        ctx.fillText(new Date(clean[i].date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),x(i),height-11);
+      });
+      function drawLine(key:'portfolioIndex'|'benchmarkIndex',color:string,strokeWidth:number, dashed=false) {
+        ctx!.strokeStyle=color;ctx!.lineWidth=strokeWidth;ctx!.lineJoin='round';ctx!.lineCap='round';
+        ctx!.setLineDash(dashed?[5,4]:[]);
+        ctx!.beginPath(); clean.forEach((p,i)=>{if(i===0)ctx!.moveTo(x(i),y(p[key]-100));else ctx!.lineTo(x(i),y(p[key]-100));});ctx!.stroke();ctx!.setLineDash([]);
+      }
+      drawLine('benchmarkIndex',gold,1.8,true);drawLine('portfolioIndex',green,2.8);
+      if(active>=0) {
+        ctx.strokeStyle=muted;ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x(active),top);ctx.lineTo(x(active),bottom);ctx.stroke();ctx.setLineDash([]);
+        for(const [key,color] of [['portfolioIndex',green],['benchmarkIndex',gold]]) {
+          ctx.fillStyle=color;ctx.beginPath();ctx.arc(x(active),y(clean[active][key]-100),4,0,Math.PI*2);ctx.fill();
+        }
+      }
+    }
+    function move(event:PointerEvent) {
+      if(!layout) return;
+      const rect=canvas.getBoundingClientRect();
+      const px=event.clientX-rect.left;
+      const index=Math.max(0,Math.min(clean.length-1,Math.round((px-layout.left)/(layout.right-layout.left)*(clean.length-1))));
+      const p=clean[index];draw(index);
+      tip.innerHTML=`<strong>${escapeHtml(fmtDate(p.date))}</strong><br>Portfolio: ${fmtPct(p.portfolioIndex-100)}<br>Nifty 500: ${fmtPct(p.benchmarkIndex-100)}`;
+      tip.style.display='block'; tip.style.top='8px';
+      tip.style.left=`${Math.max(0,Math.min(px+10,rect.width-tip.offsetWidth))}px`;
+    }
+    const leave=()=>{tip.style.display='none';draw();};
+    const resize = new ResizeObserver(()=>draw()); resize.observe(wrap);
+    const theme = new MutationObserver(()=>draw());theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerleave',leave);
+    draw();
+    chartCleanup=()=>{ resize.disconnect(); theme.disconnect();canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerleave',leave); };
+  }
+  function periodInsights(data:any) {
+    const index = (data.series || []).map((p:any)=>p.portfolioIndex).filter((v:unknown)=>valid(v) && v >= 0) as number[];
+    let peak = 0, maxDrawdown: number | null = null, currentDrawdown: number | null = null;
+    for (const value of index) {
+      peak=Math.max(peak,value);
+      if (peak > 0) {
+        currentDrawdown=(value/peak-1)*100;
+        maxDrawdown=maxDrawdown == null ? currentDrawdown : Math.min(maxDrawdown,currentDrawdown);
+      }
+    }
+    const movements=(data.holdingMovements || []).filter((h:any)=>valid(h.returnPct)).sort((a:any,b:any)=>b.returnPct-a.returnPct);
+    const gainers=movements.filter((h:any)=>h.returnPct>0);
+    const losers=movements.filter((h:any)=>h.returnPct<0).reverse();
+    const movers=(items:any[],empty:string)=>items.length?items.slice(0,3).map(h=>`<div class="mover-row"><a href="/portfolio/stock/${encodeURIComponent(String(h.symbol).toLowerCase())}/">${escapeHtml(h.symbol)}</a><strong class="${pctClass(h.returnPct)}">${fmtPct(h.returnPct)}</strong></div>`).join(''):`<p class="insight-note">${empty}</p>`;
+    const benchmarkReturn=data.benchmark?.returnPct;
+    const ahead=valid(benchmarkReturn)?movements.filter((h:any)=>h.returnPct>benchmarkReturn).length:null;
+    return `<div class="period-insights" aria-label="Selected-period risk and stock price movement">
+      <article class="period-insight"><h3>Portfolio risk</h3><div class="insight-risk"><div><span class="insight-label">Max drawdown</span><strong class="insight-value ${pctClass(maxDrawdown)}">${fmtPct(maxDrawdown)}</strong></div><div><span class="insight-label">From period peak</span><strong class="insight-value ${pctClass(currentDrawdown)}">${fmtPct(currentDrawdown)}</strong></div></div>
+      <p class="insight-note">${ahead == null ? 'Benchmark breadth unavailable' : `${ahead} of ${movements.length} stocks beat Nifty 500`}</p></article>
+      <article class="period-insight"><h3>Top price movers</h3>${movers(gainers,'No positive price moves available.')}</article>
+      <article class="period-insight"><h3>Bottom price movers</h3>${movers(losers,'No negative price moves available.')}</article>
+    </div><p class="insight-note">Drawdowns use the period's cash-flow-adjusted index; stock price moves are not portfolio profit contributions and may predate entry.</p>`;
+  }
 
-      firstTradeDate = data.firstTradeDate;
-      performanceFrom.min = firstTradeDate;
-      performanceTo.min = firstTradeDate;
-      if (from < firstTradeDate && performanceFrom.value === from) performanceFrom.value = data.actualRange.from;
-      selectedHoldingMovements = new Map(
-        (data.holdingMovements || []).map((holding: any) => [holding.symbol, holding.returnPct])
-      );
-      selectedActualRange = data.actualRange;
-      if (currentHoldings.length) renderHoldings(currentHoldings);
-
-      const warnings = (data.warnings || []).map((warning: string) => `<p class="performance-warning">${warning}</p>`).join('');
-      performanceResult.innerHTML = `
-        <div class="period-cards">
-          <article class="period-card portfolio-period-card">
-            <p class="period-card-label">Your portfolio</p>
-            <p class="period-card-value ${pctClass(data.portfolioReturnPct)}">${fmtPct(data.portfolioReturnPct)}</p>
-            <p class="period-card-note">Return over selected period</p>
-          </article>
-          ${(data.benchmarks || []).map((benchmark: any) => {
-            const value = benchmark.returnPct ?? null;
-            const label = escapeHtml(benchmark.label || benchmark.symbol);
-            const alpha = value != null && data.portfolioReturnPct != null ? data.portfolioReturnPct - value : null;
-            return `<article class="period-card">
-              <p class="period-card-label">${label}</p>
-              <p class="period-card-value ${pctClass(value)}">${fmtPct(value)}</p>
-              <p class="period-card-note">${alpha == null ? 'Comparison unavailable' : `${Math.abs(alpha).toFixed(2)} pp ${alpha >= 0 ? 'ahead' : 'behind'} · your portfolio`}</p>
-            </article>`;
-          }).join('')}
+  function renderPerformance(data:any) {
+    const portfolioReturn = data.portfolioReturnPct;
+    const fastest = [{label:'Nifty 500',returnPct:data.benchmark?.returnPct},...(data.benchmarks || [])];
+    const scale = Math.max(1,...fastest.map((b:any)=>valid(b.returnPct) ? Math.abs(b.returnPct) : 0),valid(portfolioReturn)?Math.abs(portfolioReturn):0);
+    const benchmarkRows = fastest.map((b:any)=>{
+      const val = b.returnPct;
+      const alpha = valid(val) && valid(portfolioReturn) ? portfolioReturn-val : null;
+      const w=valid(val)?Math.abs(val)/scale*50:0;
+      const left=valid(val)&&val<0?50-w:50;
+      return `<div class="benchmark-row"><span class="benchmark-label">${escapeHtml(b.label || b.symbol)}</span><span class="benchmark-value ${pctClass(val)}">${fmtPct(val)}</span>
+        <div class="benchmark-track" aria-hidden="true"><span class="${valid(val)&&val<0?'loss':''}" style="width:${w}%;left:${left}%"></span></div>
+        <span class="benchmark-detail">${alpha == null ? 'Comparison unavailable' : `${Math.abs(alpha).toFixed(2)} pp ${alpha >= 0 ? 'ahead' : 'behind'} (portfolio)`}</span></div>`;
+    }).join('');
+    const warnings=(data.warnings || []).map((w:string)=>`<p class="performance-warning">${escapeHtml(w)}</p>`).join('');
+    performanceResult.innerHTML=`<div class="performance-grid">
+      <div class="chart-area">
+        <div class="chart-metrics">
+          <div class="chart-metric"><span class="chart-metric-label">Portfolio return</span><span class="chart-return ${pctClass(portfolioReturn)}">${fmtPct(portfolioReturn)}</span></div>
+          <div class="chart-metric"><span class="chart-metric-label">vs Nifty 500</span><strong class="chart-alpha ${pctClass(data.alphaPct)}">${valid(data.alphaPct)?(data.alphaPct>0?'+':'')+data.alphaPct.toFixed(2)+' pp':'—'}</strong></div>
         </div>
-        <p class="performance-range">From ${escapeHtml(data.actualRange.from)} close to ${escapeHtml(data.actualRange.to)} close.</p>
-        <p class="performance-range">Returns are not annualized. Portfolio return adjusts for buys and sells; XIRR stays since purchase.</p>
-        ${warnings}`;
-
-      const pageUrl = new URL(window.location.href);
-      pageUrl.searchParams.set('from', from < firstTradeDate ? data.actualRange.from : from);
-      pageUrl.searchParams.set('to', to);
-      window.history.replaceState({}, '', pageUrl);
-    } catch (error) {
-      if (requestId !== performanceRequest) return;
-      performanceResult.innerHTML = `<p class="performance-error">${error instanceof Error ? error.message : 'Could not calculate performance.'}</p>`;
-    } finally {
-      if (requestId === performanceRequest) performanceSubmit.disabled = false;
-    }
-  }
-
-  performanceForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    showSincePurchase = false;
-    performancePresets.forEach((button) => button.classList.toggle('active', button.dataset.range === 'custom'));
-    loadPerformance(performanceFrom.value, performanceTo.value);
-  });
-
-  performancePresets.forEach((button) => button.addEventListener('click', () => {
-    const range = button.dataset.range || '1m';
-    performancePresets.forEach((candidate) => candidate.classList.toggle('active', candidate === button));
-    if (range === 'since-purchase') {
-      ++performanceRequest;
-      performanceSubmit.disabled = false;
-      showSincePurchase = true;
-      performanceForm.hidden = true;
-      selectedHoldingMovements.clear();
-      selectedActualRange = null;
-      performanceResult.innerHTML = '<p class="performance-range">Each holding is measured from its own purchase history.</p>';
-      if (currentHoldings.length) renderHoldings(currentHoldings);
-      const pageUrl = new URL(window.location.href);
-      pageUrl.searchParams.delete('from');
-      pageUrl.searchParams.delete('to');
-      window.history.replaceState({}, '', pageUrl);
-      return;
-    }
-    if (range === 'custom') {
-      ++performanceRequest;
-      performanceSubmit.disabled = false;
-      selectedHoldingMovements.clear();
-      selectedActualRange = null;
-      showSincePurchase = false;
-      performanceForm.hidden = false;
-      if (currentHoldings.length) renderHoldings(currentHoldings);
-      if (!performanceTo.value) performanceTo.value = performanceAsOf;
-      if (!performanceFrom.value) performanceFrom.value = shiftDate(performanceAsOf, '1m');
-      performanceResult.innerHTML = '<p class="performance-range">Choose a start and end date, then select Calculate.</p>';
-      requestAnimationFrame(() => performanceFrom.focus());
-      return;
-    }
-    showSincePurchase = false;
-    performanceForm.hidden = true;
-    performanceTo.value = range === '1d' ? marketToday() : performanceAsOf;
-    performanceFrom.value = range === '1d' ? performanceTo.value : shiftDate(performanceAsOf, range);
-    loadPerformance(performanceFrom.value, performanceTo.value);
-  }));
-
-  function initializePerformance(asOfDate: string) {
-    performanceAsOf = asOfDate;
-    performanceFrom.max = performanceTo.max = marketToday();
-    const pageParams = new URLSearchParams(window.location.search);
-    if (pageParams.has('from') || pageParams.has('to')) {
-      showSincePurchase = false;
-      performanceForm.hidden = false;
-      performancePresets.forEach((button) => button.classList.toggle('active', button.dataset.range === 'custom'));
-      performanceTo.value = pageParams.get('to') || asOfDate;
-      performanceFrom.value = pageParams.get('from') || shiftDate(performanceTo.value, '1m');
-      loadPerformance(performanceFrom.value, performanceTo.value);
-      return;
-    }
-    performanceTo.value = asOfDate;
-    performanceFrom.value = shiftDate(asOfDate, '1m');
-  }
-
-  // Fixed hue order from the site's own accent palette, never cycled per-render,
-  // assigned by the sorted order the API already returns (largest weight first).
-  const ALLOC_COLORS = ['var(--leaf)', 'var(--marigold)', 'var(--coral)', 'var(--leaf-deep)', 'var(--muted)'];
-
-  function treemap(items: { name: string; weightPct: number }[]): string {
-    if (!items.length) return '<p class="loading">No data yet.</p>';
-    const cells = items
-      .map((item, i) => {
-        const color = ALLOC_COLORS[i % ALLOC_COLORS.length];
-        return `
-          <div class="treemap-cell" style="flex-grow: ${item.weightPct}; background: ${color};" title="${item.name}: ${item.weightPct.toFixed(1)}%">
-            <span class="treemap-name">${item.name}</span>
-            <span class="treemap-value">${item.weightPct.toFixed(1)}%</span>
-          </div>`;
-      })
-      .join('');
-    const columns = items.map((item) => `${Math.max(item.weightPct, 0)}fr`).join(' ');
-    return `<div class="treemap" style="grid-template-columns: ${columns};">${cells}</div>`;
-  }
-
-  function renderAllocation(alloc: any, deployedPct: number | null, cashPct: number | null) {
-    const el = document.querySelector('#allocation')!;
-    if (!alloc || (!alloc.bySector?.length && !alloc.byCapTier?.length)) {
-      el.innerHTML = '';
-      return;
-    }
-    const deployedCashHtml =
-      deployedPct != null && cashPct != null
-        ? `
-        <div class="alloc-block">
-          <h3>Deployed vs cash</h3>
-          ${treemap([
-            { name: 'Deployed', weightPct: deployedPct },
-            { name: 'Cash', weightPct: cashPct },
-          ])}
-        </div>`
-        : '';
-    el.innerHTML = `
-      <div class="allocation">
-        <h2>Allocation</h2>
-        ${deployedCashHtml}
-        <div class="alloc-block">
-          <h3>By sector</h3>
-          ${treemap(alloc.bySector || [])}
-        </div>
-        <div class="alloc-block">
-          <h3>By market cap</h3>
-          ${treemap(alloc.byCapTier || [])}
-        </div>
+        <div class="chart-key"><span class="key-item"><span class="key-dot"></span>Portfolio</span><span class="key-item"><span class="key-dot benchmark"></span>Nifty 500</span></div>
+        <div id="performance-chart" class="chart-wrap"><canvas role="img" aria-label="Cumulative daily returns: portfolio ${fmtPct(portfolioReturn)}, Nifty 500 ${fmtPct(data.benchmark?.returnPct)}. Both start at zero percent."></canvas><div class="chart-tooltip"></div></div>
       </div>
-    `;
+      <aside class="benchmark-list"><h3>Benchmark returns</h3>${benchmarkRows}</aside>
+    </div>
+    <p class="performance-range">${escapeHtml(fmtDate(data.actualRange.from))} – ${escapeHtml(fmtDate(data.actualRange.to))} · Trading closes · Time-weighted portfolio return (buys and sells adjusted; not annualized).</p>${warnings}${periodInsights(data)}`;
+    renderChart(data.series || []);
   }
 
-  function renderHoldings(holdings: any[]) {
-    const el = document.querySelector('#holdings')!;
-    if (!holdings.length) {
-      el.innerHTML = '<p class="loading">No holdings yet.</p>';
+  function renderHoldings() {
+    const el=$('#holdings');
+    $('#holding-count').textContent=`(${holdings.length})`;
+    $('#holding-context').textContent=selectedRange?`Period: ${fmtDate(selectedRange.from)} – ${fmtDate(selectedRange.to)}. Since-buy returns are independent of the period.`:'Since-buy returns remain available while period data loads.';
+    if (!holdings.length) {el.innerHTML='<p class="loading">No holdings yet.</p>';return;}
+    const sortKey=holdingSort.value;
+    const value=(h:any)=>sortKey==='weight-desc'?h.weightPct:sortKey==='period-desc'?selectedMovements.get(h.symbol):h.simpleReturnPct;
+    const sorted=[...holdings].sort((a,b)=>{
+      if(sortKey==='symbol') return String(a.symbol).localeCompare(String(b.symbol));
+      const av=value(a),bv=value(b);
+      if(!valid(av)) return valid(bv)?1:0;
+      if(!valid(bv)) return -1;
+      return sortKey==='return-asc'?av-bv:bv-av;
+    });
+    const rows=sorted.map(h=>{
+      const symbol=String(h.symbol);
+      const href='/portfolio/stock/'+encodeURIComponent(symbol.toLowerCase())+'/';
+      const thesis=thesisMap[symbol];
+      const tier=h.sizeTier ? `<span class="tier-badge tier-${String(h.sizeTier).toLowerCase().replace(/[^a-z]/g,'-')}">${escapeHtml(h.sizeTier)}</span>`:'';
+      const movement = selectedMovements.get(symbol);
+      return `<tr>
+        <td><a class="holding-symbol" href="${href}">${escapeHtml(symbol)} <span aria-hidden="true">↗</span></a><div class="stock-meta">${tier}${thesis ? `<a class="holding-thesis-link" href="${escapeHtml(thesis.href)}" title="${escapeHtml(thesis.title)}">Thesis</a>` : '<span class="holding-thesis-missing">No thesis yet</span>'}</div></td>
+        <td class="${pctClass(h.simpleReturnPct)}">${fmtPct(h.simpleReturnPct)}</td>
+        <td class="${pctClass(movement)}">${fmtPct(movement)}</td>
+        <td class="${pctClass(h.xirrPct)}">${fmtPct(h.xirrPct)}</td>
+        <td class="weight-cell">${fmtWeight(h.weightPct)}<div class="weight-bar" aria-hidden="true"><span style="width:${clamp(h.weightPct)}%"></span></div></td>
+        <td>${fmtPrice(h.currentPrice)}</td><td>${fmtPrice(h.avgBuyPrice)}</td>
+      </tr>`;
+    }).join('');
+    el.innerHTML=`<table class="holdings-table" aria-label="Current portfolio holdings"><thead><tr><th scope="col">Holding</th><th scope="col">Since purchase</th><th scope="col">Period move</th><th scope="col">XIRR</th><th scope="col">Weight</th><th scope="col">Last price</th><th scope="col">Avg. buy</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  holdingSort.addEventListener('change',renderHoldings);
+
+  // Compatibility for the Pages preview against an older API. Only reclassify
+  // a known missing row when its own fundamentals endpoint confirms the gap
+  // and the missing weights reconcile to the aggregate Unknown bucket.
+  async function reconcileMissingClassifications(alloc:any) {
+    const needs=(items:any[])=>items?.some(item=>item.name==='Unknown'&&item.weightPct>0);
+    if(!needs(alloc.bySector)&&!needs(alloc.byCapTier))return alloc;
+    const candidates=holdings.filter(h=>classificationMap[h.symbol] && valid(h.weightPct));
+    const checks=await Promise.all(candidates.map(async h=>{
+      try {
+        const response=await apiGet('/api/portfolio/fundamentals?'+new URLSearchParams({symbol:h.symbol}));
+        if(!response.ok)return null;
+        const data=await response.json();
+        if(data.symbol!==h.symbol || !('fundamentals' in data))return null;
+        return {h, f:data.fundamentals, c:classificationMap[h.symbol]};
+      }catch{return null;}
+    }));
+    const confirmed=checks.filter(Boolean) as {h:any;f:any;c:{sector:string;capTier:string;asOf:string;source:string}}[];
+    const used = new Map<string,string>();
+    const fill=(items:any[],field:'sector'|'capTier')=>{
+      const unknown=items?.find(item=>item.name==='Unknown');
+      if(!unknown)return items||[];
+      const missing=confirmed.filter(x=>field==='sector'?!x.f?.sector:!x.f?.marketCapTier);
+      const total=missing.reduce((sum,x)=>sum+x.h.weightPct,0);
+      // Never guess which stocks the aggregate refers to or partially subtract an
+      // unrelated missing holding. Small tolerance accounts for API rounding.
+      if(!missing.length || Math.abs(total-unknown.weightPct)>.06)return items;
+      const map=new Map<string,number>(items.filter(x=>x.name!=='Unknown').map(x=>[x.name,x.weightPct]));
+      for(const x of missing) {
+        map.set(x.c[field],(map.get(x.c[field])||0)+x.h.weightPct);
+        used.set(x.h.symbol,x.c.asOf);
+      }
+      return [...map.entries()].map(([name,weightPct])=>({name,weightPct:Math.round(weightPct*100)/100})).sort((a,b)=>b.weightPct-a.weightPct);
+    };
+    const bySector=fill(alloc.bySector,'sector');
+    const byCapTier=fill(alloc.byCapTier,'capTier');
+    return {...alloc,bySector,byCapTier,classificationFallbacks:[...(alloc.classificationFallbacks||[]),...[...used].map(([symbol,asOf])=>({symbol,asOf}))]};
+  }
+  // Each reviewed holding belongs to one primary current business. If a newly
+  // added holding is not yet audited, use the backend's complete sector split.
+  function auditedSectorAllocation(alloc:any) {
+    const weighted=holdings.filter(h=>valid(h.weightPct));
+    const sum=weighted.reduce((s,h)=>s+h.weightPct,0);
+    if(!weighted.length || weighted.some(h=>!auditedSectors[h.symbol]) || Math.abs(sum-100)>.15) return alloc;
+    const groups=new Map<string,{name:string;weightPct:number;symbols:string[]}>();
+    for(const h of weighted) {
+      const name=auditedSectors[h.symbol].sector;
+      const group=groups.get(name)||{name,weightPct:0,symbols:[]};
+      group.weightPct+=h.weightPct;group.symbols.push(h.symbol);groups.set(name,group);
+    }
+    return {...alloc,bySector:[...groups.values()].map(g=>({...g,weightPct:Math.round(g.weightPct*100)/100})).sort((a,b)=>b.weightPct-a.weightPct)};
+  }
+  function renderAllocation(alloc:any) {
+    const el=$('#allocation');
+    if(!alloc || (!alloc.bySector?.length && !alloc.byCapTier?.length)){el.innerHTML='';return;}
+    alloc=auditedSectorAllocation(alloc);
+    const colors=['#26935b','#d6a245','#64899d','#8c7baa','#98a36b','#467f92','#ba815d','#a89974','#7b9b86'];
+    const breakdown=(title:string,items:any[],note='')=>`<article class="panel alloc-block"><h3>${title}</h3>${items.length ? items.map((item,i)=>`<div class="alloc-row"><span>${escapeHtml(item.name)}</span><span class="alloc-value">${fmtWeight(item.weightPct)}</span><div class="alloc-track" aria-hidden="true"><span style="width:${clamp(item.weightPct)}%;background:${colors[i%colors.length]}"></span></div>${item.symbols?.length?`<div class="sector-companies">${item.symbols.map((symbol:string)=>`<a href="${escapeHtml(auditedSectors[symbol].source)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(auditedSectors[symbol].reason)}">${escapeHtml(symbol)}</a>`).join(" · ")}</div>`:""}</div>`).join('') : '<p class="loading">No allocation data.</p>'}${note}</article>`;
+    const weights=holdings.filter(h=>valid(h.weightPct)).sort((a,b)=>b.weightPct-a.weightPct);
+    const top3=weights.length?weights.slice(0,3).reduce((sum,h)=>sum+h.weightPct,0):null;
+    const top=weights[0];
+    const tiers=['Starter','Standard','High-conviction'].map((name,i)=>({name,count:holdings.filter(h=>String(h.sizeTier).toLowerCase()===name.toLowerCase()).length,color:['#64899d','#d6a245','#26935b'][i]}));
+    const other=holdings.length-tiers.reduce((sum,t)=>sum+t.count,0);
+    if(other>0)tiers.push({name:'Unclassified',count:other,color:'#8c7baa'});
+    const thesisCount=holdings.filter(h=>Boolean(thesisMap[h.symbol])).length;
+    const coverage=holdings.length?thesisCount/holdings.length*100:0;
+    const notes=(alloc.classificationFallbacks||[]).map((item:any)=>{
+      const source=classificationMap[item.symbol]?.source;
+      return source?`<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.symbol)}</a> (${escapeHtml(fmtDate(item.asOf))})`:escapeHtml(item.symbol);
+    }).join(', ');
+    const capNote='<p class="cap-method">Custom size buckets: Micro below ₹5,000 Cr; Small ₹5,000–33,500 Cr; Mid ₹33,500–1,06,300 Cr; Large from ₹1,06,300 Cr.</p>';
+    el.innerHTML=`<div class="section-heading allocation-heading"><div><h2>Portfolio allocation</h2><p class="section-note">Market value weights among open positions, excluding cash.</p></div></div>
+      <div class="panel allocation-summary">
+        <div><span class="asof">Largest holding</span><span class="allocation-stat">${top?fmtWeight(top.weightPct):'—'}</span><span class="asof">${escapeHtml(top?.symbol || '')}</span></div>
+        <div><span class="asof">Top 3 concentration</span><span class="allocation-stat">${fmtWeight(top3)}</span></div>
+        <div><span class="asof">Largest sector</span><span class="allocation-stat">${fmtWeight(alloc.bySector?.[0]?.weightPct)}</span><span class="asof">${escapeHtml(alloc.bySector?.[0]?.name || '')}</span></div>
+        <div><span class="asof">Starter positions</span><span class="allocation-stat">${tiers[0].count} / ${holdings.length}</span></div>
+      </div>
+      <div class="allocation-grid">${breakdown('Sector allocation',alloc.bySector || [],'<p class="cap-method">Primary operating business; custom sector groupings, not future growth themes. Select a ticker to view its source.</p>')}<div class="alloc-side">${breakdown('Market capitalization',alloc.byCapTier || [],capNote)}
+      <article class="panel alloc-block"><h3>Position development</h3><div class="thesis-meter"><span>Published investment theses</span><strong>${thesisCount} / ${holdings.length}</strong></div>
+        <div class="mini-track" role="img" aria-label="${thesisCount} of ${holdings.length} holdings have a published thesis"><span style="width:${coverage}%"></span></div>
+        <div class="position-strip" aria-hidden="true">${tiers.filter(t=>t.count>0).map(t=>`<span style="width:${holdings.length?t.count/holdings.length*100:0}%;background:${t.color}"></span>`).join('')}</div>
+        ${tiers.map(t=>`<div class="tier-row"><span>${escapeHtml(t.name)}</span><strong>${t.count}</strong></div>`).join('')}
+        <p class="cap-method">Counts of positions, not portfolio weights.</p>
+      </article></div></div>
+      ${notes?`<p class="cap-method">Classification backup uses dated public market-cap snapshots for ${notes}. Not a live quote.</p>`:''}`;
+  }
+
+  async function loadPerformance(from:string,to:string,updateUrl=true) {
+    if(!from||!to) return;
+    const own=++requestId;
+    selectedMovements.clear();selectedRange=null;
+    if(holdings.length)renderHoldings();
+    chartCleanup?.();chartCleanup=undefined;
+    performanceSubmit.disabled=true;
+    performanceResult.innerHTML='<p class="loading">Calculating performance…</p>';
+    try {
+      const response=await apiGet('/api/portfolio/performance?'+new URLSearchParams({from,to}));
+      const data=await response.json();
+      if(own!==requestId)return;
+      if(!response.ok)throw new Error(data.error || 'Performance unavailable.');
+      firstTradeDate=data.firstTradeDate;
+      performanceFrom.min=performanceTo.min=firstTradeDate;
+      if(from<firstTradeDate && performanceFrom.value===from)performanceFrom.value=firstTradeDate;
+      selectedRange=data.actualRange;
+      selectedMovements=new Map((data.holdingMovements||[]).map((h:any)=>[h.symbol,h.returnPct]));
+      renderPerformance(data);
+      renderHoldings();
+      if(updateUrl){
+        const url=new URL(window.location.href);
+        url.searchParams.set('from',from<firstTradeDate?firstTradeDate:from);
+        url.searchParams.set('to',to);
+        window.history.replaceState({},'',url);
+      }
+    } catch(error) {
+      if(own===requestId)performanceResult.innerHTML=`<p class="performance-error">${escapeHtml(error instanceof Error?error.message:'Could not calculate performance.')}</p>`;
+    } finally {if(own===requestId)performanceSubmit.disabled=false;}
+  }
+  performanceForm.addEventListener('submit',(event)=>{
+    event.preventDefault();
+    if(performanceAsOf){setActive('custom');loadPerformance(performanceFrom.value,performanceTo.value);}
+  });
+  presets.forEach(button=>button.addEventListener('click',()=>{
+    if(!performanceAsOf)return;
+    const range=button.dataset.range || '1m';
+    setActive(range);
+    if(range==='custom'){
+      performanceForm.hidden=false;
+      performanceFrom.focus();
       return;
     }
-
-    const sortedHoldings = [...holdings].sort((a, b) => {
-      if (holdingSort.value === 'symbol') return String(a.symbol).localeCompare(String(b.symbol));
-      const aReturn = showSincePurchase
-        ? (a.simpleReturnPct ?? -Infinity)
-        : (selectedHoldingMovements.get(a.symbol) ?? -Infinity);
-      const bReturn = showSincePurchase
-        ? (b.simpleReturnPct ?? -Infinity)
-        : (selectedHoldingMovements.get(b.symbol) ?? -Infinity);
-      return holdingSort.value === 'return-asc' ? aReturn - bReturn : bReturn - aReturn;
-    });
-
-    el.innerHTML = sortedHoldings
-      .map((h) => {
-        const thesis = thesisMap[h.symbol];
-        const thesisHtml = thesis
-          ? `<a class="holding-thesis-link" href="${thesis.href}" title="${escapeHtml(thesis.title)}">Thesis →</a>`
-          : '<span class="holding-thesis-missing">No thesis</span>';
-        const tierHtml = h.sizeTier ? `<span class="tier-badge tier-${h.sizeTier.toLowerCase().replace(/[^a-z]/g, '-')}">${h.sizeTier}</span>` : '';
-        const hasSelectedMovement = !showSincePurchase && selectedHoldingMovements.has(h.symbol);
-        const selectedMovement = hasSelectedMovement ? selectedHoldingMovements.get(h.symbol) ?? null : null;
-        const headlineReturn = showSincePurchase ? h.simpleReturnPct : selectedMovement;
-
-        return `
-          <tr class="holding-row" data-symbol="${escapeHtml(h.symbol)}" tabindex="0" aria-label="Open ${escapeHtml(h.symbol)} details">
-            <td><span class="holding-symbol">${escapeHtml(h.symbol)}</span>${tierHtml}<br>${thesisHtml}</td>
-            <td class="${pctClass(headlineReturn)}">${showSincePurchase || hasSelectedMovement ? fmtPct(headlineReturn) : '—'}</td>
-            <td class="${pctClass(h.simpleReturnPct)}">${fmtPct(h.simpleReturnPct)}</td>
-            <td class="${pctClass(h.xirrPct)}">${fmtPct(h.xirrPct)}</td>
-            <td>${fmtPct(h.weightPct)}</td>
-            <td>${fmtPrice(h.currentPrice)}</td>
-            <td>${fmtPrice(h.avgBuyPrice)}</td>
-          </tr>
-        `;
-      })
-      .join('');
+    performanceForm.hidden=true;
+    performanceTo.value=range==='1d'?marketToday():performanceAsOf;
+    performanceFrom.value=range==='1d'?performanceTo.value:range==='since-inception'&&firstTradeDate?firstTradeDate:shiftDate(performanceAsOf,range);
+    loadPerformance(performanceFrom.value,performanceTo.value);
+  }));
+  function initializePerformance(asOf:string) {
+    performanceAsOf=asOf;
+    performanceFrom.max=performanceTo.max=marketToday();
+    const params=new URLSearchParams(window.location.search);
+    const isCustom=params.has('from')||params.has('to');
+    performanceTo.value=params.get('to')||asOf;
+    performanceFrom.value=params.get('from')||shiftDate(performanceTo.value,'1m');
+    setActive(isCustom?'custom':'1m');
+    performanceForm.hidden=!isCustom;
+    loadPerformance(performanceFrom.value,performanceTo.value,isCustom);
   }
-
-  holdingSort.addEventListener('change', () => renderHoldings(currentHoldings));
-
-  // Whole card navigates to the stock's detail page, except clicks on the
-  // thesis link (a real <a>, kept separate since nested anchors are invalid HTML).
-  document.querySelector('#holdings')!.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement;
-    if (target.closest('.holding-thesis a')) return;
-    const row = target.closest('.holding-row') as HTMLElement | null;
-    const symbol = row?.dataset.symbol;
-    if (symbol) window.location.href = `/portfolio/stock/${symbol.toLowerCase()}/`;
-  });
-
-  document.querySelector('#holdings')!.addEventListener('keydown', (e) => {
-    const keyboardEvent = e as KeyboardEvent;
-    if (keyboardEvent.key !== 'Enter' && keyboardEvent.key !== ' ') return;
-    const target = e.target as HTMLElement;
-    if (target.closest('.holding-thesis a')) return;
-    const row = target.closest('.holding-row') as HTMLElement | null;
-    const symbol = row?.dataset.symbol;
-    if (symbol) {
-      keyboardEvent.preventDefault();
-      window.location.href = `/portfolio/stock/${symbol.toLowerCase()}/`;
-    }
-  });
-
-  async function load() {
+  async function load(){
     try {
-      const [summaryRes, holdingsRes, allocationRes] = await Promise.all([
-        apiGet('/api/portfolio/summary'),
-        apiGet('/api/portfolio/holdings'),
-        apiGet('/api/portfolio/allocation'),
-      ]);
-      if (![summaryRes, holdingsRes, allocationRes].every((res) => res.ok)) throw new Error('Portfolio data unavailable');
-      const summary = await summaryRes.json();
-      renderKpis(summary);
+      const [s,h,a]=await Promise.all([apiGet('/api/portfolio/summary'),apiGet('/api/portfolio/holdings'),apiGet('/api/portfolio/allocation')]);
+      if(!s.ok||!h.ok)throw new Error('Portfolio unavailable');
+      summary=await s.json();
+      holdings=(await h.json()).holdings || [];
+      renderKpis();
+      renderHoldings();
       initializePerformance(summary.asOfDate);
-      const holdingsData = await holdingsRes.json();
-      currentHoldings = holdingsData.holdings || [];
-      renderHoldings(currentHoldings);
-      renderAllocation(await allocationRes.json(), summary.deployedPct, summary.cashPct);
-      return true;
+      if(a.ok)renderAllocation(await reconcileMissingClassifications(await a.json()));
+      else $('#allocation').innerHTML='<p class="loading">Allocation is temporarily unavailable.</p>';
     } catch {
-      document.querySelector('#kpis')!.innerHTML = '<p class="loading">Could not load the portfolio right now.</p>';
-      document.querySelector('#holdings')!.innerHTML = '<p class="loading">Holdings are temporarily unavailable. Please refresh and try again.</p>';
-      return false;
+      $('#kpis').innerHTML='<p class="loading">Could not load the portfolio right now.</p>';
+      $('#holdings').innerHTML='<p class="loading">Holdings are temporarily unavailable. Please refresh and try again.</p>';
+      performanceResult.innerHTML='<p class="loading">Performance unavailable. Please refresh and try again.</p>';
     }
   }
-
   load();
 </script>

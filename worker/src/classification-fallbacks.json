@@ -1,0 +1,21 @@
+{
+  "ADVAIT": {
+    "sector": "Power Infrastructure",
+    "industry": "Power transmission and renewable energy solutions",
+    "marketCap": 19086500000,
+    "capTier": "Micro",
+    "asOf": "2026-12-18",
+    "source": "https://www.ndtvprofit.com/stocks/advait-energy-transitions-ltd-share-price-ADVAIT",
+    "sectorSource": "https://www.advaitgroup.co.in/about-us-new/",
+    "alternateTicker": "ADVAIT.BO"
+  },
+  "MANAKCOAT": {
+    "sector": "Metals & Steel",
+    "industry": "Coated steel products",
+    "marketCap": 24159000000,
+    "capTier": "Micro",
+    "asOf": "2026-12-18",
+    "source": "https://finance-nimbus-production.finance.yahoo.com/quote/MANAKCOAT.NS/",
+    "sectorSource": "https://nsearchives.nseindia.com/corporate/MANAKCOAT_30102026121223_Investor_presentation-Q2s.pdf"
+  }
+}

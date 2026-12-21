@@ -1,6 +1,8 @@
 import { BROWSER_UA } from './newsfeeds.js';
 import { TRACKED_STOCKS } from './prices.js';
 import { PORTFOLIO_POLICY } from './portfolio-policy.js';
+import classificationFallbacks from './classification-fallbacks.json' with { type: 'json' };
+import sectorAudit from './sector-audit.json' with { type: 'json' };
 
 const PEER_STOCKS = Object.fromEntries(
   Object.values(PORTFOLIO_POLICY.approvedPeers).flat().map((peer) => [peer.symbol, peer.ticker])
@@ -34,13 +36,24 @@ async function getYahooAuth() {
 // coarse GICS buckets (e.g. both KMEW and KRISHNADEF land under "Industrials"),
 // which isn't useful for a 4-stock personal dashboard. Researched and confirmed
 // against each company's actual business (see conversation history) before overriding.
-const CLASSIFICATION_OVERRIDES = {
-  KRISHNADEF: { sector: 'Defence' },
-  KMEW: { sector: 'Marine' },
-  ANTHEM: { sector: 'CDMO' },
-  SKYGOLD: { sector: 'Jewellery' },
-  CNCRD: { sector: 'Railways' },
-};
+const CLASSIFICATION_OVERRIDES = Object.fromEntries(Object.entries(sectorAudit).map(([symbol, entry]) => [symbol, { sector: entry.sector }]));
+
+// A dated, sourced fallback is metadata only, not an invented full fundamentals snapshot.
+async function seedMissingClassifications(env) {
+  for (const [symbol, entry] of Object.entries(classificationFallbacks)) {
+    await env.DB.prepare(`
+      INSERT INTO fundamentals (symbol, sector, industry, market_cap, fetched_at)
+      VALUES (?, ?, ?, ?, ?)
+      ON CONFLICT(symbol) DO UPDATE SET
+        sector = COALESCE(NULLIF(fundamentals.sector, ''), excluded.sector),
+        industry = COALESCE(NULLIF(fundamentals.industry, ''), excluded.industry),
+        market_cap = CASE WHEN fundamentals.market_cap > 0 THEN fundamentals.market_cap ELSE excluded.market_cap END
+      WHERE fundamentals.sector IS NULL OR fundamentals.sector = ''
+         OR fundamentals.industry IS NULL OR fundamentals.industry = ''
+         OR fundamentals.market_cap IS NULL OR fundamentals.market_cap <= 0
+    `).bind(symbol, entry.sector, entry.industry, entry.marketCap, entry.asOf + 'T10:00:00Z').run();
+  }
+}
 
 async function fetchOneFundamentals(ticker, auth) {
   try {
@@ -150,6 +163,7 @@ async function fetchOneFundamentals(ticker, auth) {
 
 /** Fetches + upserts a fundamentals snapshot for every tracked stock. Best-effort per stock. */
 export async function fetchAndStoreFundamentals(env) {
+  await seedMissingClassifications(env);
   const auth = await getYahooAuth();
   if (!auth) return { updated: 0, failed: Object.keys(FUNDAMENTAL_RESEARCH_STOCKS) };
 
@@ -158,7 +172,12 @@ export async function fetchAndStoreFundamentals(env) {
   const failed = [];
 
   for (const [symbol, ticker] of Object.entries(FUNDAMENTAL_RESEARCH_STOCKS)) {
-    const f = await fetchOneFundamentals(ticker, auth);
+    let f = await fetchOneFundamentals(ticker, auth);
+    const alias = classificationFallbacks[symbol]?.alternateTicker;
+    if (alias && (!f || f.marketCap == null || f.marketCap <= 0)) {
+      const alternate = await fetchOneFundamentals(alias, auth);
+      if (alternate) f = f ? { ...f, marketCap: f.marketCap > 0 ? f.marketCap : alternate.marketCap, sector: f.sector || alternate.sector, industry: f.industry || alternate.industry } : alternate;
+    }
     if (!f) {
       failed.push(symbol);
       continue;
@@ -173,7 +192,9 @@ export async function fetchAndStoreFundamentals(env) {
          (symbol, sector, industry, market_cap, pe_ratio, forward_pe, target_mean_price, target_high_price, target_low_price, recommendation, debt_to_equity, revenue_growth, earnings_growth, revenue_growth_qoq, profit_growth_qoq, profit_at_recent_high, profit_pct_off_recent_high, latest_quarter_profit_cr, recent_high_quarter_profit_cr, fetched_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(symbol) DO UPDATE SET
-         sector = excluded.sector, industry = excluded.industry, market_cap = excluded.market_cap,
+         sector = COALESCE(NULLIF(excluded.sector, ''), fundamentals.sector),
+         industry = COALESCE(NULLIF(excluded.industry, ''), fundamentals.industry),
+         market_cap = CASE WHEN excluded.market_cap > 0 THEN excluded.market_cap ELSE fundamentals.market_cap END,
          pe_ratio = excluded.pe_ratio, forward_pe = excluded.forward_pe, target_mean_price = excluded.target_mean_price,
          target_high_price = excluded.target_high_price, target_low_price = excluded.target_low_price,
          recommendation = excluded.recommendation, debt_to_equity = excluded.debt_to_equity,
