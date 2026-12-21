@@ -1,4 +1,5 @@
 import classificationFallbacks from './classification-fallbacks.json' with { type: 'json' };
+import sectorAudit from './sector-audit.json' with { type: 'json' };
 /**
  * Comments + Likes + Portfolio API — a Cloudflare Worker backed by a D1 (SQLite) database.
  *
@@ -707,7 +708,7 @@ async function getFundamentals(url, env, cors) {
   const fundamentalsRow = await env.DB.prepare('SELECT * FROM fundamentals WHERE symbol = ?').bind(symbol).first();
   const fundamentals = fundamentalsRow
     ? {
-        sector: fundamentalsRow.sector,
+        sector: sectorAudit[symbol]?.sector || fundamentalsRow.sector,
         industry: fundamentalsRow.industry,
         marketCap: fundamentalsRow.market_cap,
         marketCapTier: marketCapTier(fundamentalsRow.market_cap),
@@ -1382,7 +1383,7 @@ async function getAllocation(env, cors) {
     const f = fundamentalsBySymbol.get(h.symbol);
 
     const fallback = classificationFallbacks[h.symbol];
-    const sector = f?.sector || fallback?.sector || 'Unknown';
+    const sector = sectorAudit[h.symbol]?.sector || f?.sector || fallback?.sector || 'Unknown';
     bySector.set(sector, (bySector.get(sector) || 0) + weightPct);
 
     const liveTier = marketCapTier(f?.market_cap);

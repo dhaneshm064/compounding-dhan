@@ -2,6 +2,7 @@ import { BROWSER_UA } from './newsfeeds.js';
 import { TRACKED_STOCKS } from './prices.js';
 import { PORTFOLIO_POLICY } from './portfolio-policy.js';
 import classificationFallbacks from './classification-fallbacks.json' with { type: 'json' };
+import sectorAudit from './sector-audit.json' with { type: 'json' };
 
 const PEER_STOCKS = Object.fromEntries(
   Object.values(PORTFOLIO_POLICY.approvedPeers).flat().map((peer) => [peer.symbol, peer.ticker])
@@ -35,15 +36,7 @@ async function getYahooAuth() {
 // coarse GICS buckets (e.g. both KMEW and KRISHNADEF land under "Industrials"),
 // which isn't useful for a 4-stock personal dashboard. Researched and confirmed
 // against each company's actual business (see conversation history) before overriding.
-const CLASSIFICATION_OVERRIDES = {
-  KRISHNADEF: { sector: 'Defence' },
-  KMEW: { sector: 'Marine' },
-  ANTHEM: { sector: 'CDMO' },
-  SKYGOLD: { sector: 'Jewellery' },
-  CNCRD: { sector: 'Railways' },
-  ADVAIT: { sector: classificationFallbacks.ADVAIT.sector },
-  MANAKCOAT: { sector: classificationFallbacks.MANAKCOAT.sector },
-};
+const CLASSIFICATION_OVERRIDES = Object.fromEntries(Object.entries(sectorAudit).map(([symbol, entry]) => [symbol, { sector: entry.sector }]));
 
 // A dated, sourced fallback is metadata only, not an invented full fundamentals snapshot.
 async function seedMissingClassifications(env) {

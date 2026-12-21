@@ -1,0 +1,57 @@
+{
+  "SKYGOLD": {
+    "sector": "Jewellery",
+    "source": "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf",
+    "reason": "B2B jewellery manufacturing"
+  },
+  "ANTHEM": {
+    "sector": "CDMO",
+    "source": "https://anthembio.com/third-party-code/",
+    "reason": "Contract development and manufacturing"
+  },
+  "KRISHNADEF": {
+    "sector": "Defence",
+    "source": "https://krishnaallied.com/about-krishna-allied/",
+    "reason": "Defence equipment and precision assemblies"
+  },
+  "SHREEREF": {
+    "sector": "Defence",
+    "source": "https://www.shreeref.com/img/Webcast/Reg%2030.%20Transcript%20of%20Earnings%20Conference%20Call%2026.05.2026.pdf",
+    "reason": "Management identifies defence as core; naval cooling systems"
+  },
+  "KMEW": {
+    "sector": "Marine Infrastructure",
+    "source": "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf",
+    "reason": "Dredging, shipbuilding and chartering"
+  },
+  "RATNAVEER": {
+    "sector": "Metals & Steel",
+    "source": "https://nsearchives.nseindia.com/corporate/RATNAVEER_30102026193505_Press_Release_signed.pdf",
+    "reason": "Existing stainless steel manufacturing; CCL is emerging"
+  },
+  "MANAKCOAT": {
+    "sector": "Metals & Steel",
+    "source": "https://nsearchives.nseindia.com/corporate/MANAKCOAT_30102026121223_Investor_presentation-Q2s.pdf",
+    "reason": "Coated and pre-painted steel products"
+  },
+  "HSCL": {
+    "sector": "Specialty Chemicals",
+    "source": "https://himadri.com/home/uploads/performance/financial_info_doc/1784116699_HSCL_Investor_Presentation_on_Financial_Results_Q1_ended_30.06.2026.PDF",
+    "reason": "Carbon black, coal tar pitch and specialty materials; battery materials are a growth initiative"
+  },
+  "ADVAIT": {
+    "sector": "Power Infrastructure",
+    "source": "https://www.advaitgroup.co.in/about-us-new/",
+    "reason": "Transmission equipment, grid infrastructure and EPC, with emerging new energy solutions"
+  },
+  "CNCRD": {
+    "sector": "Railways",
+    "source": "https://www.concordgroup.in/company",
+    "reason": "Railway signalling, propulsion, control and sensing"
+  },
+  "CREDITACC": {
+    "sector": "Microfinance",
+    "source": "https://www.creditaccessgrameen.in/",
+    "reason": "NBFC microfinance"
+  }
+}

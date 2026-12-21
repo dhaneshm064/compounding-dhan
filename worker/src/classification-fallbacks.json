@@ -10,12 +10,12 @@
     "alternateTicker": "ADVAIT.BO"
   },
   "MANAKCOAT": {
-    "sector": "Basic Materials",
+    "sector": "Metals & Steel",
     "industry": "Coated steel products",
     "marketCap": 24159000000,
     "capTier": "Micro",
     "asOf": "2026-12-18",
     "source": "https://finance-nimbus-production.finance.yahoo.com/quote/MANAKCOAT.NS/",
-    "sectorSource": "https://www.cholasecurities.com/stock-market/manaksia-coated-metals-and-industries-ltd/64847"
+    "sectorSource": "https://nsearchives.nseindia.com/corporate/MANAKCOAT_30102026121223_Investor_presentation-Q2s.pdf"
   }
 }

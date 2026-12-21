@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { activeTheses } from '../../lib/theses';
 import classificationFallbacks from '../../../worker/src/classification-fallbacks.json';
+import sectorAudit from '../../../worker/src/sector-audit.json';
 
 // Build-time map of each holding's live thesis, linked from its card to the
 // thesis page under My Journey. A new thesis card links on the next site build.
@@ -82,6 +83,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
 
   <script type="application/json" id="thesis-map" set:html={JSON.stringify(thesisBySymbol)} />
   <script type="application/json" id="classification-map" set:html={JSON.stringify(classificationFallbacks)} />
+  <script type="application/json" id="sector-audit-map" set:html={JSON.stringify(sectorAudit)} />
 </Base>
 
 <style is:global>
@@ -207,6 +209,9 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   .alloc-block { padding:1.1rem 1.2rem; min-width:0; }
   .alloc-block h3 { font-size:1rem; margin-bottom:.7rem; }
   .alloc-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.18rem .7rem; align-items:center; margin:.65rem 0; font-size:.85rem; }
+  .sector-companies { grid-column:1/-1; font-size:.72rem; color:var(--muted); margin-top:-.05rem; }
+  .sector-companies a { color:var(--muted); text-decoration:none; }
+  .sector-companies a:hover { color:var(--leaf-deep); text-decoration:underline; }
   .alloc-value { font-weight:800; }
   .alloc-track { grid-column:1/-1; height:6px; background:var(--line); border-radius:4px; overflow:hidden; }
   .alloc-track span { display:block; height:100%; border-radius:4px; }
@@ -239,6 +244,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   const apiGet = (path: string) => fetch(new URL(`${API_URL}${path}`));
   const thesisMap: Record<string, {title: string; href: string}> = JSON.parse(document.querySelector('#thesis-map')?.textContent || '{}');
   const classificationMap: Record<string,{sector:string;capTier:string;asOf:string;source:string}> = JSON.parse(document.querySelector('#classification-map')?.textContent || '{}');
+  const auditedSectors:Record<string,{sector:string;source:string;reason:string}> = JSON.parse(document.querySelector('#sector-audit-map')?.textContent || '{}');
   const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c] || c));
   const valid = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
@@ -520,11 +526,26 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
     const byCapTier=fill(alloc.byCapTier,'capTier');
     return {...alloc,bySector,byCapTier,classificationFallbacks:[...(alloc.classificationFallbacks||[]),...[...used].map(([symbol,asOf])=>({symbol,asOf}))]};
   }
+  // Each reviewed holding belongs to one primary current business. If a newly
+  // added holding is not yet audited, use the backend's complete sector split.
+  function auditedSectorAllocation(alloc:any) {
+    const weighted=holdings.filter(h=>valid(h.weightPct));
+    const sum=weighted.reduce((s,h)=>s+h.weightPct,0);
+    if(!weighted.length || weighted.some(h=>!auditedSectors[h.symbol]) || Math.abs(sum-100)>.15) return alloc;
+    const groups=new Map<string,{name:string;weightPct:number;symbols:string[]}>();
+    for(const h of weighted) {
+      const name=auditedSectors[h.symbol].sector;
+      const group=groups.get(name)||{name,weightPct:0,symbols:[]};
+      group.weightPct+=h.weightPct;group.symbols.push(h.symbol);groups.set(name,group);
+    }
+    return {...alloc,bySector:[...groups.values()].map(g=>({...g,weightPct:Math.round(g.weightPct*100)/100})).sort((a,b)=>b.weightPct-a.weightPct)};
+  }
   function renderAllocation(alloc:any) {
     const el=$('#allocation');
     if(!alloc || (!alloc.bySector?.length && !alloc.byCapTier?.length)){el.innerHTML='';return;}
+    alloc=auditedSectorAllocation(alloc);
     const colors=['#26935b','#d6a245','#64899d','#8c7baa','#98a36b','#467f92','#ba815d','#a89974','#7b9b86'];
-    const breakdown=(title:string,items:any[],note='')=>`<article class="panel alloc-block"><h3>${title}</h3>${items.length ? items.map((item,i)=>`<div class="alloc-row"><span>${escapeHtml(item.name)}</span><span class="alloc-value">${fmtWeight(item.weightPct)}</span><div class="alloc-track" aria-hidden="true"><span style="width:${clamp(item.weightPct)}%;background:${colors[i%colors.length]}"></span></div></div>`).join('') : '<p class="loading">No allocation data.</p>'}${note}</article>`;
+    const breakdown=(title:string,items:any[],note='')=>`<article class="panel alloc-block"><h3>${title}</h3>${items.length ? items.map((item,i)=>`<div class="alloc-row"><span>${escapeHtml(item.name)}</span><span class="alloc-value">${fmtWeight(item.weightPct)}</span><div class="alloc-track" aria-hidden="true"><span style="width:${clamp(item.weightPct)}%;background:${colors[i%colors.length]}"></span></div>${item.symbols?.length?`<div class="sector-companies">${item.symbols.map((symbol:string)=>`<a href="${escapeHtml(auditedSectors[symbol].source)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(auditedSectors[symbol].reason)}">${escapeHtml(symbol)}</a>`).join(" · ")}</div>`:""}</div>`).join('') : '<p class="loading">No allocation data.</p>'}${note}</article>`;
     const weights=holdings.filter(h=>valid(h.weightPct)).sort((a,b)=>b.weightPct-a.weightPct);
     const top3=weights.length?weights.slice(0,3).reduce((sum,h)=>sum+h.weightPct,0):null;
     const top=weights[0];
@@ -545,7 +566,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
         <div><span class="asof">Largest sector</span><span class="allocation-stat">${fmtWeight(alloc.bySector?.[0]?.weightPct)}</span><span class="asof">${escapeHtml(alloc.bySector?.[0]?.name || '')}</span></div>
         <div><span class="asof">Starter positions</span><span class="allocation-stat">${tiers[0].count} / ${holdings.length}</span></div>
       </div>
-      <div class="allocation-grid">${breakdown('Sector allocation',alloc.bySector || [])}<div class="alloc-side">${breakdown('Market capitalization',alloc.byCapTier || [],capNote)}
+      <div class="allocation-grid">${breakdown('Sector allocation',alloc.bySector || [],'<p class="cap-method">Primary operating business; custom sector groupings, not future growth themes. Select a ticker to view its source.</p>')}<div class="alloc-side">${breakdown('Market capitalization',alloc.byCapTier || [],capNote)}
       <article class="panel alloc-block"><h3>Position development</h3><div class="thesis-meter"><span>Published investment theses</span><strong>${thesisCount} / ${holdings.length}</strong></div>
         <div class="mini-track" role="img" aria-label="${thesisCount} of ${holdings.length} holdings have a published thesis"><span style="width:${coverage}%"></span></div>
         <div class="position-strip" aria-hidden="true">${tiers.filter(t=>t.count>0).map(t=>`<span style="width:${holdings.length?t.count/holdings.length*100:0}%;background:${t.color}"></span>`).join('')}</div>
