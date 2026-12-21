@@ -38,6 +38,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
           <button type="button" class="performance-preset" data-range="1w" aria-pressed="false">1W</button>
           <button type="button" class="performance-preset active" data-range="1m" aria-pressed="true">1M</button>
           <button type="button" class="performance-preset" data-range="3m" aria-pressed="false">3M</button>
+          <button type="button" class="performance-preset" data-range="6m" aria-pressed="false">6M</button>
           <button type="button" class="performance-preset" data-range="ytd" aria-pressed="false">YTD</button>
           <button type="button" class="performance-preset" data-range="custom" aria-pressed="false">Custom</button>
         </div>
@@ -279,10 +280,10 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   function shiftDate(value: string, range: string) {
     const date = new Date(value+'T00:00:00Z');
     if (range === '1w') date.setUTCDate(date.getUTCDate()-7);
-    if (range === '1m' || range === '3m') {
+    if (range === '1m' || range === '3m' || range === '6m') {
       const day = date.getUTCDate();
       date.setUTCDate(1);
-      date.setUTCMonth(date.getUTCMonth() - (range === '1m' ? 1 : 3));
+      date.setUTCMonth(date.getUTCMonth() - (range === '1m' ? 1 : range === '3m' ? 3 : 6));
       const end = new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();
       date.setUTCDate(Math.min(day,end));
     }
