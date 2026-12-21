@@ -1,0 +1,78 @@
+---
+type Review = {
+  reviewed:string; guidanceDate:string; period:string; headline:string; context:string;
+  longTermTargets?:{metric:string;original:string;target:string;note:string}[];
+  revenueProgress:{baseline:number;h1:number;target:number;remaining:number;percent:number;h2Growth:number;priorH2:number;targetLabel?:string;progressLabel?:string;note?:string};
+  columns:string[];rows:{metric:string;values:string[]}[];note:string;
+  guidance:{metric:string;outlook:string;actual:string;status:string}[];
+  sources:{label:string;url:string}[];
+};
+const {review}=Astro.props as {review:Review};
+const r=review.revenueProgress;
+const cr=(n:number)=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:1,minimumFractionDigits:1})+' Cr';
+const date=(iso:string)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+---
+<section class="annual-review" aria-label="Annual performance and management outlook">
+  <h3>Annual performance &amp; guidance</h3>
+  <div class="outlook">
+    <div class="outlook-header"><div><span class="eyebrow">{review.period}</span><h4>{review.headline}</h4></div><span class="asof">Guidance: {date(review.guidanceDate)}</span></div>
+    <p>{review.context}</p>
+    {review.longTermTargets?.length && <div class="long-term-grid">{review.longTermTargets.map(t=><div><span>{t.metric}</span><strong>{t.target}</strong><p>Previous: {t.original}</p><p class="subtle">{t.note}</p></div>)}</div>}
+    <div class="revenue-grid">
+      <div><span>FY26 baseline</span><strong>{cr(r.baseline)}</strong></div>
+      <div><span>{r.targetLabel ?? 'FY27 at 10% growth*'}</span><strong>{cr(r.target)}</strong></div>
+      <div><span>H2 FY27 required*</span><strong>{cr(r.remaining)}</strong></div>
+    </div>
+    <div class="progress-label"><span>H1 actual {cr(r.h1)}</span><strong>{r.percent}% {r.progressLabel ?? 'of implied full-year target'}</strong></div>
+    <div class="track" role="progressbar" aria-label="H1 revenue as share of FY27 target" aria-valuenow={r.percent} aria-valuemin="0" aria-valuemax="100"><div style={'width:'+Math.min(100,Math.max(0,r.percent))+'%'}></div></div>
+    <p class="subtle">{r.note ?? ('*10% is the minimum implied double-digit growth scenario, not a formal numerical forecast. H2 needs +'+r.h2Growth+'% YoY versus '+cr(r.priorH2)+' last H2.')}</p>
+  </div>
+  <h4 class="table-title">Historical financials <span>₹ crore unless stated</span></h4>
+  <div class="table-scroll" role="region" aria-label="Historical financial results" tabindex="0">
+    <table class="financials"><thead><tr><th scope="col">Metric</th>{review.columns.map(c=><th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{review.rows.map(row=><tr><th scope="row">{row.metric}</th>{row.values.map(v=><td>{v}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p class="subtle">{review.note}</p>
+  <h4 class="table-title">Management outlook &amp; latest progress</h4>
+  <div class="guidance-grid">{review.guidance.map(g=><div class="guidance-card"><div class="guidance-top"><strong>{g.metric}</strong><span>{g.status}</span></div><p>{g.outlook}</p><p class="subtle">Latest: {g.actual}</p></div>)}</div>
+  <p class="subtle">Reviewed {date(review.reviewed)} · {review.sources.map((s,i)=><>{i>0?' · ':''}<a href={s.url} rel="noopener">{s.label} ↗</a></>)}</p>
+</section>
+<style>
+.annual-review{margin:1.5rem 0 0;}
+.annual-review h3{font-size:1.1rem;margin:0 0 .65rem;}
+.outlook{border:1px solid var(--leaf);border-radius:var(--radius);padding:.9rem;background:var(--paper-2);}
+.outlook-header{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
+.eyebrow,.asof,.subtle{font-size:.73rem;color:var(--muted);line-height:1.5;}
+.outlook h4{margin:.2rem 0;font-size:1.1rem;color:var(--leaf-deep);}
+.outlook p{font-size:.82rem;line-height:1.5;margin:.5rem 0;}
+.long-term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.8rem 0;}
+.long-term-grid>div{padding:.75rem;border-radius:var(--radius);border:1px solid var(--leaf);background:var(--paper);min-width:0;}
+.long-term-grid span{display:block;font-size:.76rem;color:var(--muted);}
+.long-term-grid strong{display:block;font-size:clamp(1.2rem,3vw,1.55rem);color:var(--leaf-deep);margin:.25rem 0;}
+.long-term-grid p{margin:.2rem 0;}
+.revenue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.8rem 0;}
+.revenue-grid>div{border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);padding:.6rem;display:flex;flex-direction:column;gap:.25rem;min-width:0;}
+.revenue-grid span{font-size:.72rem;color:var(--muted);}
+.revenue-grid strong{font-size:clamp(.88rem,2vw,1.1rem);font-variant-numeric:tabular-nums;}
+.progress-label{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.74rem;}
+.track{height:.55rem;margin:.4rem 0;background:var(--line);border-radius:999px;overflow:hidden;}
+.track>div{height:100%;background:var(--leaf);border-radius:999px;}
+.table-title{font-size:.84rem;margin:1.1rem 0 .5rem;color:var(--leaf-deep);}
+.table-title span{font-size:.72rem;font-weight:400;color:var(--muted);}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);}
+.financials{width:100%;border-collapse:collapse;min-width:500px;font-size:.76rem;font-variant-numeric:tabular-nums;}
+.financials th,.financials td{padding:.55rem .6rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;}
+.financials th:first-child{text-align:left;white-space:normal;}
+.financials thead{background:var(--paper-2);}
+.financials tbody tr:last-child>*{border-bottom:0;}
+.financials th:last-child,.financials td:last-child{background:var(--paper-2);font-weight:750;}
+.guidance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;}
+.guidance-card{border:1px solid var(--line);border-radius:var(--radius);padding:.65rem .75rem;min-width:0;}
+.guidance-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem;font-size:.79rem;}
+.guidance-top span{color:var(--muted);font-size:.69rem;}
+.guidance-card p{font-size:.8rem;line-height:1.4;margin:.35rem 0 0;}
+.guidance-card p.subtle{font-size:.73rem;}
+.annual-review a{color:var(--leaf-deep);}
+@media(max-width:550px){.long-term-grid{grid-template-columns:1fr;}.guidance-grid{grid-template-columns:1fr;}.revenue-grid{grid-template-columns:1fr;}.revenue-grid>div{flex-direction:row;justify-content:space-between;align-items:center;}}
+</style>

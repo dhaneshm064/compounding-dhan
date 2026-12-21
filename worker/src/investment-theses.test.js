@@ -141,14 +141,33 @@ test('Anthem keeps July V1 and shows dated execution evidence only from the revi
   assert.equal(prior.milestones,undefined);
   assert.equal(prior.operatingScorecards,undefined);
   assert.equal(current.milestonesAsOf,'2026-12-21');
+  assert.equal(prior.annualReview,undefined);
+  assert.equal(current.annualReview.revenueProgress.target,2342.2);
+  assert.equal(current.annualReview.revenueProgress.remaining,1329.9);
+  assert.equal(current.annualReview.revenueProgress.percent,43.2);
+  assert.equal(current.annualReview.rows.length,10);
+  assert.ok(current.annualReview.rows.every(r=>r.values.length===current.annualReview.columns.length));
   assert.equal(current.milestones.length,5);
   assert.equal(new Set(current.milestones.map(m=>m.id)).size,5);
   assert.ok(current.milestones.every(m=>m.history.every(e=>e.date<=current.milestonesAsOf && e.value && e.url)));
   const score=current.operatingScorecards[0];
   assert.equal(score.periodEnd,'2026-09-30');
-  assert.equal(score.metrics.length,13);
-  assert.equal(new Set(score.metrics.map(m=>m.id)).size,13);
+  assert.equal(score.metrics.length,15);
+  assert.equal(new Set(score.metrics.map(m=>m.id)).size,15);
   assert.ok(score.metrics.every(m=>m.previous && m.latest && m.sources.length));
   assert.ok(score.metrics.find(m=>m.id==='unit-iii').latest.includes('Q1 FY27'));
   assert.equal(thesisFor('ANTHEM').operatingScorecards[0].reviewed,'2026-12-21');
+});
+
+test('Sky Gold annual review retains prior FY27 guidance and distinguishes revised FY30 targets', () => {
+  const current=thesisFor('SKYGOLD','2026-12-21');
+  const review=current.annualReview;
+  assert.equal(current.version,2);
+  assert.equal(review.revenueProgress.target,8100);
+  assert.equal(review.revenueProgress.remaining,3696.5);
+  assert.equal(review.revenueProgress.percent,54.4);
+  assert.equal(review.longTermTargets[0].target,'₹33,300 Cr');
+  assert.equal(review.longTermTargets[1].target,'₹1,800 Cr');
+  assert.ok(review.rows.every(r=>r.values.length===review.columns.length));
+  assert.equal(thesisFor('SKYGOLD','2026-12-20').annualReview,undefined);
 });

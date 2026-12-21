@@ -12,6 +12,7 @@ export function thesisFor(symbol, asOf) {
   const result = structuredClone(thesis);
   // A current review attached to an unchanged thesis must not leak into earlier decisions.
   if (asOf) {
+    if (result.annualReview && result.annualReview.reviewed > asOf) delete result.annualReview;
     if (result.milestonesAsOf && result.milestonesAsOf > asOf) {
       delete result.milestones;
       delete result.milestonesAsOf;
