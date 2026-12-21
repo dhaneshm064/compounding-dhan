@@ -1,5 +1,6 @@
 import classificationFallbacks from './classification-fallbacks.json' with { type: 'json' };
 import sectorAudit from './sector-audit.json' with { type: 'json' };
+import { buildRiskComparisons } from './risk.js';
 /**
  * Comments + Likes + Portfolio API — a Cloudflare Worker backed by a D1 (SQLite) database.
  *
@@ -627,7 +628,9 @@ async function getPerformance(url, env, cors) {
   if (actualTo !== requestedTo) warnings.push(`End date uses the previous Nifty 500 trading close on ${actualTo}.`);
   if (result.missingSymbols.length) warnings.push(`Missing price history for: ${result.missingSymbols.join(', ')}.`);
 
+  const risk = url.searchParams.get('risk') === '1' ? await buildRiskComparisons(env.DB, currentHoldings, pricesBySymbol, benchmarkPrices, actualFrom, actualTo, result.series, benchmarks) : undefined;
   return json({
+    ...(risk ? { risk } : {}),
     requestedRange: { from: requestedFrom, to: requestedTo },
     actualRange: { from: actualFrom, to: actualTo },
     firstTradeDate: firstTrade.date,
