@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import thesisData from '../../worker/src/investment-theses.json';
 
-type ThesisCard = (typeof thesisData.theses)[keyof typeof thesisData.theses][number];
+export type ThesisCard = (typeof thesisData.theses)[keyof typeof thesisData.theses][number];
 
 export interface HoldingThesis {
   symbol: string;

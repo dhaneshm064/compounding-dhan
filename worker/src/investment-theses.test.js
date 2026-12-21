@@ -99,3 +99,32 @@ function fakeCommitteeResponse(request) {
   } };
   throw new Error(`Unhandled role: ${role}`);
 }
+
+
+test('Sky Gold retains the original thesis through 20 December and selects v2 from the review date', () => {
+  const prior = thesisFor('SKYGOLD', '2026-12-20');
+  const current = thesisFor('SKYGOLD', '2026-12-21');
+  assert.equal(prior.version, 1);
+  assert.equal(prior.title, 'Cash-flow inflection');
+  assert.equal(prior.status, 'superseded');
+  assert.equal(current.version, 2);
+  assert.equal(current.status, 'active');
+  assert.equal(thesisFor('SKYGOLD').version, 2);
+  assert.equal(current.milestones.length, 5);
+  assert.equal(new Set(current.milestones.map(m => m.id)).size, 5);
+  for (const m of current.milestones) {
+    assert.ok(m.original && m.target && m.actual && m.deadline && m.history.length);
+    for (const e of m.history) assert.ok(e.date <= current.effectiveFrom && e.value && e.url);
+  }
+});
+
+test('quarterly Sky Gold review includes sourced, period-labelled metrics without altering archive', () => {
+  const current=thesisFor('SKYGOLD','2026-12-21');
+  const score=current.operatingScorecards[0];
+  assert.equal(score.periodEnd,'2026-09-30');
+  assert.equal(score.metrics.length,13);
+  assert.equal(new Set(score.metrics.map(m=>m.id)).size,13);
+  assert.ok(score.metrics.every(m=>m.previous && m.latest && m.sources.length>0));
+  assert.ok(score.metrics.find(m=>m.id==='ocf').latest.includes('H1 FY27'));
+  assert.equal(thesisFor('SKYGOLD','2026-12-20').operatingScorecards,undefined);
+});
