@@ -171,3 +171,26 @@ test('Sky Gold annual review retains prior FY27 guidance and distinguishes revis
   assert.ok(review.rows.every(r=>r.values.length===review.columns.length));
   assert.equal(thesisFor('SKYGOLD','2026-12-20').annualReview,undefined);
 });
+
+
+test('KMEW preserves its original V1 and selects the dated V2 with sourced guidance and milestones', () => {
+  const prior = thesisFor('KMEW', '2026-12-20');
+  const current = thesisFor('KMEW', '2026-12-21');
+  assert.equal(prior.version, 1);
+  assert.equal(prior.effectiveFrom, '2026-08-15');
+  assert.equal(prior.status, 'superseded');
+  assert.equal(prior.annualReview, undefined);
+  assert.equal(prior.operatingScorecards, undefined);
+  assert.equal(current.version, 2);
+  assert.equal(current.status, 'active');
+  assert.equal(thesisFor('KMEW').version, 2);
+  assert.equal(current.annualReview.revenueProgress.target, 461.3);
+  assert.equal(current.annualReview.revenueProgress.remaining, 275.08);
+  assert.ok(current.annualReview.rows.every(row => row.values.length === current.annualReview.columns.length));
+  assert.equal(current.milestones.length, 6);
+  assert.equal(new Set(current.milestones.map(m => m.id)).size, 6);
+  assert.ok(current.milestones.every(m => m.history.every(e => e.date <= current.effectiveFrom && e.value && e.url)));
+  assert.equal(current.operatingScorecards[0].metrics.length, 11);
+  assert.ok(current.operatingScorecards[0].metrics.every(m => m.previous && m.latest && m.sources.length));
+  assert.ok(current.operatingScorecards[0].metrics.find(m => m.id === 'fcf').latest.includes('−₹276.31 Cr'));
+});
