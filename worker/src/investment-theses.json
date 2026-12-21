@@ -1399,262 +1399,973 @@
         }
       }
     ],
-    "KMEW": [{
-      "symbol": "KMEW",
-      "version": 1,
-      "effectiveFrom": "2026-08-15",
-      "status": "active",
-      "title": "FY27 bridge to a contracted marine-infrastructure platform",
-      "tldr": "KMEW's dredging business must bridge FY27 and replenish its order book while two green tugs are built for long-duration charters starting in FY28. The charter annuity is contracted but not operating, and shipbuilding remains valuable upside that must first be proven through on-time delivery and acceptable returns.",
-      "horizon": "FY27–FY29, reviewed at every result, material order win and vessel-delivery update",
-      "coreThesis": "Knowledge Marine is moving from a predominantly lumpy, tender-led dredging contractor toward an asset-owning marine-infrastructure platform combining dredging, shipbuilding and long-duration charter income. The re-rating is justified only if the existing dredging operation can fund and bridge FY27, the unusually strong Q1 FY27 economics prove repeatable enough, and vessels under construction convert into on-time, cash-generating charter assets from FY28 without excessive dilution, leverage or working-capital stress.",
-      "mustHappen": [
-        "New dredging awards broadly replenish dredging revenue: quarterly book-to-bill should trend around or above 1, or the disclosed dredging order book must otherwise remain sufficient to support the FY27 bridge.",
-        "Subsequent results explain and substantially validate Q1 FY27's unusually high dredging segment margin; normalized operating economics must remain materially stronger than the roughly 30% downside case rather than depend on one exceptional contract.",
-        "The two contracted green tugs are constructed and commissioned in time for their October and November 2027 charter starts, converting capital work in progress into contracted revenue without material cost overruns.",
-        "The IWAI vessel programme, including the ten hybrid-electric passenger ferries due within ten months of the June 2026 award, reaches contractual milestones and establishes that the shipyard can deliver external commercial orders.",
-        "Receivables, debt and total project funding remain controlled while the company carries shipyard and vessel capex ahead of revenue generation."
-      ],
-      "supportingFactors": [
-        "The March 2026 unexecuted order book was already weighted toward charter and hire, including two approximately fifteen-year green-tug contracts, improving potential revenue duration once the vessels begin service.",
-        "India's Green Tug Transition Programme creates phased, policy-backed replacement demand at major ports; it supports the opportunity set but does not guarantee KMEW further awards.",
-        "KMEW's approved ten-year tonnage-tax option can structurally lower tax on qualifying dredging and chartering income and release cash for fleet investment; shipbuilding and other non-qualifying income must still be taxed separately.",
-        "The first external commercial shipbuilding award covers ten hybrid-electric ferries for IWAI and includes five years of maintenance support, providing an observable proof point for the new vertical.",
-        "The planned shipyard near Vadhavan Port and domestic green-vessel policies create capacity and demand optionality, but neither is included as certain value until execution is demonstrated.",
-        "DCI is both an incumbent and a material customer or contracting counterparty, making the relationship partly complementary rather than purely competitive."
-      ],
-      "thesisLegs": [
-        { "name": "Dredging bridge", "status": "proven-but-lumpy", "claim": "The established dredging operation must carry FY27, but its order book requires continuing tender replenishment and Q1 margins require validation." },
-        { "name": "Contracted charter annuity", "status": "contracted-not-operating", "claim": "Long-duration green-tug contracts can improve revenue quality after commissioning; they generate no operating proof while the vessels remain under construction." },
-        { "name": "Shipbuilding platform", "status": "unproven", "claim": "The IWAI programme and planned yard create material upside, but external delivery capability, margins and capital returns are not yet established." }
-      ],
-      "falsifiers": [
-        "The dredging order book falls below roughly ₹150 crore without credible replacement awards, or book-to-bill remains materially below 1 across successive reporting periods.",
-        "Operating margins revert toward roughly 30% and management cannot reconcile the Q1 FY27 margin spike to contract mix, execution or sustainable operating leverage.",
-        "Either green tug misses its contractual start materially, commissioning slips beyond Q3 FY28, or construction costs impair the economics of the fifteen-year charters.",
-        "The first external IWAI shipbuilding programme misses material delivery milestones or reveals that the yard cannot execute at acceptable margins and quality.",
-        "Receivable days deteriorate materially beyond the current roughly 109-day reference level, or capex produces sustained funding stress, excessive leverage or dilution.",
-        "Further material promoter selling, related-party concerns or weak disclosure reduce confidence that minority shareholders will participate in the platform's economics."
-      ],
-      "knownRisks": [
-        "Dredging tender and order-replenishment risk",
-        "Exceptional-margin normalization",
-        "Green-tug construction, commissioning and cost-overrun risk",
-        "Shipyard execution and first-delivery risk",
-        "Government-customer concentration and payment delays",
-        "Capital intensity, negative free cash flow and funding risk",
-        "Promoter selling and governance",
-        "Tonnage-tax qualification and compliance",
-        "Valuation and expectation risk"
-      ],
-      "valuationFrame": {
-        "referenceDate": "2026-08-15",
-        "referencePriceInr": 2731,
-        "referenceMarketCapCr": 6931,
-        "earningsCases": [
-          { "basis": "FY26 reported", "patCr": 79.1, "approxPe": 88 },
-          { "basis": "Trailing twelve months", "patCr": 132, "approxPe": 53 },
-          { "basis": "Q1 FY27 annualised", "patCr": 251, "approxPe": 28 }
+    "KMEW": [
+      {
+        "symbol": "KMEW",
+        "version": 1,
+        "effectiveFrom": "2026-08-15",
+        "status": "superseded",
+        "title": "FY27 bridge to a contracted marine-infrastructure platform",
+        "tldr": "KMEW's dredging business must bridge FY27 and replenish its order book while two green tugs are built for long-duration charters starting in FY28. The charter annuity is contracted but not operating, and shipbuilding remains valuable upside that must first be proven through on-time delivery and acceptable returns.",
+        "horizon": "FY27–FY29, reviewed at every result, material order win and vessel-delivery update",
+        "coreThesis": "Knowledge Marine is moving from a predominantly lumpy, tender-led dredging contractor toward an asset-owning marine-infrastructure platform combining dredging, shipbuilding and long-duration charter income. The re-rating is justified only if the existing dredging operation can fund and bridge FY27, the unusually strong Q1 FY27 economics prove repeatable enough, and vessels under construction convert into on-time, cash-generating charter assets from FY28 without excessive dilution, leverage or working-capital stress.",
+        "mustHappen": [
+          "New dredging awards broadly replenish dredging revenue: quarterly book-to-bill should trend around or above 1, or the disclosed dredging order book must otherwise remain sufficient to support the FY27 bridge.",
+          "Subsequent results explain and substantially validate Q1 FY27's unusually high dredging segment margin; normalized operating economics must remain materially stronger than the roughly 30% downside case rather than depend on one exceptional contract.",
+          "The two contracted green tugs are constructed and commissioned in time for their October and November 2027 charter starts, converting capital work in progress into contracted revenue without material cost overruns.",
+          "The IWAI vessel programme, including the ten hybrid-electric passenger ferries due within ten months of the June 2026 award, reaches contractual milestones and establishes that the shipyard can deliver external commercial orders.",
+          "Receivables, debt and total project funding remain controlled while the company carries shipyard and vessel capex ahead of revenue generation."
         ],
-        "interpretation": "The valuation conclusion is dominated by which earnings base is sustainable. The committee must not annualise Q1 FY27 until the dredging margin and contract mix are validated, and must not value uncommissioned charter or shipyard capacity as if already earning."
-      },
-      "monitoringMetrics": [
-        "Quarterly dredging order wins, dredging revenue and book-to-bill",
-        "Dredging segment result margin and consolidated EBITDA margin",
-        "Remaining dredging, charter and shipbuilding order book by start and delivery date",
-        "Green-tug construction progress, cost to complete and commissioning dates",
-        "IWAI vessel milestones, deliveries and realised shipbuilding margin",
-        "Capital work in progress converted to productive fixed assets",
-        "Operating cash flow, free cash flow, net debt and receivable days",
-        "Effective tax rate split between qualifying marine income and non-qualifying activities",
-        "Promoter shareholding changes"
-      ],
-      "evidenceSources": [
-        { "label": "FY26 investor presentation", "url": "https://nsearchives.nseindia.com/corporate/KMEW_01062026145434_Investor_Presentation-s.pdf" },
-        { "label": "Q1 FY27 integrated financial filing", "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_187496_14082026180849_iXBRL_WEB.html" },
-        { "label": "June 2026 investor call presentation", "url": "https://nsearchives.nseindia.com/corporate/KMEW_21062026215845_Intimation_Investor_Call_-_Hem--s.pdf" },
-        { "label": "IWAI hybrid-electric ferry award", "url": "https://nsearchives.nseindia.com/corporate/KMEW_20062026233911_Intimation_of_IWAI_20_Pax_Award.pdf" },
-        { "label": "Tonnage-tax approval announcement", "url": "https://nsearchives.nseindia.com/corporate/KMEW_23122025105553_Intimation_of_Press_Release.pdf" },
-        { "label": "Green Tug Transition Programme SOP", "url": "https://shipmin.gov.in/sites/default/files/GTTP%20SOP%20with%20forwarding%20letter.pdf" },
-        { "label": "June 2026 promoter-sale disclosure", "url": "https://nsearchives.nseindia.com/corporate/ixbrl/IT_24147_20260621_214934448_WEB.html" }
-      ],
-      "sourcePath": ""
-    }],
-    "KRISHNADEF": [{
-      "symbol": "KRISHNADEF",
-      "version": 1,
-      "effectiveFrom": "2026-08-12",
-      "status": "active",
-      "title": "Bulb-bar moat funding three defence optionalities",
-      "tldr": "Krishna Defence's niche naval bulb-bar franchise must keep replenishing orders and converting growth into cash while WaveOptix electronics, VABO composites and the Jalkapi underwater programme are treated as staged optionality—not current earnings. The balance sheet is strong, but product concentration and a demanding valuation leave little room for weak execution.",
-      "horizon": "FY27–FY30, reviewed at every result, material order, qualification and project milestone",
-      "coreThesis": "Krishna Defence has built a scarce, qualified position in Indian naval shipbuilding components, led by bulb bars, and should benefit from the long-duration domestic defence and shipbuilding cycle. The investment works only if the concentrated core franchise keeps winning and executing profitable orders with sound cash conversion, while management commercialises its electronics, composite and underwater-vehicle programmes in measured stages without allowing early optionality, related-party exposure or simultaneous capex demands to overwhelm a still-small company.",
-      "mustHappen": [
-        "The core defence and bulb-bar business replenishes its order book and sustains healthy revenue and EBITDA growth rather than relying on a short burst of tender execution.",
-        "EBITDA margin, working-capital days and operating cash conversion remain sound as scale and project complexity increase; PAT growth alone is not sufficient evidence.",
-        "VABO completes the remaining naval qualification process and converts approval into paid commercial orders with disclosed delivery economics.",
-        "WaveOptix produces verifiable operating progress and a growing share of associate profit without advances, guarantees or below-the-line accounting obscuring the core manufacturing result.",
-        "Jalkapi and the wider underwater-vehicle programme achieve disclosed technical, customer and commercial milestones while capex and funding remain controlled."
-      ],
-      "supportingFactors": [
-        "Naval-grade bulb bars require specialised rolling, metallurgy and customer qualification, creating switching friction once a supplier is approved for hull-critical programmes.",
-        "Krishna Defence appears to be the only currently identified domestic qualified producer of DMR-249A naval bulb bars and supplies principal Indian naval shipyards, but neither an independent government register nor company disclosure establishes its exact market share by ships, tonnes or value.",
-        "Indian defence indigenisation and the multi-year naval shipbuilding pipeline create a durable opportunity set, although budget growth is not the same as attributable company revenue.",
-        "The April 2025 bulb-bar capacity expansion and Bureau Veritas certification extend the core opportunity into higher volumes and commercial shipbuilding.",
-        "Low reported borrowings and available liquidity provide some capacity to fund development, subject to working-capital and related-party discipline."
-      ],
-      "thesisLegs": [
-        { "name": "Naval bulb bars and defence components", "status": "proven-but-concentrated", "claim": "The qualified core franchise has scaled rapidly, but product-wise revenue and customer concentration are not formally disclosed and tender replenishment remains essential." },
-        { "name": "WaveOptix defence electronics", "status": "early-commercial-associate", "claim": "The 40%-owned associate has developed RF-over-fibre capability; its revenue is not assumed to consolidate into Krishna Defence's operating revenue, and contribution must be judged through disclosed associate profit and cash economics." },
-        { "name": "VABO composite doors and hatches", "status": "qualification-stage", "claim": "The 51%-owned venture could expand content per ship after naval approval, but successful tests and management timelines are not yet repeat commercial revenue." },
-        { "name": "Jalkapi and underwater vehicles", "status": "pre-commercial", "claim": "The programme demonstrates technical ambition and strategic relevance, but no repeatable revenue model, contract value or delivery economics have yet been established." }
-      ],
-      "falsifiers": [
-        "Core order intake persistently trails core revenue, or the dated order book falls below a reasonable execution runway without replacement awards.",
-        "Core revenue or EBITDA growth slows materially while working-capital days, receivables or operating cash conversion deteriorate.",
-        "Bulb-bar or major-customer concentration remains high while the core franchise loses share, pricing power, qualification or naval programme demand.",
-        "VABO, WaveOptix or Jalkapi repeatedly miss disclosed milestones or consume material capital without customer-funded orders and measurable economic progress.",
-        "Material promoter selling, dilution, related-party transfers, guarantees or weak disclosure reduce confidence in minority-shareholder economics.",
-        "Earnings growth no longer supports the absolute valuation, producing simultaneous growth disappointment and multiple compression."
-      ],
-      "knownRisks": [
-        "Bulb-bar product concentration",
-        "Government and shipyard customer concentration",
-        "Tender and order-book lumpiness",
-        "Three simultaneous early-stage ventures",
-        "Defence qualification and delivery delays",
-        "Working-capital and cash-conversion risk",
-        "Associate accounting and related-party exposure",
-        "Small management and operating scale",
-        "Promoter dilution or selling",
-        "Valuation and expectation risk"
-      ],
-      "valuationFrame": {
-        "referenceDate": "2026-09-08",
-        "referencePriceInr": 1111.6,
-        "referenceMarketCapCr": 1662,
-        "referencePriceToBook": 8.2,
-        "earningsCases": [
-          { "basis": "Trailing earnings at the reference date", "approxPe": 36.8 }
+        "supportingFactors": [
+          "The March 2026 unexecuted order book was already weighted toward charter and hire, including two approximately fifteen-year green-tug contracts, improving potential revenue duration once the vessels begin service.",
+          "India's Green Tug Transition Programme creates phased, policy-backed replacement demand at major ports; it supports the opportunity set but does not guarantee KMEW further awards.",
+          "KMEW's approved ten-year tonnage-tax option can structurally lower tax on qualifying dredging and chartering income and release cash for fleet investment; shipbuilding and other non-qualifying income must still be taxed separately.",
+          "The first external commercial shipbuilding award covers ten hybrid-electric ferries for IWAI and includes five years of maintenance support, providing an observable proof point for the new vertical.",
+          "The planned shipyard near Vadhavan Port and domestic green-vessel policies create capacity and demand optionality, but neither is included as certain value until execution is demonstrated.",
+          "DCI is both an incumbent and a material customer or contracting counterparty, making the relationship partly complementary rather than purely competitive."
         ],
-        "interpretation": "A lower multiple than selected listed defence peers does not make the shares cheap in absolute terms. The valuation requires sustained core earnings and cash growth; no premium is assigned to VABO, WaveOptix or Jalkapi until dated operating and commercial milestones are evidenced."
-      },
-      "monitoringMetrics": [
-        "Core defence revenue and EBITDA growth, not PAT alone",
-        "Dated order book, new orders, revenue execution and book-to-bill",
-        "Bulb-bar capacity utilisation, pricing and audited product mix",
-        "Revenue and order concentration by customer and shipbuilding programme",
-        "EBITDA margin, operating cash flow, receivable days and working-capital days",
-        "Net cash or debt, capex commitments and liquidity",
-        "VABO naval qualification, first paid order, deliveries and realised margin",
-        "WaveOptix revenue, profit contribution, cash flow, advances and guarantees",
-        "Jalkapi technical milestones, customer acceptance, contract value and capital required",
-        "Promoter holding, dilution, related-party transactions and contingent liabilities",
-        "Valuation versus normalised core earnings growth"
-      ],
-      "openQuestions": [
-        "What is the latest company-confirmed order book by product and execution date? The FY26 presentation indicates approximately ₹196 crore at 31 March 2026, while later third-party estimates require reconciliation.",
-        "What audited share of revenue, EBITDA and order book comes from bulb bars, the five largest customers and individual naval programmes?",
-        "Of the naval and commercial ships currently under construction in India, how many use Krishna Defence bulb bars, and what percentage of domestic bulb-bar demand does the company supply by tonnes and value? Management's approximately 4–6% figure refers to bulb-bar tonnage relative to a ship's deadweight, not Krishna Defence's share of Indian ships.",
-        "Was the approximately ₹45.6 crore specialised-steel order incremental to the March 2026 order book, and what margin and working-capital profile does it carry?",
-        "What qualification steps remain for VABO, and what customer commitment follows successful naval trials?",
-        "How are WaveOptix's associate contribution, ₹6 crore corporate guarantee and advances reflected in Krishna Defence's reported profit, cash exposure and contingent liabilities?",
-        "What are the contracted economics, delivery schedule and remaining capital requirement for Jalkapi and the Chennai facility?",
-        "How much of the historical promoter-holding change came from dilution, warrants or ESOPs rather than open-market selling?"
-      ],
-      "evidenceSources": [
-        { "label": "FY26 investor presentation", "url": "https://nsearchives.nseindia.com/corporate/KRISHNA_21052026182911_InvestorPPT.pdf" },
-        { "label": "FY26 earnings-call transcript", "url": "https://nsearchives.nseindia.com/corporate/KRISHNA_27052026160020_Transcript.pdf" },
-        { "label": "Q1 FY27 consolidated integrated filing", "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_186177_12082026202007_iXBRL_WEB.html" },
-        { "label": "FY26 consolidated filing and related-party disclosures", "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_159519_20052026234824_iXBRL_WEB.html" },
-        { "label": "FY25 filing confirming the WaveOptix stake increase", "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_92391_21052025124835_iXBRL_WEB.html" }
-      ],
-      "sourcePath": ""
-    }],
-    "CREDITACC": [{
-      "symbol": "CREDITACC",
-      "version": 1,
-      "effectiveFrom": "2026-08-15",
-      "status": "active",
-      "title": "Credit-cost normalisation plus Project Shakti diversification",
-      "tldr": "CreditAccess must grow through the microfinance recovery without recreating borrower stress, while Project Shakti expands retail finance toward 24–25% of AUM without sacrificing asset quality, NIM, ROA or ROE. A re-rating depends on diversification actually reducing cyclicality; one low-credit-cost quarter is not enough.",
-      "horizon": "FY27–FY29 for recovery and initial diversification proof; Project Shakti reviewed as a longer-duration strategy",
-      "coreThesis": "CreditAccess Grameen entered the post-FY25 microfinance recovery with greater scale, capital strength and operating resilience than many pure-play peers. The investment requires credit costs and profitability to normalise near management's FY27 ranges without renewed underwriting deterioration, while Project Shakti must progressively convert trusted microfinance customers into sound individual and secured borrowers. A durable re-rating depends on diversification reducing earnings cyclicality; one low-credit-cost quarter is recovery evidence, not proof that the structural microfinance risk has disappeared.",
-      "mustHappen": [
-        "FY27 credit cost settles within or better than management's 3.0–4.0% guidance without relying on unusually low quarterly provisioning or aggressive write-offs.",
-        "AUM grows within the guided 20–25% range while collection efficiency, borrower indebtedness and early-delinquency indicators show that growth is not recreating the FY25 over-leverage cycle.",
-        "NIM, cost-to-income, ROA and ROE remain broadly consistent with management's FY27 ranges as credit cost normalises above Q1's unusually low level.",
-        "Retail finance grows from 20.6% of AUM toward management's 24–25% FY27 target, with separately disclosed asset quality, yields and vintage performance that demonstrate sound underwriting rather than simple balance-sheet reclassification.",
-        "Funding access, capital adequacy and liquidity remain resilient through the recovery and diversification investment."
-      ],
-      "supportingFactors": [
-        "CreditAccess has the largest operating platform among Indian NBFC-MFIs and entered FY27 with capital adequacy materially above its regulatory requirement.",
-        "Industry guardrails on lender count, borrower indebtedness and bureau checks should improve new-vintage quality, but their durability across a full credit cycle remains unproven.",
-        "Project Shakti uses existing customer relationships to originate larger individual and secured products, potentially lowering acquisition cost and improving lifetime customer economics.",
-        "The FY27 recovery provides internal earnings capacity to fund diversification if asset quality remains controlled."
-      ],
-      "thesisLegs": [
-        { "name": "Microfinance franchise", "status": "proven-but-cyclical", "claim": "Scale, distribution, customer relationships and funding resilience are established, but unsecured group lending remains exposed to borrower leverage, agriculture, regulation and political intervention." },
-        { "name": "Credit-cost recovery", "status": "in-progress", "claim": "Asset quality and earnings are recovering from FY25 stress; Q1 FY27's 0.72% credit cost is not assumed to be the sustainable run rate." },
-        { "name": "Project Shakti", "status": "early-evidence", "claim": "Retail finance mix has increased rapidly; confirmation requires continued book growth while maintaining acceptable credit cost, NIM, ROA, ROE and capital strength, and its secured and individual-loan vintages have not yet been proven through a downturn." },
-        { "name": "Structural re-rating", "status": "optionality", "claim": "A higher valuation multiple may follow demonstrably lower earnings volatility, but price stagnation or peer re-rating is not itself evidence of undervaluation." }
-      ],
-      "falsifiers": [
-        "Credit cost exceeds the FY27 guided range without a clearly temporary external cause, or new loan vintages show renewed deterioration despite industry guardrails.",
-        "AUM growth is achieved through higher borrower leverage, weaker collections, deteriorating PAR buckets or rising write-offs.",
-        "Retail finance fails to approach the 24–25% FY27 mix target, or Project Shakti's individual or secured products produce materially worse asset quality, adverse selection, weak unit economics or persistent margin dilution.",
-        "Capital adequacy, liquidity or lender confidence weakens materially, including covenant pressure or constrained wholesale funding access.",
-        "Regulatory pricing changes materially compress risk-adjusted margins without an offsetting improvement in funding cost, operating efficiency or credit loss.",
-        "Management obscures the economics or asset quality of the retail-finance transition through insufficient segment and vintage disclosure."
-      ],
-      "knownRisks": [
-        "Structural microfinance cyclicality",
-        "Unsecured borrower over-leverage",
-        "Political and regulatory intervention",
-        "Agricultural and rural-income shocks",
-        "Wholesale funding and leverage",
-        "Project Shakti underwriting and execution",
-        "Margin compression from secured-product mix",
-        "Credit-cost base effects",
-        "Valuation based on an unrepresentative earnings period"
-      ],
-      "valuationFrame": {
-        "referenceDate": "2026-09-02",
-        "referencePriceInr": 1405,
-        "referenceMarketCapCr": 22544,
-        "referencePriceToBook": 2.85,
-        "earningsCases": [
-          { "basis": "Trailing twelve months after Q1 FY27", "approxPe": 18.6 },
-          { "basis": "FY26 reported profit", "approxPe": 29 }
+        "thesisLegs": [
+          {
+            "name": "Dredging bridge",
+            "status": "proven-but-lumpy",
+            "claim": "The established dredging operation must carry FY27, but its order book requires continuing tender replenishment and Q1 margins require validation."
+          },
+          {
+            "name": "Contracted charter annuity",
+            "status": "contracted-not-operating",
+            "claim": "Long-duration green-tug contracts can improve revenue quality after commissioning; they generate no operating proof while the vessels remain under construction."
+          },
+          {
+            "name": "Shipbuilding platform",
+            "status": "unproven",
+            "claim": "The IWAI programme and planned yard create material upside, but external delivery capability, margins and capital returns are not yet established."
+          }
         ],
-        "interpretation": "The apparent valuation depends materially on Q1 FY27's recovery and very low credit cost. The committee must normalise earnings toward management's full-year 3.0–4.0% credit-cost range and value Project Shakti only as its separate asset-quality and return record develops."
+        "falsifiers": [
+          "The dredging order book falls below roughly ₹150 crore without credible replacement awards, or book-to-bill remains materially below 1 across successive reporting periods.",
+          "Operating margins revert toward roughly 30% and management cannot reconcile the Q1 FY27 margin spike to contract mix, execution or sustainable operating leverage.",
+          "Either green tug misses its contractual start materially, commissioning slips beyond Q3 FY28, or construction costs impair the economics of the fifteen-year charters.",
+          "The first external IWAI shipbuilding programme misses material delivery milestones or reveals that the yard cannot execute at acceptable margins and quality.",
+          "Receivable days deteriorate materially beyond the current roughly 109-day reference level, or capex produces sustained funding stress, excessive leverage or dilution.",
+          "Further material promoter selling, related-party concerns or weak disclosure reduce confidence that minority shareholders will participate in the platform's economics."
+        ],
+        "knownRisks": [
+          "Dredging tender and order-replenishment risk",
+          "Exceptional-margin normalization",
+          "Green-tug construction, commissioning and cost-overrun risk",
+          "Shipyard execution and first-delivery risk",
+          "Government-customer concentration and payment delays",
+          "Capital intensity, negative free cash flow and funding risk",
+          "Promoter selling and governance",
+          "Tonnage-tax qualification and compliance",
+          "Valuation and expectation risk"
+        ],
+        "valuationFrame": {
+          "referenceDate": "2026-08-15",
+          "referencePriceInr": 2731,
+          "referenceMarketCapCr": 6931,
+          "earningsCases": [
+            {
+              "basis": "FY26 reported",
+              "patCr": 79.1,
+              "approxPe": 88
+            },
+            {
+              "basis": "Trailing twelve months",
+              "patCr": 132,
+              "approxPe": 53
+            },
+            {
+              "basis": "Q1 FY27 annualised",
+              "patCr": 251,
+              "approxPe": 28
+            }
+          ],
+          "interpretation": "The valuation conclusion is dominated by which earnings base is sustainable. The committee must not annualise Q1 FY27 until the dredging margin and contract mix are validated, and must not value uncommissioned charter or shipyard capacity as if already earning."
+        },
+        "monitoringMetrics": [
+          "Quarterly dredging order wins, dredging revenue and book-to-bill",
+          "Dredging segment result margin and consolidated EBITDA margin",
+          "Remaining dredging, charter and shipbuilding order book by start and delivery date",
+          "Green-tug construction progress, cost to complete and commissioning dates",
+          "IWAI vessel milestones, deliveries and realised shipbuilding margin",
+          "Capital work in progress converted to productive fixed assets",
+          "Operating cash flow, free cash flow, net debt and receivable days",
+          "Effective tax rate split between qualifying marine income and non-qualifying activities",
+          "Promoter shareholding changes"
+        ],
+        "evidenceSources": [
+          {
+            "label": "FY26 investor presentation",
+            "url": "https://nsearchives.nseindia.com/corporate/KMEW_01062026145434_Investor_Presentation-s.pdf"
+          },
+          {
+            "label": "Q1 FY27 integrated financial filing",
+            "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_187496_14082026180849_iXBRL_WEB.html"
+          },
+          {
+            "label": "June 2026 investor call presentation",
+            "url": "https://nsearchives.nseindia.com/corporate/KMEW_21062026215845_Intimation_Investor_Call_-_Hem--s.pdf"
+          },
+          {
+            "label": "IWAI hybrid-electric ferry award",
+            "url": "https://nsearchives.nseindia.com/corporate/KMEW_20062026233911_Intimation_of_IWAI_20_Pax_Award.pdf"
+          },
+          {
+            "label": "Tonnage-tax approval announcement",
+            "url": "https://nsearchives.nseindia.com/corporate/KMEW_23122025105553_Intimation_of_Press_Release.pdf"
+          },
+          {
+            "label": "Green Tug Transition Programme SOP",
+            "url": "https://shipmin.gov.in/sites/default/files/GTTP%20SOP%20with%20forwarding%20letter.pdf"
+          },
+          {
+            "label": "June 2026 promoter-sale disclosure",
+            "url": "https://nsearchives.nseindia.com/corporate/ixbrl/IT_24147_20260621_214934448_WEB.html"
+          }
+        ],
+        "sourcePath": "",
+        "effectiveTo": "2026-12-20",
+        "shortForm": {
+          "thesis": "Dredging must bridge FY27 as KMEW builds a marine infrastructure platform with long-duration charter income and external shipbuilding. Two contracted green tugs are not yet earning revenue.",
+          "monitor": [
+            "Dredging order replenishment and repeatability of Q1 FY27 margins.",
+            "Green tug construction and charter starts in Oct/Nov 2027; IWAI ferry delivery by Apr 2027.",
+            "Capex, cash conversion, receivables and funding discipline."
+          ],
+          "breaks": "Dredging orders or margins collapse, key vessel milestones are missed, or funding and governance undermine per-share value."
+        }
       },
-      "monitoringMetrics": [
-        "Credit cost, provisions, write-offs and recoveries",
-        "GNPA, NNPA, PAR 0/30/60/90 and collection efficiency by loan vintage",
-        "AUM and disbursement growth versus active-borrower and average-ticket growth",
-        "Borrower lender-count and total-indebtedness distribution",
-        "NIM, cost of funds, cost-to-income, ROA and ROE",
-        "Retail-finance AUM growth and mix versus the 24–25% FY27 target",
-        "Retail, individual and secured product yields, NIM contribution, credit cost and product-level asset quality",
-        "Unnati and Unnati Lite cohort performance and repeat-customer conversion",
-        "Capital adequacy, debt-to-equity, liquidity and lender concentration",
-        "Geographic, agricultural and customer concentration",
-        "Final RBI pricing rules and quantified impact on yield and margin"
-      ],
-      "openQuestions": [
-        "How much of Q1 FY27's 0.72% credit cost reflects recoveries, provision releases, write-off timing or genuinely cleaner new vintages?",
-        "What are PAR, loss, yield and operating-cost metrics for Project Shakti products by origination vintage?",
-        "How much of retail finance is legally secured today, and what collateral, loan-to-value and recovery experience supports it?",
-        "Can management reconcile the ₹50,000 crore retail ambition and secured-mix target to the stated ten-year Project Shakti horizon and near-term capital plan?",
-        "What is the quantified effect of any final RBI pricing reform? The August 2026 proposal described in the investor note remains a forward item requiring primary-source confirmation."
-      ],
-      "evidenceSources": [
-        { "label": "Q4 FY26 results and Project Shakti announcement", "url": "https://nsearchives.nseindia.com/corporate/CREDITACC_08052026180339_Press_Release.pdf" },
-        { "label": "RBI regulatory framework for microfinance loans", "url": "https://systemhealth.rbi.org.in/Scripts/BS_ViewMasDirections.aspx_id%3D12256%282%29.html" },
-        { "label": "CreditAccess Grameen company disclosures", "url": "https://www.creditaccessgrameen.in/investors/" }
-      ],
-      "sourcePath": ""
-    }]
+      {
+        "symbol": "KMEW",
+        "version": 2,
+        "effectiveFrom": "2026-12-21",
+        "status": "active",
+        "title": "Execution accelerating; fleet and shipyard returns must follow",
+        "tldr": "Dredging and shipbuilding are scaling faster than originally expected, while a third green tug strengthens future contracted income. The next test is converting heavy investment into cash-generating vessels, on-time customer deliveries and sustainable per-share returns.",
+        "horizon": "FY27–FY29; review quarterly and on material awards and vessel deliveries.",
+        "coreThesis": "KMEW is transitioning from a tender-led dredging contractor to an integrated, asset-owning marine infrastructure platform. Dredging is the near-term earnings engine; external shipbuilding establishes execution capability; long-duration charters can improve revenue visibility once the vessels operate. Growth and margin upgrades strengthen the thesis, but capital productivity, cash conversion and funding discipline determine whether growth compounds shareholder value.",
+        "shortForm": {
+          "thesis": "Scale dredging and external shipbuilding through FY27–FY28, then turn commissioned green tugs and other charter assets into recurring contracted income. Productive capex and cash conversion must validate the growth.",
+          "changed": "FY27 revenue growth expectation rose from 30–40% to 60%, then to a conditional 80%; dredging backlog reached ₹468 Cr and a third green tug was awarded. H1 PAT exceeded FY26 PAT, but capex of ₹320 Cr drove negative free cash flow and the August equity raise adds a per-share hurdle.",
+          "monitor": [
+            "FY27 revenue toward ₹461 Cr (80% growth scenario); sustainable EBITDA margin above 45%.",
+            "Dredging order replenishment, New Mangalore execution, shipbuilding growth and IWAI delivery milestones.",
+            "Saphale phase 1 (Feb 2027), green tug charters (Dec 2027 and Sep 2028), operating cash flow, debt, dilution and returns."
+          ],
+          "breaks": "Tender wins and margins weaken materially, shipyard or vessel deadlines slip substantially, or capex and equity dilution fail to generate adequate cash and per-share earnings.",
+          "conviction": "Strengthened operationally — large awards and earnings growth; capital allocation and commissioning remain the key risks."
+        },
+        "mustHappen": [
+          "Execute the enlarged dredging book, including the ₹256.92 Cr New Mangalore award, and replenish tender wins as contracts run off.",
+          "Achieve sustained operating profitability; reconcile normalisation from the exceptional Q1 dredging segment result and test the >45% consolidated EBITDA margin ambition.",
+          "Scale external shipbuilding, complete the Saphale yard and deliver IWAI orders on time; verify sustained margins and return on invested capital.",
+          "Commission the first two green tugs by their current December 2027 charter starts and the third in September 2028; avoid material cost overruns.",
+          "Convert operating earnings into cash, fund growth prudently and demonstrate incremental returns and diluted EPS growth after equity issuance."
+        ],
+        "supportingFactors": [
+          "November balance order book ₹1,732.55 Cr: dredging ₹467.75 Cr, charter and hire ₹1,100.39 Cr and external shipbuilding ₹164.42 Cr.",
+          "Three 15-year green tug contracts total ₹929.52 Cr; simple contract-value annual average is ~₹62 Cr once all operate, not an annual revenue forecast.",
+          "Saphale phase 1 development is expected by Feb 2027 with capacity of up to 14 vessels annually; full commissioning discussed after Q4 FY27.",
+          "H1 FY27 consolidated revenue ₹186.22 Cr, EBITDA ₹101.71 Cr and PAT ₹84.28 Cr; charter and hire is only ~5% of H1 revenue.",
+          "Tonnage tax may support qualifying marine income; shipbuilding remains subject to normal corporate tax. Monitor actual effective tax and compliance."
+        ],
+        "thesisLegs": [
+          {
+            "name": "Dredging bridge",
+            "status": "proven-but-lumpy",
+            "claim": "Larger awards and strong H1 results validate opportunity; the monsoon-sensitive mix, replenishment and execution still matter."
+          },
+          {
+            "name": "External shipbuilding",
+            "status": "in-progress",
+            "claim": "Q2 revenue reached ₹40.5 Cr, but IWAI delivery and full yard commissioning remain unproven milestones."
+          },
+          {
+            "name": "Contracted charter annuity",
+            "status": "contracted-not-operating",
+            "claim": "Three green tugs underpin future contracted income; none of these awards provides operating proof before commissioning."
+          }
+        ],
+        "falsifiers": [
+          "Dredging backlog falls below roughly ₹150 Cr without replacement awards or book-to-bill remains materially below 1 over several periods.",
+          "Margins deteriorate materially and cannot be explained by mix or seasonality; sustained EBITDA margins below 35% warrant review, and economics reverting toward the original ~30% downside case would challenge the thesis.",
+          "Material IWAI vessel or shipyard delays, green tug starts slipping beyond Q3 FY28 for the first two, or substantial construction cost overruns.",
+          "Cash conversion remains weak after fleet expansion, with debt, equity dilution or capital returns undermining per-share earnings.",
+          "Material governance concerns, promoter selling, related-party transactions or inadequate disclosure impair confidence."
+        ],
+        "knownRisks": [
+          "Tender replenishment and monsoon seasonality",
+          "Margin normalisation and customer concentration",
+          "Shipyard and vessel commissioning",
+          "Capital intensity, cash conversion, leverage and dilution",
+          "Tonnage-tax eligibility and governance",
+          "Valuation expectations"
+        ],
+        "valuationFrame": {
+          "referenceDate": "2026-12-21",
+          "referencePriceInr": 713.3,
+          "referenceMarketCapCr": 9046.2,
+          "earningsCases": [
+            {
+              "basis": "FY26 reported PAT attributable to owners (approx.)",
+              "patCr": 78.8,
+              "approxPe": 114.8
+            },
+            {
+              "basis": "TTM through Sep 2026 PAT attributable to owners (approx.)",
+              "patCr": 137.3,
+              "approxPe": 65.9
+            }
+          ],
+          "interpretation": "21 Dec close after the 5-for-1 split; market cap uses 12.6822 Cr shares disclosed on 6 Nov. Approximate attributable TTM PAT = FY26 owner PAT (~₹78.80 Cr) less H1 FY26 (~₹22.47 Cr) plus H1 FY27 (~₹80.95 Cr). Historical multiples are not forward valuations; do not annualise an exceptional half-year. Management's revenue and EBITDA margin ambitions are not PAT guidance."
+        },
+        "monitoringMetrics": [
+          "Dredging order book, replenishment and book-to-bill",
+          "Revenue growth, dredging and shipbuilding segment EBIT margins, consolidated EBITDA",
+          "Shipbuilding orders, IWAI delivery, Saphale commissioning and capacity utilisation",
+          "Green tug cost to complete, charter commencement and actual revenue",
+          "Cash purchases of PPE, CWIP, operating cash flow, free cash flow, receivable days and gross debt",
+          "Effective tax rate, diluted earnings per share, share count and promoter shareholding"
+        ],
+        "openQuestions": [
+          "Can the 80% FY27 expectation be achieved, and will management formalise the FY28/FY29 growth outlook?",
+          "What return on capital and cash generation will the new vessels and shipyard deliver?",
+          "What explains working-capital absorption as shipbuilding scales, and when does investment become self-funded?"
+        ],
+        "evidenceSources": [
+          {
+            "label": "6 Nov 2026 — H1 investor presentation and order book",
+            "url": "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+          },
+          {
+            "label": "6 Nov 2026 earnings call — revised guidance and execution",
+            "url": "https://nsearchives.nseindia.com/corporate/KMEW_16112026182103_Earnings_Call_-_Transcript-s.pdf"
+          },
+          {
+            "label": "30 Sep 2026 consolidated results and cash flow",
+            "url": "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf"
+          },
+          {
+            "label": "26 Aug 2026 transcript reproduction — prior guidance",
+            "url": "https://files.tijorifinance.com/insight/india/41513/Conference%20Call/CC-Sep26.pdf"
+          },
+          {
+            "label": "FY26 investor presentation",
+            "url": "https://nsearchives.nseindia.com/corporate/KMEW_01062026145434_Investor_Presentation-s.pdf"
+          },
+          {
+            "label": "21 Dec 2026 closing price (Foliyo)",
+            "url": "https://foliyo.ai/market/?stock=KMEW"
+          }
+        ],
+        "sourcePath": "",
+        "milestones": [
+          {
+            "id": "fy27-growth",
+            "metric": "FY27 operating revenue",
+            "original": "30–40% growth, subsequently 60%",
+            "target": "Potential 80% growth (~₹461.3 Cr)",
+            "actual": "₹186.22 Cr · H1 FY27",
+            "deadline": "31 Mar 2027",
+            "status": "in-progress",
+            "note": "H2 requires ~₹275.1 Cr (+74.5% YoY); conditional management ambition, not a guaranteed forecast.",
+            "history": [
+              {
+                "date": "2026-08-26",
+                "type": "Guidance",
+                "value": "30–40% raised to potential 60%+",
+                "url": "https://files.tijorifinance.com/insight/india/41513/Conference%20Call/CC-Sep26.pdf"
+              },
+              {
+                "date": "2026-11-06",
+                "type": "Revised outlook",
+                "value": "Potential 80% FY27 growth",
+                "url": "https://nsearchives.nseindia.com/corporate/KMEW_16112026182103_Earnings_Call_-_Transcript-s.pdf"
+              },
+              {
+                "date": "2026-11-06",
+                "type": "Actual",
+                "value": "H1 revenue ₹186.22 Cr",
+                "url": "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+              }
+            ]
+          },
+          {
+            "id": "dredging",
+            "metric": "Dredging bridge and replenishment",
+            "original": "Maintain order book above ~₹150 Cr; book-to-bill near or above 1",
+            "target": "Execute enlarged order book; sustain replenishment",
+            "actual": "₹467.75 Cr balance; New Mangalore ₹256.92 Cr win",
+            "deadline": "Quarterly; New Mangalore start scheduled 15 Nov 2026",
+            "status": "in-progress",
+            "note": "The new three-year contract is not all FY27 revenue; verify actual commencement, volume, margins and collections in Q3.",
+            "history": [
+              {
+                "date": "2026-08-26",
+                "type": "Original checkpoint",
+                "value": "Dredging backlog ~₹240 Cr",
+                "url": "https://files.tijorifinance.com/insight/india/41513/Conference%20Call/CC-Sep26.pdf"
+              },
+              {
+                "date": "2026-11-06",
+                "type": "Order book",
+                "value": "₹467.75 Cr balance; New Mangalore ₹256.92 Cr",
+                "url": "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+              }
+            ]
+          },
+          {
+            "id": "saphale",
+            "metric": "Saphale shipyard development",
+            "original": "External shipbuilding and yard optionality",
+            "target": "Phase 1 development by Feb 2027; up to 14 vessels per year",
+            "actual": "Construction underway; vessel production proceeding in parallel",
+            "deadline": "Feb 2027 phase 1; full commissioning after Q4 FY27",
+            "status": "in-progress",
+            "note": "Phase 1 development is not the same as full commissioning or full utilisation.",
+            "history": [
+              {
+                "date": "2026-11-06",
+                "type": "Management update",
+                "value": "Phase 1 development by Feb 2027",
+                "url": "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+              },
+              {
+                "date": "2026-11-06",
+                "type": "Management update",
+                "value": "Full commissioning after Q4 FY27",
+                "url": "https://nsearchives.nseindia.com/corporate/KMEW_16112026182103_Earnings_Call_-_Transcript-s.pdf"
+              }
+            ]
+          },
+          {
+            "id": "iwai",
+            "metric": "IWAI external shipbuilding deliveries",
+            "original": "Ten hybrid-electric ferries due Apr 2027",
+            "target": "Deliver ferries by 19 Apr 2027; ancillary boats and dredgers on schedule",
+            "actual": "₹56.16 Cr of ₹62.40 Cr ferry contract remains",
+            "deadline": "19 Apr 2027 (ferries); 6 Apr / 9 Oct 2027 (other orders)",
+            "status": "in-progress",
+            "note": "Balance order value is not a count of delivered vessels. Verify completion, customer acceptance and cash collections.",
+            "history": [
+              {
+                "date": "2026-06-20",
+                "type": "Original award",
+                "value": "10 hybrid-electric ferries",
+                "url": "https://nsearchives.nseindia.com/corporate/KMEW_20062026233911_Intimation_of_IWAI_20_Pax_Award.pdf"
+              },
+              {
+                "date": "2026-11-06",
+                "type": "Order status",
+                "value": "₹56.16 Cr remains; due 19 Apr 2027",
+                "url": "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+              }
+            ]
+          },
+          {
+            "id": "green-tugs",
+            "metric": "Long-term green tug charters",
+            "original": "First two start Oct/Nov 2027",
+            "target": "First two 1 Dec and 22 Dec 2027; third 18 Sep 2028",
+            "actual": "Three contracted; ₹929.52 Cr combined; under construction",
+            "deadline": "Dec 2027 / Sep 2028",
+            "status": "monitoring",
+            "note": "The first two disclosed start dates moved to December, still Q3 FY28. Do not count revenue before vessels enter service.",
+            "history": [
+              {
+                "date": "2026-08-15",
+                "type": "Original thesis",
+                "value": "Two tugs expected Oct/Nov 2027",
+                "url": "https://nsearchives.nseindia.com/corporate/KMEW_01062026145434_Investor_Presentation-s.pdf"
+              },
+              {
+                "date": "2026-11-06",
+                "type": "Updated schedule",
+                "value": "First two Dec 2027; third Sep 2028, ₹236.72 Cr contract",
+                "url": "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+              }
+            ]
+          },
+          {
+            "id": "cash-returns",
+            "metric": "Funding, cash conversion and incremental returns",
+            "original": "Control receivables, debt and dilution",
+            "target": "Positive cash conversion and productive investment; sustainable per-share earnings",
+            "actual": "H1 CFO ₹44.12 Cr; cash capex ₹320.43 Cr; calculated FCF −₹276.31 Cr",
+            "deadline": "Every half-year through FY29",
+            "status": "monitoring",
+            "note": "August ₹150 Cr preferential issue; track debt, working capital, CWIP conversion and incremental ROCE. Positive CFO alone is not self-funding.",
+            "history": [
+              {
+                "date": "2026-08-04",
+                "type": "Capital raised",
+                "value": "₹149.99 Cr preferential issue allotted",
+                "url": "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf"
+              },
+              {
+                "date": "2026-11-06",
+                "type": "Cash flow",
+                "value": "H1 CFO ₹44.12 Cr; cash capex ₹320.43 Cr",
+                "url": "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf"
+              }
+            ]
+          }
+        ],
+        "operatingScorecards": [
+          {
+            "period": "Q2 / H1 FY27",
+            "periodEnd": "2026-09-30",
+            "published": "2026-11-06",
+            "reviewed": "2026-12-21",
+            "summary": "Operational progress strengthens the thesis: more dredging orders, accelerating shipbuilding and a third green tug. The monsoon quarter underperformed Q1, and fleet and yard investment is not yet self-funded.",
+            "metrics": [
+              {
+                "id": "revenue",
+                "group": "Growth and mix",
+                "label": "Consolidated operating revenue",
+                "previous": "₹115.41 Cr · Q1 FY27",
+                "latest": "₹70.81 Cr · Q2 FY27",
+                "change": "−38.6% QoQ; +41.1% YoY",
+                "tone": "mixed",
+                "note": "H1 ₹186.22 Cr (+89% YoY); management expects dredging to rebound in H2 post-monsoon.",
+                "sources": [
+                  "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf",
+                  "https://nsearchives.nseindia.com/corporate/KMEW_16112026182103_Earnings_Call_-_Transcript-s.pdf"
+                ]
+              },
+              {
+                "id": "pat",
+                "group": "Profitability",
+                "label": "Consolidated reported PAT",
+                "previous": "₹22.98 Cr · H1 FY26",
+                "latest": "₹84.28 Cr · H1 FY27",
+                "change": "+267% YoY",
+                "tone": "positive",
+                "note": "Total group profit, including non-controlling interests; exceeds whole FY26 PAT of ₹79.11 Cr.",
+                "sources": [
+                  "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf",
+                  "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+                ]
+              },
+              {
+                "id": "margin",
+                "group": "Profitability",
+                "label": "Consolidated EBITDA margin",
+                "previous": "38% · FY26",
+                "latest": "55% · H1 FY27",
+                "change": "Above prior 35–40% range",
+                "tone": "positive",
+                "note": "H1 EBITDA ₹101.71 Cr vs ₹39.91 Cr. Management now expects above 45% at steady state, with near-term variation.",
+                "sources": [
+                  "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf",
+                  "https://nsearchives.nseindia.com/corporate/KMEW_16112026182103_Earnings_Call_-_Transcript-s.pdf"
+                ]
+              },
+              {
+                "id": "dredging-margin",
+                "group": "Profitability",
+                "label": "Dredging and ancillary EBIT margin",
+                "previous": "65.7% · Q1 FY27",
+                "latest": "50.4% · Q2 FY27",
+                "change": "−15.3 pp QoQ",
+                "tone": "mixed",
+                "note": "Calculated EBIT divided by segment revenue, not group EBITDA margin. Q2 monsoon/mix affected revenue; monitor normalisation and execution.",
+                "sources": [
+                  "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf",
+                  "https://nsearchives.nseindia.com/corporate/KMEW_16112026182103_Earnings_Call_-_Transcript-s.pdf"
+                ]
+              },
+              {
+                "id": "shipbuilding",
+                "group": "Growth and mix",
+                "label": "Shipbuilding and repair revenue",
+                "previous": "₹11.0 Cr · Q1 FY27",
+                "latest": "₹40.5 Cr · Q2 FY27",
+                "change": "+268% QoQ",
+                "tone": "positive",
+                "note": "H1 ₹51.51 Cr vs ₹53.26 Cr in all FY26; management targets 3–4× FY26 (~₹160–213 Cr), requiring ~₹108–162 Cr in H2.",
+                "sources": [
+                  "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf",
+                  "https://nsearchives.nseindia.com/corporate/KMEW_16112026182103_Earnings_Call_-_Transcript-s.pdf"
+                ]
+              },
+              {
+                "id": "dredging-book",
+                "group": "Order book",
+                "label": "Dredging balance orders",
+                "previous": "~₹240 Cr · Aug 2026",
+                "latest": "₹467.75 Cr · Nov 2026",
+                "change": "~95% increase",
+                "tone": "positive",
+                "note": "New Mangalore maintenance dredging ₹256.92 Cr, base annual value ₹85.6 Cr; scheduled start 15 Nov 2026.",
+                "sources": [
+                  "https://files.tijorifinance.com/insight/india/41513/Conference%20Call/CC-Sep26.pdf",
+                  "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+                ]
+              },
+              {
+                "id": "charter-book",
+                "group": "Order book",
+                "label": "Charter and hire balance orders",
+                "previous": "~₹850 Cr · Aug 2026",
+                "latest": "₹1,100.39 Cr · Nov 2026",
+                "change": "~29% increase",
+                "tone": "positive",
+                "note": "Third green tug ₹236.72 Cr over 15 years. Charter and hire only ~5% of H1 sales; no near-term revenue assumption for uncommissioned tugs.",
+                "sources": [
+                  "https://files.tijorifinance.com/insight/india/41513/Conference%20Call/CC-Sep26.pdf",
+                  "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+                ]
+              },
+              {
+                "id": "shipbuilding-book",
+                "group": "Order book",
+                "label": "External shipbuilding balance orders",
+                "previous": "~₹240 Cr · Aug 2026",
+                "latest": "₹164.42 Cr · Nov 2026",
+                "change": "Execution / depletion",
+                "tone": "neutral",
+                "note": "Track new external wins and delivery. Excludes internal KMEW-to-KSL shipbuilding orders; balance book is not delivered vessels.",
+                "sources": [
+                  "https://files.tijorifinance.com/insight/india/41513/Conference%20Call/CC-Sep26.pdf",
+                  "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+                ]
+              },
+              {
+                "id": "cfo",
+                "group": "Capital efficiency and risks",
+                "label": "Operating cash flow (after tax)",
+                "previous": "−₹37.76 Cr · H1 FY26",
+                "latest": "₹44.12 Cr · H1 FY27",
+                "change": "Turned positive",
+                "tone": "positive",
+                "note": "CFO is ~52% of H1 reported PAT; working capital absorbed ₹55.06 Cr before taxes.",
+                "sources": [
+                  "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf",
+                  "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+                ]
+              },
+              {
+                "id": "fcf",
+                "group": "Capital efficiency and risks",
+                "label": "Calculated free cash flow",
+                "previous": "−₹49.33 Cr · H1 FY26",
+                "latest": "−₹276.31 Cr · H1 FY27",
+                "change": "Further cash outflow",
+                "tone": "mixed",
+                "note": "CFO minus cash purchases of PPE; capex ₹320.43 Cr vs ₹11.58 Cr. Track CWIP conversion and returns.",
+                "sources": [
+                  "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf"
+                ]
+              },
+              {
+                "id": "funding",
+                "group": "Capital efficiency and risks",
+                "label": "Funding and capex",
+                "previous": "Original thesis: controlled funding",
+                "latest": "₹150 Cr preferential issue · Aug 2026",
+                "change": "Equity dilution",
+                "tone": "mixed",
+                "note": "Gross borrowings ~₹272 Cr at September end; cash equivalents and other bank balances ~₹306 Cr, not necessarily unrestricted. Monitor net debt, dilution and returns.",
+                "sources": [
+                  "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf",
+                  "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+                ]
+              }
+            ]
+          }
+        ],
+        "annualReview": {
+          "reviewed": "2026-12-21",
+          "guidanceDate": "2026-11-06",
+          "period": "FY27 · year ending 31 Mar 2027",
+          "headline": "FY27 revenue growth potential raised to 80%",
+          "context": "Management initially expected 30–40%, then 60%; in November it discussed a potential 80% growth rate conditional on additional orders and execution. Stronger H2 dredging and shipbuilding are required. No precise standalone FY28 or FY29 growth target is inferred from ambiguous call wording.",
+          "revenueProgress": {
+            "baseline": 256.28,
+            "h1": 186.22,
+            "target": 461.3,
+            "remaining": 275.08,
+            "percent": 40.4,
+            "h2Growth": 74.5,
+            "priorH2": 157.63
+          },
+          "columns": [
+            "FY25",
+            "FY26",
+            "H1 FY26",
+            "H1 FY27"
+          ],
+          "rows": [
+            {
+              "metric": "Operating revenue",
+              "values": [
+                "200.70",
+                "256.28",
+                "98.65",
+                "186.22"
+              ]
+            },
+            {
+              "metric": "EBITDA",
+              "values": [
+                "78.23",
+                "96.75",
+                "39.91",
+                "101.71"
+              ]
+            },
+            {
+              "metric": "EBITDA margin",
+              "values": [
+                "39%",
+                "38%",
+                "40%",
+                "55%"
+              ]
+            },
+            {
+              "metric": "Reported consolidated PAT",
+              "values": [
+                "49.60",
+                "79.11",
+                "22.98",
+                "84.28"
+              ]
+            },
+            {
+              "metric": "Operating cash flow (after tax)",
+              "values": [
+                "—",
+                "—",
+                "−37.76",
+                "44.12"
+              ]
+            },
+            {
+              "metric": "Cash purchases of PPE",
+              "values": [
+                "—",
+                "—",
+                "11.58",
+                "320.43"
+              ]
+            },
+            {
+              "metric": "Free cash flow (CFO − cash PPE)",
+              "values": [
+                "—",
+                "—",
+                "−49.33",
+                "−276.31"
+              ]
+            }
+          ],
+          "note": "Consolidated ₹ crore except margins. Reported PAT includes non-controlling interests. EBITDA as reported in the presentation; FCF calculated as CFO less cash PPE purchases. Dashes denote annual cash-flow figures not included in this review; H1 columns are actual half-year results, not forecasts.",
+          "guidance": [
+            {
+              "metric": "FY27 revenue growth",
+              "outlook": "Potential 80% (+60% prior; initially +30–40%)",
+              "actual": "+89% H1 YoY; ₹186.22 Cr vs ~₹461.3 Cr scenario",
+              "status": "H2 execution needed"
+            },
+            {
+              "metric": "Sustainable EBITDA margin",
+              "outlook": "Above 45% (previously 35–40%)",
+              "actual": "55% H1, with Q2 normalisation",
+              "status": "Above reference"
+            },
+            {
+              "metric": "FY27 shipbuilding revenue",
+              "outlook": "3–4× FY26 (~₹160–213 Cr)",
+              "actual": "₹51.51 Cr in H1",
+              "status": "H2 ramp needed"
+            },
+            {
+              "metric": "Future shipbuilding mix",
+              "outlook": "~40% of overall revenue · management aspiration",
+              "actual": "~28% H1 FY27",
+              "status": "Monitor"
+            },
+            {
+              "metric": "Effective tax rate",
+              "outlook": "Around / below 15% aspiration; shipbuilding subject to corporate tax",
+              "actual": "~11% H1 FY27",
+              "status": "Mix dependent"
+            },
+            {
+              "metric": "Saphale phase 1",
+              "outlook": "Feb 2027 development; up to 14 vessels p.a.",
+              "actual": "Vessel production and yard development underway",
+              "status": "Track commissioning"
+            }
+          ],
+          "sources": [
+            {
+              "label": "FY26 investor presentation",
+              "url": "https://nsearchives.nseindia.com/corporate/KMEW_01062026145434_Investor_Presentation-s.pdf"
+            },
+            {
+              "label": "H1 FY27 investor presentation",
+              "url": "https://www.kmew.in/images/pdf/investor-presnetation-h1-fy26-27.pdf"
+            },
+            {
+              "label": "6 Nov management call",
+              "url": "https://nsearchives.nseindia.com/corporate/KMEW_16112026182103_Earnings_Call_-_Transcript-s.pdf"
+            },
+            {
+              "label": "H1 consolidated results and cash flow",
+              "url": "https://kmew.in/images/pdf/quarterly-results-ended-on-sep-30-2026.pdf"
+            }
+          ]
+        }
+      }
+    ],
+    "KRISHNADEF": [
+      {
+        "symbol": "KRISHNADEF",
+        "version": 1,
+        "effectiveFrom": "2026-08-12",
+        "status": "active",
+        "title": "Bulb-bar moat funding three defence optionalities",
+        "tldr": "Krishna Defence's niche naval bulb-bar franchise must keep replenishing orders and converting growth into cash while WaveOptix electronics, VABO composites and the Jalkapi underwater programme are treated as staged optionality—not current earnings. The balance sheet is strong, but product concentration and a demanding valuation leave little room for weak execution.",
+        "horizon": "FY27–FY30, reviewed at every result, material order, qualification and project milestone",
+        "coreThesis": "Krishna Defence has built a scarce, qualified position in Indian naval shipbuilding components, led by bulb bars, and should benefit from the long-duration domestic defence and shipbuilding cycle. The investment works only if the concentrated core franchise keeps winning and executing profitable orders with sound cash conversion, while management commercialises its electronics, composite and underwater-vehicle programmes in measured stages without allowing early optionality, related-party exposure or simultaneous capex demands to overwhelm a still-small company.",
+        "mustHappen": [
+          "The core defence and bulb-bar business replenishes its order book and sustains healthy revenue and EBITDA growth rather than relying on a short burst of tender execution.",
+          "EBITDA margin, working-capital days and operating cash conversion remain sound as scale and project complexity increase; PAT growth alone is not sufficient evidence.",
+          "VABO completes the remaining naval qualification process and converts approval into paid commercial orders with disclosed delivery economics.",
+          "WaveOptix produces verifiable operating progress and a growing share of associate profit without advances, guarantees or below-the-line accounting obscuring the core manufacturing result.",
+          "Jalkapi and the wider underwater-vehicle programme achieve disclosed technical, customer and commercial milestones while capex and funding remain controlled."
+        ],
+        "supportingFactors": [
+          "Naval-grade bulb bars require specialised rolling, metallurgy and customer qualification, creating switching friction once a supplier is approved for hull-critical programmes.",
+          "Krishna Defence appears to be the only currently identified domestic qualified producer of DMR-249A naval bulb bars and supplies principal Indian naval shipyards, but neither an independent government register nor company disclosure establishes its exact market share by ships, tonnes or value.",
+          "Indian defence indigenisation and the multi-year naval shipbuilding pipeline create a durable opportunity set, although budget growth is not the same as attributable company revenue.",
+          "The April 2025 bulb-bar capacity expansion and Bureau Veritas certification extend the core opportunity into higher volumes and commercial shipbuilding.",
+          "Low reported borrowings and available liquidity provide some capacity to fund development, subject to working-capital and related-party discipline."
+        ],
+        "thesisLegs": [
+          {
+            "name": "Naval bulb bars and defence components",
+            "status": "proven-but-concentrated",
+            "claim": "The qualified core franchise has scaled rapidly, but product-wise revenue and customer concentration are not formally disclosed and tender replenishment remains essential."
+          },
+          {
+            "name": "WaveOptix defence electronics",
+            "status": "early-commercial-associate",
+            "claim": "The 40%-owned associate has developed RF-over-fibre capability; its revenue is not assumed to consolidate into Krishna Defence's operating revenue, and contribution must be judged through disclosed associate profit and cash economics."
+          },
+          {
+            "name": "VABO composite doors and hatches",
+            "status": "qualification-stage",
+            "claim": "The 51%-owned venture could expand content per ship after naval approval, but successful tests and management timelines are not yet repeat commercial revenue."
+          },
+          {
+            "name": "Jalkapi and underwater vehicles",
+            "status": "pre-commercial",
+            "claim": "The programme demonstrates technical ambition and strategic relevance, but no repeatable revenue model, contract value or delivery economics have yet been established."
+          }
+        ],
+        "falsifiers": [
+          "Core order intake persistently trails core revenue, or the dated order book falls below a reasonable execution runway without replacement awards.",
+          "Core revenue or EBITDA growth slows materially while working-capital days, receivables or operating cash conversion deteriorate.",
+          "Bulb-bar or major-customer concentration remains high while the core franchise loses share, pricing power, qualification or naval programme demand.",
+          "VABO, WaveOptix or Jalkapi repeatedly miss disclosed milestones or consume material capital without customer-funded orders and measurable economic progress.",
+          "Material promoter selling, dilution, related-party transfers, guarantees or weak disclosure reduce confidence in minority-shareholder economics.",
+          "Earnings growth no longer supports the absolute valuation, producing simultaneous growth disappointment and multiple compression."
+        ],
+        "knownRisks": [
+          "Bulb-bar product concentration",
+          "Government and shipyard customer concentration",
+          "Tender and order-book lumpiness",
+          "Three simultaneous early-stage ventures",
+          "Defence qualification and delivery delays",
+          "Working-capital and cash-conversion risk",
+          "Associate accounting and related-party exposure",
+          "Small management and operating scale",
+          "Promoter dilution or selling",
+          "Valuation and expectation risk"
+        ],
+        "valuationFrame": {
+          "referenceDate": "2026-09-08",
+          "referencePriceInr": 1111.6,
+          "referenceMarketCapCr": 1662,
+          "referencePriceToBook": 8.2,
+          "earningsCases": [
+            {
+              "basis": "Trailing earnings at the reference date",
+              "approxPe": 36.8
+            }
+          ],
+          "interpretation": "A lower multiple than selected listed defence peers does not make the shares cheap in absolute terms. The valuation requires sustained core earnings and cash growth; no premium is assigned to VABO, WaveOptix or Jalkapi until dated operating and commercial milestones are evidenced."
+        },
+        "monitoringMetrics": [
+          "Core defence revenue and EBITDA growth, not PAT alone",
+          "Dated order book, new orders, revenue execution and book-to-bill",
+          "Bulb-bar capacity utilisation, pricing and audited product mix",
+          "Revenue and order concentration by customer and shipbuilding programme",
+          "EBITDA margin, operating cash flow, receivable days and working-capital days",
+          "Net cash or debt, capex commitments and liquidity",
+          "VABO naval qualification, first paid order, deliveries and realised margin",
+          "WaveOptix revenue, profit contribution, cash flow, advances and guarantees",
+          "Jalkapi technical milestones, customer acceptance, contract value and capital required",
+          "Promoter holding, dilution, related-party transactions and contingent liabilities",
+          "Valuation versus normalised core earnings growth"
+        ],
+        "openQuestions": [
+          "What is the latest company-confirmed order book by product and execution date? The FY26 presentation indicates approximately ₹196 crore at 31 March 2026, while later third-party estimates require reconciliation.",
+          "What audited share of revenue, EBITDA and order book comes from bulb bars, the five largest customers and individual naval programmes?",
+          "Of the naval and commercial ships currently under construction in India, how many use Krishna Defence bulb bars, and what percentage of domestic bulb-bar demand does the company supply by tonnes and value? Management's approximately 4–6% figure refers to bulb-bar tonnage relative to a ship's deadweight, not Krishna Defence's share of Indian ships.",
+          "Was the approximately ₹45.6 crore specialised-steel order incremental to the March 2026 order book, and what margin and working-capital profile does it carry?",
+          "What qualification steps remain for VABO, and what customer commitment follows successful naval trials?",
+          "How are WaveOptix's associate contribution, ₹6 crore corporate guarantee and advances reflected in Krishna Defence's reported profit, cash exposure and contingent liabilities?",
+          "What are the contracted economics, delivery schedule and remaining capital requirement for Jalkapi and the Chennai facility?",
+          "How much of the historical promoter-holding change came from dilution, warrants or ESOPs rather than open-market selling?"
+        ],
+        "evidenceSources": [
+          {
+            "label": "FY26 investor presentation",
+            "url": "https://nsearchives.nseindia.com/corporate/KRISHNA_21052026182911_InvestorPPT.pdf"
+          },
+          {
+            "label": "FY26 earnings-call transcript",
+            "url": "https://nsearchives.nseindia.com/corporate/KRISHNA_27052026160020_Transcript.pdf"
+          },
+          {
+            "label": "Q1 FY27 consolidated integrated filing",
+            "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_186177_12082026202007_iXBRL_WEB.html"
+          },
+          {
+            "label": "FY26 consolidated filing and related-party disclosures",
+            "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_159519_20052026234824_iXBRL_WEB.html"
+          },
+          {
+            "label": "FY25 filing confirming the WaveOptix stake increase",
+            "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_92391_21052025124835_iXBRL_WEB.html"
+          }
+        ],
+        "sourcePath": ""
+      }
+    ],
+    "CREDITACC": [
+      {
+        "symbol": "CREDITACC",
+        "version": 1,
+        "effectiveFrom": "2026-08-15",
+        "status": "active",
+        "title": "Credit-cost normalisation plus Project Shakti diversification",
+        "tldr": "CreditAccess must grow through the microfinance recovery without recreating borrower stress, while Project Shakti expands retail finance toward 24–25% of AUM without sacrificing asset quality, NIM, ROA or ROE. A re-rating depends on diversification actually reducing cyclicality; one low-credit-cost quarter is not enough.",
+        "horizon": "FY27–FY29 for recovery and initial diversification proof; Project Shakti reviewed as a longer-duration strategy",
+        "coreThesis": "CreditAccess Grameen entered the post-FY25 microfinance recovery with greater scale, capital strength and operating resilience than many pure-play peers. The investment requires credit costs and profitability to normalise near management's FY27 ranges without renewed underwriting deterioration, while Project Shakti must progressively convert trusted microfinance customers into sound individual and secured borrowers. A durable re-rating depends on diversification reducing earnings cyclicality; one low-credit-cost quarter is recovery evidence, not proof that the structural microfinance risk has disappeared.",
+        "mustHappen": [
+          "FY27 credit cost settles within or better than management's 3.0–4.0% guidance without relying on unusually low quarterly provisioning or aggressive write-offs.",
+          "AUM grows within the guided 20–25% range while collection efficiency, borrower indebtedness and early-delinquency indicators show that growth is not recreating the FY25 over-leverage cycle.",
+          "NIM, cost-to-income, ROA and ROE remain broadly consistent with management's FY27 ranges as credit cost normalises above Q1's unusually low level.",
+          "Retail finance grows from 20.6% of AUM toward management's 24–25% FY27 target, with separately disclosed asset quality, yields and vintage performance that demonstrate sound underwriting rather than simple balance-sheet reclassification.",
+          "Funding access, capital adequacy and liquidity remain resilient through the recovery and diversification investment."
+        ],
+        "supportingFactors": [
+          "CreditAccess has the largest operating platform among Indian NBFC-MFIs and entered FY27 with capital adequacy materially above its regulatory requirement.",
+          "Industry guardrails on lender count, borrower indebtedness and bureau checks should improve new-vintage quality, but their durability across a full credit cycle remains unproven.",
+          "Project Shakti uses existing customer relationships to originate larger individual and secured products, potentially lowering acquisition cost and improving lifetime customer economics.",
+          "The FY27 recovery provides internal earnings capacity to fund diversification if asset quality remains controlled."
+        ],
+        "thesisLegs": [
+          {
+            "name": "Microfinance franchise",
+            "status": "proven-but-cyclical",
+            "claim": "Scale, distribution, customer relationships and funding resilience are established, but unsecured group lending remains exposed to borrower leverage, agriculture, regulation and political intervention."
+          },
+          {
+            "name": "Credit-cost recovery",
+            "status": "in-progress",
+            "claim": "Asset quality and earnings are recovering from FY25 stress; Q1 FY27's 0.72% credit cost is not assumed to be the sustainable run rate."
+          },
+          {
+            "name": "Project Shakti",
+            "status": "early-evidence",
+            "claim": "Retail finance mix has increased rapidly; confirmation requires continued book growth while maintaining acceptable credit cost, NIM, ROA, ROE and capital strength, and its secured and individual-loan vintages have not yet been proven through a downturn."
+          },
+          {
+            "name": "Structural re-rating",
+            "status": "optionality",
+            "claim": "A higher valuation multiple may follow demonstrably lower earnings volatility, but price stagnation or peer re-rating is not itself evidence of undervaluation."
+          }
+        ],
+        "falsifiers": [
+          "Credit cost exceeds the FY27 guided range without a clearly temporary external cause, or new loan vintages show renewed deterioration despite industry guardrails.",
+          "AUM growth is achieved through higher borrower leverage, weaker collections, deteriorating PAR buckets or rising write-offs.",
+          "Retail finance fails to approach the 24–25% FY27 mix target, or Project Shakti's individual or secured products produce materially worse asset quality, adverse selection, weak unit economics or persistent margin dilution.",
+          "Capital adequacy, liquidity or lender confidence weakens materially, including covenant pressure or constrained wholesale funding access.",
+          "Regulatory pricing changes materially compress risk-adjusted margins without an offsetting improvement in funding cost, operating efficiency or credit loss.",
+          "Management obscures the economics or asset quality of the retail-finance transition through insufficient segment and vintage disclosure."
+        ],
+        "knownRisks": [
+          "Structural microfinance cyclicality",
+          "Unsecured borrower over-leverage",
+          "Political and regulatory intervention",
+          "Agricultural and rural-income shocks",
+          "Wholesale funding and leverage",
+          "Project Shakti underwriting and execution",
+          "Margin compression from secured-product mix",
+          "Credit-cost base effects",
+          "Valuation based on an unrepresentative earnings period"
+        ],
+        "valuationFrame": {
+          "referenceDate": "2026-09-02",
+          "referencePriceInr": 1405,
+          "referenceMarketCapCr": 22544,
+          "referencePriceToBook": 2.85,
+          "earningsCases": [
+            {
+              "basis": "Trailing twelve months after Q1 FY27",
+              "approxPe": 18.6
+            },
+            {
+              "basis": "FY26 reported profit",
+              "approxPe": 29
+            }
+          ],
+          "interpretation": "The apparent valuation depends materially on Q1 FY27's recovery and very low credit cost. The committee must normalise earnings toward management's full-year 3.0–4.0% credit-cost range and value Project Shakti only as its separate asset-quality and return record develops."
+        },
+        "monitoringMetrics": [
+          "Credit cost, provisions, write-offs and recoveries",
+          "GNPA, NNPA, PAR 0/30/60/90 and collection efficiency by loan vintage",
+          "AUM and disbursement growth versus active-borrower and average-ticket growth",
+          "Borrower lender-count and total-indebtedness distribution",
+          "NIM, cost of funds, cost-to-income, ROA and ROE",
+          "Retail-finance AUM growth and mix versus the 24–25% FY27 target",
+          "Retail, individual and secured product yields, NIM contribution, credit cost and product-level asset quality",
+          "Unnati and Unnati Lite cohort performance and repeat-customer conversion",
+          "Capital adequacy, debt-to-equity, liquidity and lender concentration",
+          "Geographic, agricultural and customer concentration",
+          "Final RBI pricing rules and quantified impact on yield and margin"
+        ],
+        "openQuestions": [
+          "How much of Q1 FY27's 0.72% credit cost reflects recoveries, provision releases, write-off timing or genuinely cleaner new vintages?",
+          "What are PAR, loss, yield and operating-cost metrics for Project Shakti products by origination vintage?",
+          "How much of retail finance is legally secured today, and what collateral, loan-to-value and recovery experience supports it?",
+          "Can management reconcile the ₹50,000 crore retail ambition and secured-mix target to the stated ten-year Project Shakti horizon and near-term capital plan?",
+          "What is the quantified effect of any final RBI pricing reform? The August 2026 proposal described in the investor note remains a forward item requiring primary-source confirmation."
+        ],
+        "evidenceSources": [
+          {
+            "label": "Q4 FY26 results and Project Shakti announcement",
+            "url": "https://nsearchives.nseindia.com/corporate/CREDITACC_08052026180339_Press_Release.pdf"
+          },
+          {
+            "label": "RBI regulatory framework for microfinance loans",
+            "url": "https://systemhealth.rbi.org.in/Scripts/BS_ViewMasDirections.aspx_id%3D12256%282%29.html"
+          },
+          {
+            "label": "CreditAccess Grameen company disclosures",
+            "url": "https://www.creditaccessgrameen.in/investors/"
+          }
+        ],
+        "sourcePath": ""
+      }
+    ]
   }
 }
