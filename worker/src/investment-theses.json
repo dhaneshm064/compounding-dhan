@@ -841,6 +841,34 @@
                 ]
               },
               {
+                "id": "ocf",
+                "group": "Capital efficiency and risks",
+                "label": "Operating cash flow (after tax)",
+                "previous": "₹408.0 Cr · H1 FY26",
+                "latest": "₹318.2 Cr · H1 FY27",
+                "change": "−22.0% YoY",
+                "tone": "mixed",
+                "note": "CFO/PAT ~96% in H1 FY27 versus ~132% in H1 FY26. FY26 full-year CFO was ₹844.5 Cr, compared with ₹270.6 Cr in FY25. Lower cash generation and inventory movements warrant monitoring.",
+                "sources": [
+                  "https://anthembio.com/wp-content/uploads/2026/11/Financial-Results.pdf",
+                  "https://nsearchives.nseindia.com/annual_reports/AR_29507_ANTHEM_2025_2026_A_10673538_30062026220611.pdf"
+                ]
+              },
+              {
+                "id": "fcf",
+                "group": "Capital efficiency and risks",
+                "label": "Free cash flow (calculated)",
+                "previous": "₹308.1 Cr · H1 FY26",
+                "latest": "₹207.7 Cr · H1 FY27",
+                "change": "−32.6% YoY",
+                "tone": "mixed",
+                "note": "CFO less cash purchases of property, plant, equipment, CWIP and intangibles. H1 capex ₹110.5 Cr vs ₹99.9 Cr; FY26 full-year FCF ₹633.3 Cr. Monitor future spend as Unit IV progresses.",
+                "sources": [
+                  "https://anthembio.com/wp-content/uploads/2026/11/Financial-Results.pdf",
+                  "https://nsearchives.nseindia.com/annual_reports/AR_29507_ANTHEM_2025_2026_A_10673538_30062026220611.pdf"
+                ]
+              },
+              {
                 "id": "asset-turns",
                 "group": "Capital efficiency and risks",
                 "label": "Gross fixed asset turnover",
@@ -979,7 +1007,7 @@
             "metric": "Capital efficiency and cash",
             "original": "Strong returns and near-zero leverage through expansion",
             "target": "~1.5× gross fixed asset turnover ambition; healthy cash conversion",
-            "actual": "1.32× annualised H1 turns; ₹1,538 Cr net cash; ROCE 39.3%",
+            "actual": "1.32× H1 annualised turns; ₹1,538 Cr net cash; H1 CFO ₹318.2 Cr",
             "deadline": "Every half-year through FY29",
             "status": "monitoring",
             "note": "Q2 annualised turns of 1.55× alone do not establish sustained achievement. Track CFO/PAT, free cash flow, underlying EBITDA and attributable incremental ROCE.",
@@ -995,10 +1023,197 @@
                 "type": "Actual",
                 "value": "H1 annualised asset turns 1.32×; September net cash ₹1,538 Cr.",
                 "url": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+              },
+              {
+                "date": "2026-11-03",
+                "type": "Cash flow actual",
+                "value": "H1 CFO ₹318.2 Cr (−22% YoY); calculated FCF ₹207.7 Cr (−32.6% YoY).",
+                "url": "https://anthembio.com/wp-content/uploads/2026/11/Financial-Results.pdf"
               }
             ]
           }
-        ]
+        ],
+        "annualReview": {
+          "reviewed": "2026-12-21",
+          "guidanceDate": "2026-11-04",
+          "period": "FY27 · year ending 31 Mar 2027",
+          "headline": "Double-digit revenue growth sought",
+          "context": "Management explicitly aims for double-digit FY27 growth and expects Q3/Q4 catch-up after weak Q1, but does not issue formal full-year numerical guidance.",
+          "revenueProgress": {
+            "baseline": 2129.3,
+            "h1": 1012.3,
+            "target": 2342.2,
+            "remaining": 1329.9,
+            "percent": 43.2,
+            "h2Growth": 28.1,
+            "priorH2": 1037.9
+          },
+          "columns": [
+            "FY25",
+            "FY26",
+            "H1 FY26",
+            "H1 FY27"
+          ],
+          "rows": [
+            {
+              "metric": "Operating revenue",
+              "values": [
+                "1,844.6",
+                "2,129.3*",
+                "1,091.4",
+                "1,012.3"
+              ]
+            },
+            {
+              "metric": "CRDMO revenue",
+              "values": [
+                "1,506.1",
+                "1,777.5*",
+                "919.5",
+                "850.1"
+              ]
+            },
+            {
+              "metric": "Specialty ingredients",
+              "values": [
+                "338.5",
+                "351.8*",
+                "171.8",
+                "162.2"
+              ]
+            },
+            {
+              "metric": "Reported EBITDA",
+              "values": [
+                "756.6",
+                "989.6",
+                "480.5",
+                "505.9"
+              ]
+            },
+            {
+              "metric": "Reported EBITDA margin",
+              "values": [
+                "39.2%",
+                "43.4%",
+                "41.4%",
+                "46.2%"
+              ]
+            },
+            {
+              "metric": "Reported PAT",
+              "values": [
+                "451.3",
+                "591.8",
+                "309.2",
+                "331.4"
+              ]
+            },
+            {
+              "metric": "Operating cash flow (after tax)",
+              "values": [
+                "270.6",
+                "844.5",
+                "408.0",
+                "318.2"
+              ]
+            },
+            {
+              "metric": "Cash capex",
+              "values": [
+                "261.2",
+                "211.2",
+                "99.9",
+                "110.5"
+              ]
+            },
+            {
+              "metric": "Free cash flow (CFO − capex)",
+              "values": [
+                "9.3",
+                "633.3",
+                "308.1",
+                "207.7"
+              ]
+            },
+            {
+              "metric": "Net cash (period end)",
+              "values": [
+                "624.2",
+                "1,374.3",
+                "993.1",
+                "1,538.0"
+              ]
+            }
+          ],
+          "note": "Consolidated ₹ crore except margins. FY26 revenue and mix use the November comparative (*₹2,129.3 Cr revenue vs ₹2,124.3 Cr in FY26 audited results). Reported FY26 EBITDA and PAT grew 30.8% and 31.1% respectively; FY26 revenue growth was 15.2% as originally reported. EBITDA margin is on total income, including other income. CFO is after tax; FCF is calculated as CFO less cash capex, not a company-defined measure. H1 columns are half-year actuals, not annual forecasts.",
+          "guidance": [
+            {
+              "metric": "FY27 revenue growth",
+              "outlook": "Double digit · management aspiration",
+              "actual": "−7.2% YoY in H1; +7.9% YoY in Q2",
+              "status": "Catch-up needed"
+            },
+            {
+              "metric": "Reported EBITDA margins",
+              "outlook": "~43% · FY26 level considered sustainable",
+              "actual": "46.2% H1; 50.6% Q2 (includes other income)",
+              "status": "Above reference"
+            },
+            {
+              "metric": "EBITDA / PAT growth",
+              "outlook": "Growth expected; no numerical target",
+              "actual": "+5.3% / +7.2% YoY H1 reported",
+              "status": "Track underlying earnings"
+            },
+            {
+              "metric": "Specialty ingredients mix",
+              "outlook": "~20% of FY27 revenue · aspiration",
+              "actual": "16.0% H1; at 10% revenue growth, H2 specialty sales need ~₹306 Cr",
+              "status": "Catch-up needed"
+            },
+            {
+              "metric": "Molecule approvals",
+              "outlook": "Some of 9 late-stage programs over 18–24 months; a few possibly FY27",
+              "actual": "15 commercial / 9 late-stage",
+              "status": "Trial dependent"
+            },
+            {
+              "metric": "Asset turnover",
+              "outlook": "~1.5× · aspiration",
+              "actual": "1.32× H1 annualised",
+              "status": "Below aspiration"
+            },
+            {
+              "metric": "Unit IV phase 1",
+              "outlook": "₹1,200 Cr capex; expected commissioning around Mar 2028",
+              "actual": "Plan maintained on 4 Nov",
+              "status": "Monitor execution"
+            }
+          ],
+          "sources": [
+            {
+              "label": "FY26 investor presentation",
+              "url": "https://anthembio.com/wp-content/uploads/2026/05/Investor-Presentation.pdf"
+            },
+            {
+              "label": "FY26 annual report",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_29507_ANTHEM_2025_2026_A_10673538_30062026220611.pdf"
+            },
+            {
+              "label": "H1 FY27 investor presentation",
+              "url": "https://anthembio.com/wp-content/uploads/2026/11/Investors-Presentation-1.pdf"
+            },
+            {
+              "label": "H1 FY27 financial results / cash flows",
+              "url": "https://anthembio.com/wp-content/uploads/2026/11/Financial-Results.pdf"
+            },
+            {
+              "label": "4 Nov management call",
+              "url": "https://anthembio.com/wp-content/uploads/2026/11/Earnings-Call-Transcript_Signed.pdf"
+            }
+          ]
+        }
       }
     ],
     "KMEW": [{
