@@ -128,3 +128,27 @@ test('quarterly Sky Gold review includes sourced, period-labelled metrics withou
   assert.ok(score.metrics.find(m=>m.id==='ocf').latest.includes('H1 FY27'));
   assert.equal(thesisFor('SKYGOLD','2026-12-20').operatingScorecards,undefined);
 });
+
+test('Anthem keeps July V1 and shows dated execution evidence only from the review date', () => {
+  const prior=thesisFor('ANTHEM','2026-12-20');
+  const current=thesisFor('ANTHEM','2026-12-21');
+  assert.equal(prior.version,1);
+  assert.equal(current.version,1);
+  assert.equal(current.effectiveFrom,'2026-07-14');
+  assert.equal(current.title,'Restocking recovery and CRDMO capacity ramp');
+  assert.equal(current.coreThesis,prior.coreThesis);
+  assert.deepEqual(current.monitoringMetrics,prior.monitoringMetrics);
+  assert.equal(prior.milestones,undefined);
+  assert.equal(prior.operatingScorecards,undefined);
+  assert.equal(current.milestonesAsOf,'2026-12-21');
+  assert.equal(current.milestones.length,5);
+  assert.equal(new Set(current.milestones.map(m=>m.id)).size,5);
+  assert.ok(current.milestones.every(m=>m.history.every(e=>e.date<=current.milestonesAsOf && e.value && e.url)));
+  const score=current.operatingScorecards[0];
+  assert.equal(score.periodEnd,'2026-09-30');
+  assert.equal(score.metrics.length,13);
+  assert.equal(new Set(score.metrics.map(m=>m.id)).size,13);
+  assert.ok(score.metrics.every(m=>m.previous && m.latest && m.sources.length));
+  assert.ok(score.metrics.find(m=>m.id==='unit-iii').latest.includes('Q1 FY27'));
+  assert.equal(thesisFor('ANTHEM').operatingScorecards[0].reviewed,'2026-12-21');
+});

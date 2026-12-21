@@ -9,7 +9,19 @@ export function thesisFor(symbol, asOf) {
     .filter((candidate) => !asOf || (candidate.effectiveFrom <= asOf && (!candidate.effectiveTo || candidate.effectiveTo >= asOf)))
     .sort((a, b) => b.version - a.version)[0];
   if (!thesis) return null;
-  return structuredClone(thesis);
+  const result = structuredClone(thesis);
+  // A current review attached to an unchanged thesis must not leak into earlier decisions.
+  if (asOf) {
+    if (result.milestonesAsOf && result.milestonesAsOf > asOf) {
+      delete result.milestones;
+      delete result.milestonesAsOf;
+    }
+    if (result.operatingScorecards) {
+      result.operatingScorecards = result.operatingScorecards.filter((scorecard) => scorecard.reviewed <= asOf);
+      if (!result.operatingScorecards.length) delete result.operatingScorecards;
+    }
+  }
+  return result;
 }
 
 export function thesisCoverage(symbols, asOf) {

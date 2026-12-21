@@ -570,66 +570,437 @@
         ]
       }
     ],
-    "ANTHEM": [{
-      "symbol": "ANTHEM",
-      "version": 1,
-      "effectiveFrom": "2026-07-14",
-      "status": "active",
-      "title": "Restocking recovery and CRDMO capacity ramp",
-      "tldr": "Anthem's FY26 slowdown must prove to be temporary destocking: CRDMO orders should recover, Unit III should contribute and molecules should keep progressing toward commercialisation. Unit IV and new modalities add upside, but the high valuation leaves little tolerance for weak utilisation or delayed growth.",
-      "horizon": "FY27–FY29, reviewed at each result and material capacity update",
-      "coreThesis": "The FY26 slowdown was substantially a temporary customer-destocking cycle; recovery, differentiated fermentation capabilities and new capacity should restore durable CRDMO growth as molecules progress toward commercialisation.",
-      "mustHappen": [
-        "Subsequent results confirm that customer restocking produces a durable revenue recovery rather than a one-quarter rebound.",
-        "Unit III fermentation and other recently added capacity make a measurable contribution through FY27.",
-        "The Phase 3 pipeline progresses toward commercial production while Unit IV spending remains economically and financially controlled."
-      ],
-      "supportingFactors": [
-        "Integrated discovery-to-commercial CRDMO capabilities and fermentation capacity form the claimed operating moat.",
-        "Near-zero leverage and strong historical returns on equity provide capacity-investment resilience."
-      ],
-      "thesisLegs": [
-        { "name": "Existing CRDMO platform", "status": "proven", "claim": "Integrated chemistry and fermentation capabilities, commercial molecules and high margins establish a differentiated operating base." },
-        { "name": "Restocking recovery", "status": "in-progress", "claim": "The FY26 slowdown was substantially cyclical and should unwind through renewed customer orders rather than require a new end-market thesis." },
-        { "name": "Pipeline and new modalities", "status": "optionality", "claim": "Phase 3 progression, GLP-1, ADC and other advanced modalities can deepen growth, but unattributed end-market forecasts are not Anthem revenue." },
-        { "name": "Unit IV", "status": "unproven", "claim": "The large expansion can extend the runway only if commissioning, utilisation and returns follow customer demand without damaging capital efficiency." }
-      ],
-      "falsifiers": [
-        "Revenue fails to recover after the stated end of destocking or management repeatedly resets the explanation.",
-        "Material molecule failures, withdrawals or customer losses undermine the commercial pipeline.",
-        "Capacity ramps without utilisation, cash returns or credible customer demand.",
-        "DavosPharma dependence, an adverse regulatory inspection or scientific-talent loss materially disrupts operations.",
-        "Earnings growth fails to support the high valuation over the thesis horizon."
-      ],
-      "knownRisks": ["Product and customer concentration", "DavosPharma channel and related-party dependence", "Clinical and commercialisation failure", "Capacity execution", "Regulatory inspection", "Scientific-talent retention", "Valuation"],
-      "valuationFrame": {
-        "referenceDate": "2026-07-14",
-        "referencePriceInr": 750,
-        "referenceMarketCapCr": 42524,
-        "earningsCases": [
-          { "basis": "FY26 reported", "patCr": 592, "approxPe": 71.9 },
-          { "basis": "Illustrative FY27 PAT at 20% growth", "patCr": 710, "approxPe": 60 }
+    "ANTHEM": [
+      {
+        "symbol": "ANTHEM",
+        "version": 1,
+        "effectiveFrom": "2026-07-14",
+        "status": "active",
+        "title": "Restocking recovery and CRDMO capacity ramp",
+        "tldr": "Anthem's FY26 slowdown must prove to be temporary destocking: CRDMO orders should recover, Unit III should contribute and molecules should keep progressing toward commercialisation. Unit IV and new modalities add upside, but the high valuation leaves little tolerance for weak utilisation or delayed growth.",
+        "horizon": "FY27–FY29, reviewed at each result and material capacity update",
+        "coreThesis": "The FY26 slowdown was substantially a temporary customer-destocking cycle; recovery, differentiated fermentation capabilities and new capacity should restore durable CRDMO growth as molecules progress toward commercialisation.",
+        "mustHappen": [
+          "Subsequent results confirm that customer restocking produces a durable revenue recovery rather than a one-quarter rebound.",
+          "Unit III fermentation and other recently added capacity make a measurable contribution through FY27.",
+          "The Phase 3 pipeline progresses toward commercial production while Unit IV spending remains economically and financially controlled."
         ],
-        "interpretation": "The illustrative FY27 case is not company guidance. At this valuation the committee must demand evidence of durable restocking, commercial molecule progression and profitable capacity utilisation; sector enthusiasm or pipeline market size cannot substitute for attributable earnings."
-      },
-      "monitoringMetrics": [
-        "Quarterly CRDMO revenue growth and evidence of customer restocking",
-        "CRDMO and speciality-ingredients revenue and EBITDA mix",
-        "Commercial, Phase 3 and early-stage molecule counts and movements",
-        "Unit III utilisation and incremental revenue contribution",
-        "Unit IV capex, commissioning schedule and customer-backed utilisation",
-        "Top-customer and top-product concentration",
-        "DavosPharma-related revenue, terms and related-party disclosures",
-        "Regulatory inspection outcomes and scientific-employee attrition",
-        "Operating cash flow, return on capital and leverage through expansion"
-      ],
-      "evidenceSources": [
-        { "label": "Investor-authored Anthem deep dive", "url": "/blog/anthem-biosciences-deep-dive/" },
-        { "label": "Q4 and FY26 earnings-call transcript", "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e763406b-06a2-475e-95c9-114c82a4108a.pdf" },
-        { "label": "IPO prospectus and exchange filings", "url": "https://www.nseindia.com/get-quotes/equity?symbol=ANTHEM" }
-      ],
-      "sourcePath": "/blog/anthem-biosciences-deep-dive/"
-    }],
+        "supportingFactors": [
+          "Integrated discovery-to-commercial CRDMO capabilities and fermentation capacity form the claimed operating moat.",
+          "Near-zero leverage and strong historical returns on equity provide capacity-investment resilience."
+        ],
+        "thesisLegs": [
+          {
+            "name": "Existing CRDMO platform",
+            "status": "proven",
+            "claim": "Integrated chemistry and fermentation capabilities, commercial molecules and high margins establish a differentiated operating base."
+          },
+          {
+            "name": "Restocking recovery",
+            "status": "in-progress",
+            "claim": "The FY26 slowdown was substantially cyclical and should unwind through renewed customer orders rather than require a new end-market thesis."
+          },
+          {
+            "name": "Pipeline and new modalities",
+            "status": "optionality",
+            "claim": "Phase 3 progression, GLP-1, ADC and other advanced modalities can deepen growth, but unattributed end-market forecasts are not Anthem revenue."
+          },
+          {
+            "name": "Unit IV",
+            "status": "unproven",
+            "claim": "The large expansion can extend the runway only if commissioning, utilisation and returns follow customer demand without damaging capital efficiency."
+          }
+        ],
+        "falsifiers": [
+          "Revenue fails to recover after the stated end of destocking or management repeatedly resets the explanation.",
+          "Material molecule failures, withdrawals or customer losses undermine the commercial pipeline.",
+          "Capacity ramps without utilisation, cash returns or credible customer demand.",
+          "DavosPharma dependence, an adverse regulatory inspection or scientific-talent loss materially disrupts operations.",
+          "Earnings growth fails to support the high valuation over the thesis horizon."
+        ],
+        "knownRisks": [
+          "Product and customer concentration",
+          "DavosPharma channel and related-party dependence",
+          "Clinical and commercialisation failure",
+          "Capacity execution",
+          "Regulatory inspection",
+          "Scientific-talent retention",
+          "Valuation"
+        ],
+        "valuationFrame": {
+          "referenceDate": "2026-07-14",
+          "referencePriceInr": 750,
+          "referenceMarketCapCr": 42524,
+          "earningsCases": [
+            {
+              "basis": "FY26 reported",
+              "patCr": 592,
+              "approxPe": 71.9
+            },
+            {
+              "basis": "Illustrative FY27 PAT at 20% growth",
+              "patCr": 710,
+              "approxPe": 60
+            }
+          ],
+          "interpretation": "The illustrative FY27 case is not company guidance. At this valuation the committee must demand evidence of durable restocking, commercial molecule progression and profitable capacity utilisation; sector enthusiasm or pipeline market size cannot substitute for attributable earnings."
+        },
+        "monitoringMetrics": [
+          "Quarterly CRDMO revenue growth and evidence of customer restocking",
+          "CRDMO and speciality-ingredients revenue and EBITDA mix",
+          "Commercial, Phase 3 and early-stage molecule counts and movements",
+          "Unit III utilisation and incremental revenue contribution",
+          "Unit IV capex, commissioning schedule and customer-backed utilisation",
+          "Top-customer and top-product concentration",
+          "DavosPharma-related revenue, terms and related-party disclosures",
+          "Regulatory inspection outcomes and scientific-employee attrition",
+          "Operating cash flow, return on capital and leverage through expansion"
+        ],
+        "evidenceSources": [
+          {
+            "label": "Investor-authored Anthem deep dive",
+            "url": "/blog/anthem-biosciences-deep-dive/"
+          },
+          {
+            "label": "Q4 and FY26 earnings-call transcript",
+            "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e763406b-06a2-475e-95c9-114c82a4108a.pdf"
+          },
+          {
+            "label": "IPO prospectus and exchange filings",
+            "url": "https://www.nseindia.com/get-quotes/equity?symbol=ANTHEM"
+          }
+        ],
+        "sourcePath": "/blog/anthem-biosciences-deep-dive/",
+        "shortForm": {
+          "thesis": "A differentiated CRDMO platform with high-value manufacturing capabilities, an expanding commercial molecule portfolio and significant capacity expansion.",
+          "monitor": [
+            "Commercial molecule approvals and recurring manufacturing revenue.",
+            "Unit III utilisation and Unit IV commissioning.",
+            "Returns on invested capital, operating cash flow and customer concentration."
+          ],
+          "breaks": "Revenue growth remains weak, the late-stage pipeline fails to convert into commercial earnings, or significant capex reduces capital efficiency without generating attributable revenue."
+        },
+        "operatingScorecards": [
+          {
+            "period": "Q2 / H1 FY27",
+            "periodEnd": "2026-09-30",
+            "published": "2026-11-04",
+            "reviewed": "2026-12-21",
+            "summary": "Early recovery — CRDMO revenue and commercial approvals are encouraging, but H1 sales and EBITDA excluding financial income remain below last year. Track Q3/Q4 restocking, underlying earnings and capacity utilisation before increasing conviction.",
+            "metrics": [
+              {
+                "id": "revenue",
+                "group": "Growth and mix",
+                "label": "Consolidated revenue",
+                "previous": "₹418.2 Cr · Q1 FY27",
+                "latest": "₹594.0 Cr · Q2 FY27",
+                "change": "+42.0% QoQ; +7.9% YoY",
+                "tone": "positive",
+                "note": "H1 revenue ₹1,012.3 Cr vs ₹1,091.4 Cr (−7.2% YoY). Management seeks double-digit FY27 growth, not formal guidance; 10% annual growth would require approximately ₹1,330 Cr in H2 (+28% YoY).",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026175741_Press_Release_Q2FY27.pdf",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "crdmo",
+                "group": "Growth and mix",
+                "label": "CRDMO revenue",
+                "previous": "₹340.8 Cr · Q1 FY27",
+                "latest": "₹509.3 Cr · Q2 FY27",
+                "change": "+49.4% QoQ; +9.2% YoY",
+                "tone": "positive",
+                "note": "H1 CRDMO ₹850.1 Cr vs ₹919.5 Cr (−7.6% YoY). Commercial manufacturing generated 65.3% of H1 total revenue; follow repeat orders, not merely pipeline counts.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "specialty",
+                "group": "Growth and mix",
+                "label": "Specialty ingredients revenue",
+                "previous": "₹77.4 Cr · Q1 FY27",
+                "latest": "₹84.8 Cr · Q2 FY27",
+                "change": "+9.6% QoQ",
+                "tone": "mixed",
+                "note": "H1 ₹162.2 Cr (−5.6% YoY), approximately 16% of H1 revenue versus management’s ~20% FY27 mix aspiration. Q2 share ~14.3%.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026175741_Press_Release_Q2FY27.pdf",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "ebitda",
+                "group": "Profitability",
+                "label": "Reported EBITDA",
+                "previous": "₹175.5 Cr · Q1 FY27",
+                "latest": "₹330.4 Cr · Q2 FY27",
+                "change": "+88.3% QoQ",
+                "tone": "positive",
+                "note": "Reported EBITDA margin rose from 39.6% to 50.6% (on total income, including other income). Management describes the FY26 43.4% margin as sustainable; the Q2 level is not a steady-state assumption.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "underlying-ebitda",
+                "group": "Profitability",
+                "label": "EBITDA excluding financial income",
+                "previous": "₹444.6 Cr · H1 FY26*",
+                "latest": "₹429.1 Cr · H1 FY27*",
+                "change": "−3.5% YoY",
+                "tone": "mixed",
+                "note": "*Calculated by subtracting reported non-operating financial income from reported EBITDA; net forex remains included. H1 financial income rose from ₹35.9 Cr to ₹76.8 Cr. On the same basis Q2 adjusted EBITDA increased ~11.5% YoY and was ~46.7% of revenue versus ~45.2% in Q2 FY26. Not a company-reported alternative KPI.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+                ]
+              },
+              {
+                "id": "pat",
+                "group": "Profitability",
+                "label": "Reported consolidated PAT",
+                "previous": "₹119.9 Cr · Q1 FY27",
+                "latest": "₹211.5 Cr · Q2 FY27",
+                "change": "+76.4% QoQ",
+                "tone": "positive",
+                "note": "H1 PAT ₹331.4 Cr vs ₹309.2 Cr (+7.2% YoY); higher financial income supports reported profit, so review alongside underlying EBITDA.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026175741_Press_Release_Q2FY27.pdf",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+                ]
+              },
+              {
+                "id": "molecules",
+                "group": "Pipeline and capacity",
+                "label": "Commercial / late-stage molecules",
+                "previous": "14 commercial / 10 late-stage",
+                "latest": "15 commercial / 9 late-stage",
+                "change": "+1 commercial approval",
+                "tone": "positive",
+                "note": "One late-stage chronic-care molecule progressed into commercial production. Fewer late-stage molecules does not in this case mean a pipeline failure. Further approvals are opportunities over the next 18–24 months, not guaranteed.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "unit-iii",
+                "group": "Pipeline and capacity",
+                "label": "Unit III utilisation",
+                "previous": "~15% · FY26",
+                "latest": "30–35% · Q1 FY27",
+                "change": "Improved; Q2 not disclosed",
+                "tone": "positive",
+                "note": "Latest verified unit-specific utilisation is from the Q1 call. Do not assume the Q2 CRDMO rebound means that utilisation increased further.",
+                "sources": [
+                  "https://stockanalysis.com/quote/nse/ANTHEM/transcripts/675745-q1-26-27/",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "unit-ii",
+                "group": "Pipeline and capacity",
+                "label": "Unit II custom synthesis utilisation",
+                "previous": "~65% · FY26",
+                "latest": "~50% · Q1 FY27",
+                "change": "Lower; Q2 not disclosed",
+                "tone": "mixed",
+                "note": "Q1 fermentation utilisation was also around 50%. Track recovery of existing facilities alongside the new Unit III ramp.",
+                "sources": [
+                  "https://stockanalysis.com/quote/nse/ANTHEM/transcripts/675745-q1-26-27/",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "unit-iv",
+                "group": "Pipeline and capacity",
+                "label": "Unit IV phase 1 expansion",
+                "previous": "₹1,200 Cr · planned investment",
+                "latest": "Mar 2028 · expected commissioning",
+                "change": "Timeline maintained",
+                "tone": "neutral",
+                "note": "Phase 1 plans include ~365 kL synthesis and ~100 kL fermentation capacity. Track approvals, capex incurred, customer-backed utilisation and returns. Phase 2 is not committed.",
+                "sources": [
+                  "https://stockanalysis.com/quote/nse/ANTHEM/transcripts/675745-q1-26-27/",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "cash",
+                "group": "Capital efficiency and risks",
+                "label": "Net cash",
+                "previous": "₹1,719.7 Cr · Jun 2026",
+                "latest": "₹1,538 Cr · Sep 2026",
+                "change": "−10.6% QoQ; still net cash",
+                "tone": "mixed",
+                "note": "September 2025 net cash was ₹993.1 Cr. Net cash is a balance-sheet measure, not operating cash flow. Monitor CFO, free cash flow and capex separately.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+                ]
+              },
+              {
+                "id": "asset-turns",
+                "group": "Capital efficiency and risks",
+                "label": "Gross fixed asset turnover",
+                "previous": "1.5× · management aspiration",
+                "latest": "1.32× · H1 FY27 annualised",
+                "change": "Below aspiration",
+                "tone": "mixed",
+                "note": "Q2 annualised turnover was 1.55×, not directly comparable with H1. H1 post-tax ROCE was 39.3% and ROE 21%. Verify incremental returns through Unit IV ramp-up.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf",
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              },
+              {
+                "id": "concentration",
+                "group": "Capital efficiency and risks",
+                "label": "Customer concentration",
+                "previous": "Original thesis: concentration risk",
+                "latest": "Top 5 ~50%; top 10 ~80% · Q2 call",
+                "change": "Material concentration remains",
+                "tone": "mixed",
+                "note": "Management cites around 8–9 large pharma relationships, two direct. Monitor DavosPharma dependence and related-party terms, customer diversification and recurring orders; no comparable prior percentage verified here.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+                ]
+              }
+            ]
+          }
+        ],
+        "milestonesAsOf": "2026-12-21",
+        "milestones": [
+          {
+            "id": "recovery",
+            "metric": "Durable CRDMO recovery",
+            "original": "FY26 slowdown is temporary destocking",
+            "target": "Consistent YoY growth; FY27 double-digit growth aspiration",
+            "actual": "Q2 revenue +7.9% YoY; H1 −7.2% YoY",
+            "deadline": "Q3/Q4 FY27; 31 Mar 2027",
+            "status": "in-progress",
+            "note": "The rebound is encouraging but not yet a durable recovery. A 10% FY27 revenue increase needs approximately ₹1,330 Cr H2 revenue (+28% YoY).",
+            "history": [
+              {
+                "date": "2026-07-14",
+                "type": "Original thesis",
+                "value": "Customer restocking should restore durable CRDMO growth.",
+                "url": "/blog/anthem-biosciences-deep-dive/"
+              },
+              {
+                "date": "2026-11-03",
+                "type": "Actual",
+                "value": "Q2 CRDMO +9.2% YoY; H1 total revenue −7.2% YoY.",
+                "url": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026175741_Press_Release_Q2FY27.pdf"
+              },
+              {
+                "date": "2026-11-04",
+                "type": "Management aspiration",
+                "value": "Double-digit FY27 growth sought; no formal numerical guidance.",
+                "url": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+              }
+            ]
+          },
+          {
+            "id": "pipeline",
+            "metric": "Commercial molecule conversion",
+            "original": "Phase 3 pipeline to progress",
+            "target": "Additional approvals and measurable commercial revenue",
+            "actual": "15 commercial / 9 late-stage; previously 14 / 10",
+            "deadline": "Next 18–24 months; quarterly review",
+            "status": "in-progress",
+            "note": "One approval demonstrates progression; the timing and revenue of further approvals remain uncertain. New modalities are optionality until orders and sales are disclosed.",
+            "history": [
+              {
+                "date": "2026-07-14",
+                "type": "Original thesis",
+                "value": "Late-stage progress is a core growth leg.",
+                "url": "/blog/anthem-biosciences-deep-dive/"
+              },
+              {
+                "date": "2026-11-04",
+                "type": "Actual",
+                "value": "One chronic-care molecule transitioned to commercial production.",
+                "url": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+              }
+            ]
+          },
+          {
+            "id": "unit-iii",
+            "metric": "Unit III utilisation and returns",
+            "original": "New capacity should contribute through FY27",
+            "target": "Sustained utilisation ramp and incremental earnings",
+            "actual": "~15% FY26 → 30–35% Q1 FY27; Q2 undisclosed",
+            "deadline": "31 Mar 2027",
+            "status": "in-progress",
+            "note": "Latest verified unit-level actual is from Q1, not Q2. Track custom synthesis and fermentation utilisation and added revenue.",
+            "history": [
+              {
+                "date": "2026-07-14",
+                "type": "Original thesis",
+                "value": "Unit III should make a measurable contribution in FY27.",
+                "url": "/blog/anthem-biosciences-deep-dive/"
+              },
+              {
+                "date": "2026-07-22",
+                "type": "Management update",
+                "value": "Unit III utilisation improved to 30–35% from ~15% FY26.",
+                "url": "https://stockanalysis.com/quote/nse/ANTHEM/transcripts/675745-q1-26-27/"
+              }
+            ]
+          },
+          {
+            "id": "unit-iv",
+            "metric": "Unit IV phase 1 commissioning",
+            "original": "Customer-backed, financially controlled expansion",
+            "target": "₹1,200 Cr phase 1; commissioning around Mar 2028",
+            "actual": "Management maintained phase 1 plan in Q2",
+            "deadline": "31 Mar 2028 (expected)",
+            "status": "monitoring",
+            "note": "Approvals, spend, commissioning and subsequent utilisation matter more than installed capacity alone. Do not assume phase 2 commitments.",
+            "history": [
+              {
+                "date": "2026-07-14",
+                "type": "Original thesis",
+                "value": "Unit IV must extend growth without damaging capital efficiency.",
+                "url": "/blog/anthem-biosciences-deep-dive/"
+              },
+              {
+                "date": "2026-11-04",
+                "type": "Management update",
+                "value": "Phase 1 capex remains ₹1,200 Cr with expected commissioning around Mar 2028.",
+                "url": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf"
+              }
+            ]
+          },
+          {
+            "id": "capital-efficiency",
+            "metric": "Capital efficiency and cash",
+            "original": "Strong returns and near-zero leverage through expansion",
+            "target": "~1.5× gross fixed asset turnover ambition; healthy cash conversion",
+            "actual": "1.32× annualised H1 turns; ₹1,538 Cr net cash; ROCE 39.3%",
+            "deadline": "Every half-year through FY29",
+            "status": "monitoring",
+            "note": "Q2 annualised turns of 1.55× alone do not establish sustained achievement. Track CFO/PAT, free cash flow, underlying EBITDA and attributable incremental ROCE.",
+            "history": [
+              {
+                "date": "2026-07-14",
+                "type": "Original thesis",
+                "value": "Maintain returns and financial discipline as expansion proceeds.",
+                "url": "/blog/anthem-biosciences-deep-dive/"
+              },
+              {
+                "date": "2026-11-03",
+                "type": "Actual",
+                "value": "H1 annualised asset turns 1.32×; September net cash ₹1,538 Cr.",
+                "url": "https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_03112026180049_Investors_Presentation.pdf"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "KMEW": [{
       "symbol": "KMEW",
       "version": 1,
