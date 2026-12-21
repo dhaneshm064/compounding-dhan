@@ -567,7 +567,190 @@
               }
             ]
           }
-        ]
+        ],
+        "annualReview": {
+          "reviewed": "2026-12-21",
+          "guidanceDate": "2026-12-18",
+          "period": "FY30 · year ending 31 Mar 2030",
+          "headline": "FY30 revenue and PAT ambition raised",
+          "context": "The December shareholder letter prioritises growth and ROIC over near-term operating cash flow and debt reduction. It substantially raises FY30 goals; no revised numerical FY27 target is stated in that letter.",
+          "longTermTargets": [
+            {
+              "metric": "FY30 revenue",
+              "original": "₹18,000–19,000 Cr",
+              "target": "₹33,300 Cr",
+              "note": "5.3× FY26 revenue; ~51.7% implied FY26–FY30 CAGR"
+            },
+            {
+              "metric": "FY30 PAT",
+              "original": "₹945 Cr",
+              "target": "₹1,800 Cr",
+              "note": "6.4× FY26 PAT; ~59% implied FY26–FY30 CAGR"
+            }
+          ],
+          "revenueProgress": {
+            "baseline": 6294.9,
+            "h1": 4403.5,
+            "target": 8100,
+            "remaining": 3696.5,
+            "percent": 54.4,
+            "h2Growth": 0.5,
+            "priorH2": 3679.2,
+            "targetLabel": "Prior FY27 revenue target*",
+            "progressLabel": "of earlier full-year target",
+            "note": "*₹8,100 Cr was stated in May and reiterated in August (not explicitly reaffirmed in the December update). H2 would need just +0.5% YoY against ₹3,679.2 Cr in H2 FY26 to meet it. Q2 annualised revenue ~₹9,562.8 Cr and PAT ~₹517.6 Cr are run rates, not forecasts."
+          },
+          "columns": [
+            "FY25",
+            "FY26",
+            "H1 FY26",
+            "H1 FY27"
+          ],
+          "rows": [
+            {
+              "metric": "Operating revenue",
+              "values": [
+                "3,548.0",
+                "6,294.9",
+                "2,615.7",
+                "4,403.5"
+              ]
+            },
+            {
+              "metric": "Reported EBITDA",
+              "values": [
+                "196.4",
+                "434.3",
+                "171.3",
+                "346.5"
+              ]
+            },
+            {
+              "metric": "EBITDA margin",
+              "values": [
+                "5.5%",
+                "6.9%",
+                "6.5%",
+                "7.87%"
+              ]
+            },
+            {
+              "metric": "Reported PAT",
+              "values": [
+                "132.7",
+                "281.8",
+                "110.6",
+                "234.3"
+              ]
+            },
+            {
+              "metric": "Reported PAT margin",
+              "values": [
+                "3.7%",
+                "4.5%",
+                "4.2%",
+                "5.3%"
+              ]
+            },
+            {
+              "metric": "Operating cash flow (after tax)",
+              "values": [
+                "−272.2",
+                "−44.9",
+                "−100.9",
+                "136.7"
+              ]
+            },
+            {
+              "metric": "CFO / PAT (calculated)",
+              "values": [
+                "−205.1%",
+                "−15.9%",
+                "−91.2%",
+                "58.3%"
+              ]
+            }
+          ],
+          "note": "Consolidated ₹ crore except margins and ratios. FY26 revenue grew 77.4%, EBITDA 121.1% and reported PAT 112.4%. FY27 H1 revenue +68.3%, EBITDA +102.3%, PAT +111.9% YoY. Advance-gold orders record only job-work fees, so revenue and margin mix can change without equivalent changes in physical volume. The Q2/H1 press release has a typo in its OCF comparison period; the 31 Oct call confirms the negative ₹100.9 Cr was H1 FY26. CFO/PAT is calculated, not EBITDA cash conversion.",
+          "guidance": [
+            {
+              "metric": "FY27 revenue",
+              "outlook": "₹8,100 Cr · May / Aug guidance",
+              "actual": "₹4,403.5 Cr H1; Q2 annualised revenue ~₹9,563 Cr",
+              "status": "Earlier target"
+            },
+            {
+              "metric": "FY30 PAT margin",
+              "outlook": "~5.4% · implied by revised ₹1,800 Cr / ₹33,300 Cr",
+              "actual": "5.3% H1; 4.5% FY26",
+              "status": "Implied, not separate guidance"
+            },
+            {
+              "metric": "Return on invested capital",
+              "outlook": ">30% · Dec management ambition",
+              "actual": "Comparable actual ROIC not yet verified",
+              "status": "Monitor incremental returns"
+            },
+            {
+              "metric": "Operating cash flow",
+              "outlook": "Prior FY27 ₹180–225 Cr; Dec warns OCF may turn negative",
+              "actual": "₹136.7 Cr H1; 58.3% of reported PAT",
+              "status": "Original target under review"
+            },
+            {
+              "metric": "Net debt",
+              "outlook": "Earlier FY27 ₹200–250 Cr; net debt-free by FY30 not reconfirmed",
+              "actual": "₹531 Cr Sep vs ~₹550 Cr Mar; before December QIP",
+              "status": "Original target under review"
+            },
+            {
+              "metric": "Advance gold / exports",
+              "outlook": "Earlier FY27 advance gold ~15%; FY30 ~30% advance gold and ~20% exports",
+              "actual": "Q2 advance gold ~16% volume share; H1 exports ~18.4% of revenue",
+              "status": "Monitor mix and definitions"
+            },
+            {
+              "metric": "Per-share value creation",
+              "outlook": "No current EPS target; compare attributable profit after dilution",
+              "actual": "₹1,701 Cr QIP; 2.01 Cr new shares, ~13% increase in shares",
+              "status": "Capital strategy changed"
+            }
+          ],
+          "sources": [
+            {
+              "label": "FY26 presentation",
+              "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_27052026205847_IP.pdf"
+            },
+            {
+              "label": "FY26 audited cash flows",
+              "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_27052026130046_Outcome.pdf"
+            },
+            {
+              "label": "H1 FY27 results",
+              "url": "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf"
+            },
+            {
+              "label": "28 May call",
+              "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_03062026193119_Transcript.pdf"
+            },
+            {
+              "label": "10 Aug call",
+              "url": "https://stockanalysis.com/quote/bom/541967/transcripts/681628-q1-26-27/"
+            },
+            {
+              "label": "31 Oct call",
+              "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+            },
+            {
+              "label": "8 Dec QIP allotment",
+              "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_08122026221251_OCA.pdf"
+            },
+            {
+              "label": "18 Dec shareholder letter",
+              "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_18122026175906_PR.pdf"
+            }
+          ]
+        }
       }
     ],
     "ANTHEM": [

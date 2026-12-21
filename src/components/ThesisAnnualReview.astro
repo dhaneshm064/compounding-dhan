@@ -1,7 +1,8 @@
 ---
 type Review = {
   reviewed:string; guidanceDate:string; period:string; headline:string; context:string;
-  revenueProgress:{baseline:number;h1:number;target:number;remaining:number;percent:number;h2Growth:number;priorH2:number};
+  longTermTargets?:{metric:string;original:string;target:string;note:string}[];
+  revenueProgress:{baseline:number;h1:number;target:number;remaining:number;percent:number;h2Growth:number;priorH2:number;targetLabel?:string;progressLabel?:string;note?:string};
   columns:string[];rows:{metric:string;values:string[]}[];note:string;
   guidance:{metric:string;outlook:string;actual:string;status:string}[];
   sources:{label:string;url:string}[];
@@ -14,16 +15,17 @@ const date=(iso:string)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{
 <section class="annual-review" aria-label="Annual performance and management outlook">
   <h3>Annual performance &amp; guidance</h3>
   <div class="outlook">
-    <div class="outlook-header"><div><span class="eyebrow">{review.period}</span><h4>{review.headline}</h4></div><span class="asof">Call: {date(review.guidanceDate)}</span></div>
+    <div class="outlook-header"><div><span class="eyebrow">{review.period}</span><h4>{review.headline}</h4></div><span class="asof">Guidance: {date(review.guidanceDate)}</span></div>
     <p>{review.context}</p>
+    {review.longTermTargets?.length && <div class="long-term-grid">{review.longTermTargets.map(t=><div><span>{t.metric}</span><strong>{t.target}</strong><p>Previous: {t.original}</p><p class="subtle">{t.note}</p></div>)}</div>}
     <div class="revenue-grid">
       <div><span>FY26 baseline</span><strong>{cr(r.baseline)}</strong></div>
-      <div><span>FY27 at 10% growth*</span><strong>{cr(r.target)}</strong></div>
+      <div><span>{r.targetLabel ?? 'FY27 at 10% growth*'}</span><strong>{cr(r.target)}</strong></div>
       <div><span>H2 FY27 required*</span><strong>{cr(r.remaining)}</strong></div>
     </div>
-    <div class="progress-label"><span>H1 actual {cr(r.h1)}</span><strong>{r.percent}% of implied full-year target</strong></div>
-    <div class="track" role="progressbar" aria-label="H1 revenue as share of illustrative FY27 target" aria-valuenow={r.percent} aria-valuemin="0" aria-valuemax="100"><div style={'width:'+Math.min(100,Math.max(0,r.percent))+'%'}></div></div>
-    <p class="subtle">*10% is the minimum implied double-digit growth scenario, not a formal numerical forecast. H2 needs +{r.h2Growth}% YoY versus {cr(r.priorH2)} last H2.</p>
+    <div class="progress-label"><span>H1 actual {cr(r.h1)}</span><strong>{r.percent}% {r.progressLabel ?? 'of implied full-year target'}</strong></div>
+    <div class="track" role="progressbar" aria-label="H1 revenue as share of FY27 target" aria-valuenow={r.percent} aria-valuemin="0" aria-valuemax="100"><div style={'width:'+Math.min(100,Math.max(0,r.percent))+'%'}></div></div>
+    <p class="subtle">{r.note ?? ('*10% is the minimum implied double-digit growth scenario, not a formal numerical forecast. H2 needs +'+r.h2Growth+'% YoY versus '+cr(r.priorH2)+' last H2.')}</p>
   </div>
   <h4 class="table-title">Historical financials <span>₹ crore unless stated</span></h4>
   <div class="table-scroll" role="region" aria-label="Historical financial results" tabindex="0">
@@ -44,6 +46,11 @@ const date=(iso:string)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{
 .eyebrow,.asof,.subtle{font-size:.73rem;color:var(--muted);line-height:1.5;}
 .outlook h4{margin:.2rem 0;font-size:1.1rem;color:var(--leaf-deep);}
 .outlook p{font-size:.82rem;line-height:1.5;margin:.5rem 0;}
+.long-term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.8rem 0;}
+.long-term-grid>div{padding:.75rem;border-radius:var(--radius);border:1px solid var(--leaf);background:var(--paper);min-width:0;}
+.long-term-grid span{display:block;font-size:.76rem;color:var(--muted);}
+.long-term-grid strong{display:block;font-size:clamp(1.2rem,3vw,1.55rem);color:var(--leaf-deep);margin:.25rem 0;}
+.long-term-grid p{margin:.2rem 0;}
 .revenue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.8rem 0;}
 .revenue-grid>div{border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);padding:.6rem;display:flex;flex-direction:column;gap:.25rem;min-width:0;}
 .revenue-grid span{font-size:.72rem;color:var(--muted);}
@@ -67,5 +74,5 @@ const date=(iso:string)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{
 .guidance-card p{font-size:.8rem;line-height:1.4;margin:.35rem 0 0;}
 .guidance-card p.subtle{font-size:.73rem;}
 .annual-review a{color:var(--leaf-deep);}
-@media(max-width:550px){.guidance-grid{grid-template-columns:1fr;}.revenue-grid{grid-template-columns:1fr;}.revenue-grid>div{flex-direction:row;justify-content:space-between;align-items:center;}}
+@media(max-width:550px){.long-term-grid{grid-template-columns:1fr;}.guidance-grid{grid-template-columns:1fr;}.revenue-grid{grid-template-columns:1fr;}.revenue-grid>div{flex-direction:row;justify-content:space-between;align-items:center;}}
 </style>

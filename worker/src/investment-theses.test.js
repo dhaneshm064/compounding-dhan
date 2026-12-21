@@ -158,3 +158,16 @@ test('Anthem keeps July V1 and shows dated execution evidence only from the revi
   assert.ok(score.metrics.find(m=>m.id==='unit-iii').latest.includes('Q1 FY27'));
   assert.equal(thesisFor('ANTHEM').operatingScorecards[0].reviewed,'2026-12-21');
 });
+
+test('Sky Gold annual review retains prior FY27 guidance and distinguishes revised FY30 targets', () => {
+  const current=thesisFor('SKYGOLD','2026-12-21');
+  const review=current.annualReview;
+  assert.equal(current.version,2);
+  assert.equal(review.revenueProgress.target,8100);
+  assert.equal(review.revenueProgress.remaining,3696.5);
+  assert.equal(review.revenueProgress.percent,54.4);
+  assert.equal(review.longTermTargets[0].target,'₹33,300 Cr');
+  assert.equal(review.longTermTargets[1].target,'₹1,800 Cr');
+  assert.ok(review.rows.every(r=>r.values.length===review.columns.length));
+  assert.equal(thesisFor('SKYGOLD','2026-12-20').annualReview,undefined);
+});
