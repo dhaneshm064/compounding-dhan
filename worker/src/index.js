@@ -1387,7 +1387,7 @@ async function getAllocation(env, cors) {
 
     const liveTier = marketCapTier(f?.market_cap);
     const tier = liveTier || (fallback ? marketCapTier(fallback.marketCap) : null) || 'Unknown';
-    if (fallback && (!f?.sector || !liveTier)) classificationFallbackSymbols.push({ symbol: h.symbol, asOf: fallback.asOf });
+    if (fallback && (!f?.sector || !liveTier || f?.market_cap === fallback.marketCap)) classificationFallbackSymbols.push({ symbol: h.symbol, asOf: fallback.asOf });
     byCapTier.set(tier, (byCapTier.get(tier) || 0) + weightPct);
   }
 
