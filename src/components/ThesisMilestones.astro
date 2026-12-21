@@ -1,0 +1,56 @@
+---
+type Event = { date:string; type:string; value:string; url:string };
+type Milestone = { id:string; metric:string; original:string; target:string; actual:string; deadline:string; status:string; note:string; history:Event[] };
+const { milestones }=Astro.props as { milestones:Milestone[] };
+const labels:Record<string,string>={ "in-progress":"In progress", "monitoring":"Monitoring", "review":"Needs review", "changed":"Commitment changed", "achieved":"Achieved", "missed":"Missed" };
+const date=(iso:string)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+---
+<section class="milestones" aria-label="Milestone tracker">
+  <h3>Milestone tracker</h3>
+  <p class="milestone-intro">Dated actuals and guidance. Expand any milestone for the evidence history.</p>
+  {milestones.map(m=>(
+    <details id={`milestone-${m.id}`} class="milestone">
+      <summary>
+        <div class="milestone-head"><strong>{m.metric}</strong><span class:list={['state',m.status]}>{labels[m.status]||m.status}</span></div>
+        <dl class="milestone-values">
+          <div><dt>Current target</dt><dd>{m.target}</dd></div>
+          <div><dt>Latest evidence</dt><dd>{m.actual}</dd></div>
+        </dl>
+        <span class="milestone-due">{m.deadline} · View history</span>
+      </summary>
+      <div class="milestone-detail">
+        <p><strong>Original target:</strong> {m.original}</p>
+        <p>{m.note}</p>
+        <ol>
+          {m.history.map(e=><li><time datetime={e.date}>{date(e.date)}</time><strong>{e.type}</strong><span>{e.value}</span><a href={e.url} rel="noopener">Source ↗</a></li>)}
+        </ol>
+      </div>
+    </details>
+  ))}
+</section>
+<style>
+  .milestones { margin:1.5rem 0 0; }
+  .milestones h3 { font-size:1.1rem; margin:0 0 .3rem; }
+  .milestone-intro { font-size:.8rem; color:var(--muted); margin:0 0 .75rem; }
+  .milestone { border:1px solid var(--line); border-radius:var(--radius); margin-bottom:.5rem; padding:.75rem .9rem; background:var(--paper); }
+  .milestone summary { cursor:pointer; list-style:none; }
+  .milestone summary::-webkit-details-marker { display:none; }
+  .milestone-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; font-size:.9rem; }
+  .milestone-head strong::before { content:'›'; display:inline-block; margin-right:.35rem; color:var(--leaf-deep); font-size:1.15em; }
+  .milestone[open] .milestone-head strong::before { transform:rotate(90deg); }
+  .state { border:1px solid var(--line); font-size:.68rem; font-weight:800; padding:.18rem .45rem; border-radius:999px; color:var(--muted); }
+  .state.in-progress,.state.achieved { background:var(--mint); color:var(--leaf-deep); border-color:var(--leaf); }
+  .state.review,.state.changed,.state.missed { color:var(--ink); border-color:#b78c56; background:var(--paper-2); }
+  .milestone-values { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin:.65rem 0 .3rem; }
+  .milestone-values dt { color:var(--muted); font-size:.68rem; font-weight:700; }
+  .milestone-values dd { margin:.16rem 0 0; font-size:.82rem; line-height:1.4; font-weight:650; overflow-wrap:anywhere; }
+  .milestone-due { font-size:.72rem; color:var(--muted); }
+  .milestone-detail { padding-top:.65rem; font-size:.84rem; line-height:1.5; }
+  .milestone-detail p { margin:.3rem 0; }
+  .milestone-detail ol { list-style:none; margin:.8rem 0 0; padding:0; }
+  .milestone-detail li { display:grid; grid-template-columns:7rem 1fr; gap:.1rem .5rem; padding:.5rem 0; border-top:1px solid var(--line); }
+  .milestone-detail li time { color:var(--muted); font-size:.74rem; }
+  .milestone-detail li span,.milestone-detail li a { grid-column:2; }
+  .milestone-detail a { color:var(--leaf-deep); font-size:.75rem; width:max-content; }
+  @media(max-width:500px) { .milestone-values {grid-template-columns:1fr;} .milestone-detail li {grid-template-columns:1fr;} .milestone-detail li span,.milestone-detail li a {grid-column:auto;} }
+</style>

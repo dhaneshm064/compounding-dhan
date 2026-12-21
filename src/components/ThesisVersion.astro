@@ -1,0 +1,59 @@
+---
+import type { ThesisCard } from '../lib/theses';
+import ThesisDetails from './ThesisDetails.astro';
+import ThesisMilestones from './ThesisMilestones.astro';
+const { card, current = false } = Astro.props as { card: ThesisCard; current?: boolean };
+const short = 'shortForm' in card ? card.shortForm : undefined;
+const milestones = 'milestones' in card ? card.milestones : [];
+const date = (iso: string) => new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{ day:'numeric',month:'short',year:'numeric',timeZone:'UTC' });
+---
+<section id={`v${card.version}`} class:list={['version', {current}]}>
+  <header class="version-header">
+    <div>
+      <span class="version-label">V{card.version} · {date(card.effectiveFrom)}</span>
+      <h2>{card.title}</h2>
+    </div>
+    <span class:list={['version-state',{active:current}]}>{current ? 'Current thesis' : 'Archived thesis'}</span>
+  </header>
+  {!current && 'effectiveTo' in card && <p class="version-date">Effective until {date(String(card.effectiveTo))}</p>}
+  {short ? (
+    <>
+      <p class="version-core">{short.thesis}</p>
+      {'changed' in short && <div class="version-change"><strong>What changed</strong><p>{short.changed}</p></div>}
+      {'conviction' in short && <p class="conviction"><strong>Conviction:</strong> {short.conviction}</p>}
+      <div class="version-grid">
+        <div><h3>What I monitor</h3><ul>{short.monitor.map(item=><li>{item}</li>)}</ul></div>
+        <div><h3>What breaks the thesis</h3><p>{short.breaks}</p></div>
+      </div>
+      {milestones.length>0 && <ThesisMilestones milestones={milestones} />}
+      <details class="version-detail"><summary>Full thesis, valuation and sources</summary><ThesisDetails card={card}/></details>
+    </>
+  ) : (
+    <>{current ? <p class="version-core">{card.tldr}</p> : <p>{card.tldr}</p>}
+      {current ? <ThesisDetails card={card} /> : <details class="version-detail"><summary>Full historical thesis</summary><ThesisDetails card={card}/></details>}
+    </>
+  )}
+</section>
+<style>
+  .version { padding:1.25rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); margin:0 0 1.25rem; scroll-margin-top:5rem; }
+  .version.current { border-color:var(--leaf); border-width:2px; }
+  .version-header { display:flex; justify-content:space-between; align-items:flex-start; gap:.7rem; }
+  .version-label { font-size:.75rem; font-weight:800; color:var(--muted); }
+  .version-header h2 { margin:.3rem 0 .6rem; font-size:clamp(1.2rem,3vw,1.65rem); line-height:1.2; }
+  .version-state { flex:none; color:var(--muted); font-size:.68rem; font-weight:800; border:1px solid var(--line); padding:.3rem .5rem; border-radius:999px; white-space:nowrap; }
+  .version-state.active { background:var(--mint); color:var(--leaf-deep); border-color:var(--leaf); }
+  .version-core { margin:.5rem 0 1rem; font-size:1.05rem; font-weight:650; line-height:1.55; }
+  .version-date { color:var(--muted); font-size:.8rem; }
+  .version-change { padding:.8rem 1rem; margin:1rem 0; background:var(--paper-2); border-left:3px solid var(--leaf); }
+  .version-change strong { font-size:.8rem; }
+  .version-change p { margin:.3rem 0 0; font-size:.92rem; line-height:1.5; }
+  .conviction { font-size:.86rem; margin:.65rem 0; color:var(--muted); }
+  .version-grid { display:grid; grid-template-columns:1fr 1fr; gap:.65rem; }
+  .version-grid>div { padding:.8rem .9rem; border:1px solid var(--line); border-radius:var(--radius); min-width:0; }
+  .version-grid h3 { font-size:.86rem; margin:0 0 .4rem; color:var(--leaf-deep); }
+  .version-grid p,.version-grid li { margin:0; font-size:.89rem; line-height:1.5; }
+  .version-grid ul { padding-left:1rem; margin:0; } .version-grid li+li { margin-top:.3rem; }
+  .version-detail { border:1px solid var(--line); border-radius:var(--radius); padding:.75rem .9rem; margin:1rem 0 0; }
+  .version-detail summary { cursor:pointer; font-size:.85rem; font-weight:750; color:var(--leaf-deep); }
+  @media(max-width:600px){ .version {padding:.85rem;} .version-header {flex-wrap:wrap;} .version-grid {grid-template-columns:1fr;} }
+</style>

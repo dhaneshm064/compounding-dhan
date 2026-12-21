@@ -99,3 +99,21 @@ function fakeCommitteeResponse(request) {
   } };
   throw new Error(`Unhandled role: ${role}`);
 }
+
+
+test('Sky Gold retains the original thesis through 20 December and selects v2 from the review date', () => {
+  const prior = thesisFor('SKYGOLD', '2026-12-20');
+  const current = thesisFor('SKYGOLD', '2026-12-21');
+  assert.equal(prior.version, 1);
+  assert.equal(prior.title, 'Cash-flow inflection');
+  assert.equal(prior.status, 'superseded');
+  assert.equal(current.version, 2);
+  assert.equal(current.status, 'active');
+  assert.equal(thesisFor('SKYGOLD').version, 2);
+  assert.equal(current.milestones.length, 5);
+  assert.equal(new Set(current.milestones.map(m => m.id)).size, 5);
+  for (const m of current.milestones) {
+    assert.ok(m.original && m.target && m.actual && m.deadline && m.history.length);
+    for (const e of m.history) assert.ok(e.date <= current.effectiveFrom && e.value && e.url);
+  }
+});

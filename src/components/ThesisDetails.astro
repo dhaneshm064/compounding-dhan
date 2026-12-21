@@ -1,0 +1,78 @@
+---
+import type { ThesisCard } from '../lib/theses';
+const { card } = Astro.props as { card: ThesisCard };
+const valuation = card.valuationFrame;
+const openQuestions = 'openQuestions' in card ? (card.openQuestions as string[]) : [];
+const priceToBook = 'referencePriceToBook' in valuation ? (valuation.referencePriceToBook as number) : null;
+const inr = (n: number) => n.toLocaleString('en-IN');
+---
+<div class="thesis-full">
+    <h2>Core thesis</h2>
+    <p>{card.coreThesis}</p>
+    <p class="muted"><strong>Horizon:</strong> {card.horizon}</p>
+
+    <h2>Thesis legs</h2>
+    <ul class="legs">
+      {card.thesisLegs.map((leg) => (
+        <li><strong>{leg.name}</strong> <span class="thesis-status">{leg.status}</span><br />{leg.claim}</li>
+      ))}
+    </ul>
+
+    <h2>What must happen</h2>
+    <ul>{card.mustHappen.map((item) => <li>{item}</li>)}</ul>
+
+    <h2>What supports it</h2>
+    <ul>{card.supportingFactors.map((item) => <li>{item}</li>)}</ul>
+
+    <h2>What would break it</h2>
+    <ul>{card.falsifiers.map((item) => <li>{item}</li>)}</ul>
+
+    <h2>Known risks</h2>
+    <ul>{card.knownRisks.map((item) => <li>{item}</li>)}</ul>
+
+    <h2>Valuation frame</h2>
+    <p class="muted">
+      As of {valuation.referenceDate}: ₹{inr(valuation.referencePriceInr)} per share, ₹{inr(valuation.referenceMarketCapCr)} crore market cap{priceToBook != null && `, ${priceToBook}× book`}.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Earnings base</th><th>Approx. P/E</th></tr></thead>
+        <tbody>
+          {valuation.earningsCases.map((c) => <tr><td>{c.basis}</td><td>{'approxPe' in c ? `${c.approxPe}×` : 'approxPeLow' in c && 'approxPeHigh' in c ? `${c.approxPeLow}–${c.approxPeHigh}×` : '—'}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>{valuation.interpretation}</p>
+
+    <h2>What I monitor</h2>
+    <ul>{card.monitoringMetrics.map((item) => <li>{item}</li>)}</ul>
+
+    {openQuestions.length > 0 && (
+      <>
+        <h2>Open questions</h2>
+        <ul>{openQuestions.map((item) => <li>{item}</li>)}</ul>
+      </>
+    )}
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      {card.evidenceSources.map((source) => <li><a href={source.url} rel="noopener">{source.label}</a></li>)}
+    </ul>
+
+
+</div>
+<style>
+  .thesis-full h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+  .thesis-full p,.thesis-full li { line-height:1.6; }
+  .thesis-full ul { padding-left:1.2rem; margin:0; }
+  .thesis-full li + li { margin-top:.5rem; }
+  .muted { color:var(--muted); }
+  .sources a { color:var(--leaf-deep); }
+  .legs { list-style:none; padding-left:0!important; }
+  .legs li { padding:.75rem .9rem; border:1px solid var(--line); border-radius:var(--radius); }
+  .thesis-status { display:inline-block; margin-left:.3rem; padding:.08rem .4rem; border-radius:999px; background:var(--paper-2); color:var(--muted); font-size:.65rem; font-weight:800; text-transform:uppercase; }
+  .table-wrap { overflow-x:auto; }
+  table { border-collapse:collapse; margin:.4rem 0 .8rem; font-size:.9rem; }
+  th,td { text-align:left; padding:.4rem 1.2rem .4rem 0; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; }
+</style>

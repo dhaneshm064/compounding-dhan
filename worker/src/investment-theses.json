@@ -13,63 +13,362 @@
     ]
   },
   "theses": {
-    "SKYGOLD": [{
-      "symbol": "SKYGOLD",
-      "version": 1,
-      "effectiveFrom": "2026-06-24",
-      "status": "active",
-      "title": "Cash-flow inflection",
-      "tldr": "Sky Gold must turn rapid B2B jewellery growth into cash-generating growth: scale the advance-gold model, improve working capital and use the resulting cash plus the planned land sale to reduce debt. Exports and diamonds are upside, not requirements for the thesis.",
-      "horizon": "12–18 months, reviewed quarter by quarter",
-      "coreThesis": "Sky Gold can change from working-capital-hungry growth into self-sustaining compounding as the advance-gold model improves working capital and operating cash flow turns sustainably positive.",
-      "mustHappen": [
-        "FY27 operating cash flow moves materially toward management’s stated positive ₹180–225 crore range.",
-        "The working-capital cycle improves as the advance-gold model scales across customers.",
-        "Debt and interest burden fall, including execution of the stated land-sale and debt-reduction plan."
-      ],
-      "supportingFactors": [
-        "Scale, design breadth and relationships with large organised jewellery retailers support continued demand.",
-        "Exports and diamonds are optionality, not requirements for the core thesis."
-      ],
-      "thesisLegs": [
-        { "name": "Core operation", "status": "proven", "claim": "A scaled B2B, design-led jewellery manufacturer serving organised retailers, with improving value-added mix and operating margins." },
-        { "name": "Cash-flow transition", "status": "in-progress", "claim": "Advance gold and slower, higher-quality growth can turn reported profit into positive operating cash flow and lower debt." },
-        { "name": "Exports and diamonds", "status": "optionality", "claim": "New markets and product categories can add growth and margin, but the core thesis must work without them." }
-      ],
-      "falsifiers": [
-        "Operating cash flow remains materially negative without a credible temporary explanation.",
-        "Working-capital days deteriorate or customers resist the advance-gold model.",
-        "Debt or interest costs rise despite the promised cash-flow and asset-sale plan.",
-        "A major customer loss or promoter-related acquisition materially damages economics or minority-shareholder interests."
-      ],
-      "knownRisks": ["Customer concentration", "Working-capital execution", "Debt and interest cost", "Promoter-related acquisitions", "Gold-demand sensitivity", "High share-price volatility"],
-      "valuationFrame": {
-        "referenceDate": "2026-06-24",
-        "referencePriceInr": 500,
-        "referenceMarketCapCr": 7750,
-        "earningsCases": [
-          { "basis": "FY26 reported", "patCr": 281.8, "approxPe": 28 },
-          { "basis": "FY27 management-guidance range", "patCrLow": 364, "patCrHigh": 385, "approxPeLow": 20, "approxPeHigh": 21 }
+    "SKYGOLD": [
+      {
+        "symbol": "SKYGOLD",
+        "version": 1,
+        "effectiveFrom": "2026-06-24",
+        "status": "superseded",
+        "title": "Cash-flow inflection",
+        "tldr": "Sky Gold must turn rapid B2B jewellery growth into cash-generating growth: scale the advance-gold model, improve working capital and use the resulting cash plus the planned land sale to reduce debt. Exports and diamonds are upside, not requirements for the thesis.",
+        "horizon": "12–18 months, reviewed quarter by quarter",
+        "coreThesis": "Sky Gold can change from working-capital-hungry growth into self-sustaining compounding as the advance-gold model improves working capital and operating cash flow turns sustainably positive.",
+        "mustHappen": [
+          "FY27 operating cash flow moves materially toward management’s stated positive ₹180–225 crore range.",
+          "The working-capital cycle improves as the advance-gold model scales across customers.",
+          "Debt and interest burden fall, including execution of the stated land-sale and debt-reduction plan."
         ],
-        "interpretation": "The forward valuation only becomes valid if revenue and margin guidance converts into cash. The committee must judge earnings growth alongside operating cash flow, working-capital days and debt reduction rather than rewarding reported PAT in isolation."
+        "supportingFactors": [
+          "Scale, design breadth and relationships with large organised jewellery retailers support continued demand.",
+          "Exports and diamonds are optionality, not requirements for the core thesis."
+        ],
+        "thesisLegs": [
+          {
+            "name": "Core operation",
+            "status": "proven",
+            "claim": "A scaled B2B, design-led jewellery manufacturer serving organised retailers, with improving value-added mix and operating margins."
+          },
+          {
+            "name": "Cash-flow transition",
+            "status": "in-progress",
+            "claim": "Advance gold and slower, higher-quality growth can turn reported profit into positive operating cash flow and lower debt."
+          },
+          {
+            "name": "Exports and diamonds",
+            "status": "optionality",
+            "claim": "New markets and product categories can add growth and margin, but the core thesis must work without them."
+          }
+        ],
+        "falsifiers": [
+          "Operating cash flow remains materially negative without a credible temporary explanation.",
+          "Working-capital days deteriorate or customers resist the advance-gold model.",
+          "Debt or interest costs rise despite the promised cash-flow and asset-sale plan.",
+          "A major customer loss or promoter-related acquisition materially damages economics or minority-shareholder interests."
+        ],
+        "knownRisks": [
+          "Customer concentration",
+          "Working-capital execution",
+          "Debt and interest cost",
+          "Promoter-related acquisitions",
+          "Gold-demand sensitivity",
+          "High share-price volatility"
+        ],
+        "valuationFrame": {
+          "referenceDate": "2026-06-24",
+          "referencePriceInr": 500,
+          "referenceMarketCapCr": 7750,
+          "earningsCases": [
+            {
+              "basis": "FY26 reported",
+              "patCr": 281.8,
+              "approxPe": 28
+            },
+            {
+              "basis": "FY27 management-guidance range",
+              "patCrLow": 364,
+              "patCrHigh": 385,
+              "approxPeLow": 20,
+              "approxPeHigh": 21
+            }
+          ],
+          "interpretation": "The forward valuation only becomes valid if revenue and margin guidance converts into cash. The committee must judge earnings growth alongside operating cash flow, working-capital days and debt reduction rather than rewarding reported PAT in isolation."
+        },
+        "monitoringMetrics": [
+          "Operating cash flow and free cash flow",
+          "Working-capital and receivable days",
+          "Advance-gold share of volumes",
+          "Net borrowings and interest cost",
+          "Land-sale completion and use of proceeds",
+          "Revenue, EBITDA margin and PAT margin against FY27 guidance",
+          "Revenue and concentration by major customer",
+          "Export and diamond contribution with their working-capital and margin profile",
+          "Related-party transactions and acquisition integration"
+        ],
+        "evidenceSources": [
+          {
+            "label": "Investor-authored Sky Gold deep dive",
+            "url": "/blog/sky-gold-deep-dive/"
+          },
+          {
+            "label": "Company filings and results referenced by the approved deep dive",
+            "url": "https://www.nseindia.com/get-quotes/equity?symbol=SKYGOLD"
+          }
+        ],
+        "sourcePath": "/blog/sky-gold-deep-dive/",
+        "effectiveTo": "2026-12-20",
+        "shortForm": {
+          "thesis": "Convert rapid B2B jewellery growth into sustainably positive cash flow and lower debt through advance gold and working-capital discipline. Exports and diamonds are upside, not essential.",
+          "monitor": [
+            "FY27 operating cash flow toward ₹180–225 crore.",
+            "Working-capital cycle, advance-gold mix and debt reduction.",
+            "FY30 PAT ambition of ₹945 crore and net debt-free target."
+          ],
+          "breaks": "Cash conversion stays weak, working capital or debt worsens, or management abandons capital discipline."
+        }
       },
-      "monitoringMetrics": [
-        "Operating cash flow and free cash flow",
-        "Working-capital and receivable days",
-        "Advance-gold share of volumes",
-        "Net borrowings and interest cost",
-        "Land-sale completion and use of proceeds",
-        "Revenue, EBITDA margin and PAT margin against FY27 guidance",
-        "Revenue and concentration by major customer",
-        "Export and diamond contribution with their working-capital and margin profile",
-        "Related-party transactions and acquisition integration"
-      ],
-      "evidenceSources": [
-        { "label": "Investor-authored Sky Gold deep dive", "url": "/blog/sky-gold-deep-dive/" },
-        { "label": "Company filings and results referenced by the approved deep dive", "url": "https://www.nseindia.com/get-quotes/equity?symbol=SKYGOLD" }
-      ],
-      "sourcePath": "/blog/sky-gold-deep-dive/"
-    }],
+      {
+        "symbol": "SKYGOLD",
+        "version": 2,
+        "effectiveFrom": "2026-12-21",
+        "status": "active",
+        "title": "Accelerated growth, capital discipline under review",
+        "tldr": "Sky Gold's growth and operating cash flow have improved, but the strategy has shifted from internally funded growth to aggressive expansion funded partly by new equity. The revised thesis requires attractive returns on invested capital, sustained per-share earnings growth and disciplined acquisitions.",
+        "horizon": "12–18 months, reviewed quarterly; FY30 is a management ambition, not a guaranteed outcome.",
+        "coreThesis": "Scale, design-led manufacturing and sticky organised retail customer relationships create a market-share opportunity. The company has chosen to accelerate growth following a positive operating cash-flow half-year and a ₹1,701 crore QIP. The thesis now depends on incremental return on capital, sustainable earnings per share and sound financing rather than a promise of internally funded expansion or imminent debt-free status.",
+        "shortForm": {
+          "thesis": "Capture organised jewellery market share through scale, value-added products, exports and acquisitions. Growth economics must justify the larger capital base.",
+          "changed": "FY30 PAT ambition rose from ₹945 crore to ₹1,800 crore, but ₹1,701 crore of new equity and management's willingness to accept negative operating cash flow weaken the original capital-discipline assumption.",
+          "monitor": [
+            "FY30 PAT trajectory and diluted EPS growth.",
+            "ROIC above 30% per management’s revised ambition; check incremental returns and methodology.",
+            "Operating cash flow, net debt, acquisition returns and additional dilution."
+          ],
+          "breaks": "Expansion consumes capital without durable per-share earnings growth, acceptable returns or a credible funding and cash-conversion path.",
+          "conviction": "Slightly reduced — execution improved, but the funding strategy changed."
+        },
+        "mustHappen": [
+          "Consolidated PAT and diluted EPS grow meaningfully; compare actual fiscal-year results with the FY30 ₹1,800 crore management ambition, not as if it were earned today.",
+          "Management demonstrates ROIC above its stated 30% ambition with a transparent, consistent definition and attractive returns on incremental capital.",
+          "Operating cash flow and net debt remain explainable by working-capital growth and productive investment; management demonstrates a credible funding plan and path to cash conversion.",
+          "Acquisitions and expanded capacity deliver measurable economic returns; any additional equity issuance must be assessed for per-share value creation."
+        ],
+        "supportingFactors": [
+          "H1 FY27 consolidated PAT ₹234.3 crore versus ₹110.6 crore in H1 FY26; operating cash flow ₹136.7 crore.",
+          "Advance-gold model, design breadth and organised customer relationships support growth and working-capital efficiency.",
+          "New equity improves funding capacity, but the additional shares change the per-share earnings hurdle."
+        ],
+        "thesisLegs": [
+          {
+            "name": "Core jewellery manufacturing",
+            "status": "proven",
+            "claim": "Established B2B jewellery operation with scale and repeat organised-retail relationships."
+          },
+          {
+            "name": "Accelerated growth",
+            "status": "in-progress",
+            "claim": "New capital can fund market-share gains and product/geographic expansion; incremental capital returns need verification."
+          },
+          {
+            "name": "Acquisitions and exports",
+            "status": "optionality",
+            "claim": "Additional growth opportunities are subject to acquisition economics, integration and realised returns."
+          }
+        ],
+        "falsifiers": [
+          "Reported profit growth does not produce sustained diluted EPS growth or attractive incremental return on capital.",
+          "Persistent negative operating cash flow, working-capital pressure or leverage is not supported by a credible, productive investment plan.",
+          "Repeated dilution or acquisitions transfer value away from existing shareholders; returns on new capital disappoint.",
+          "Material governance problems or reduced disclosure undermine confidence in reported economics."
+        ],
+        "knownRisks": [
+          "Equity dilution and acquisition execution",
+          "Capital intensity and working-capital funding",
+          "Customer concentration and gold-demand sensitivity",
+          "Valuation expectations and management guidance changes"
+        ],
+        "valuationFrame": {
+          "referenceDate": "2026-12-21",
+          "referencePriceInr": 904.5,
+          "referenceMarketCapCr": 15827,
+          "earningsCases": [
+            {
+              "basis": "FY26 reported PAT (historical earnings; current post-QIP share count)",
+              "patCr": 281.8,
+              "approxPe": 56.2
+            },
+            {
+              "basis": "FY30 management PAT ambition (not current earnings or a forecast)",
+              "patCr": 1800,
+              "approxPe": 8.8
+            }
+          ],
+          "interpretation": "Market cap uses 17.498 crore post-QIP shares outstanding disclosed on 8 December and the 21 December close. The FY30 ratio is illustrative only, not today's experienced multiple or an assumed future valuation. Evaluate diluted EPS, cash generation and incremental capital returns."
+        },
+        "monitoringMetrics": [
+          "Annual and quarterly consolidated PAT and diluted EPS",
+          "ROIC and incremental return on deployed capital",
+          "Operating cash flow, free cash flow, working capital and net borrowings",
+          "Acquisition deployment, integration and economics",
+          "Share count, dilution and capital allocation"
+        ],
+        "openQuestions": [
+          "Will management reconfirm the FY30 debt-free ambition and the original FY27 cash-flow target?",
+          "How will ROIC be calculated as acquisitions and working capital expand?",
+          "What milestones and expected returns apply to the newly raised equity?"
+        ],
+        "evidenceSources": [
+          {
+            "label": "10 Feb 2026 earnings call — original cash-flow and no-dilution strategy",
+            "url": "https://skygold.co.in/wp-content/uploads/2026/06/e0a4c69c-e9d0-4a01-91e4-428920f1e81a.pdf"
+          },
+          {
+            "label": "28 May 2026 earnings call — original ₹945 crore FY30 PAT guidance",
+            "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_03062026193119_Transcript.pdf"
+          },
+          {
+            "label": "27 Oct 2026 H1 FY27 consolidated results",
+            "url": "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf"
+          },
+          {
+            "label": "8 Dec 2026 QIP allotment — ₹1,701 crore, 2.01 crore shares",
+            "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_08122026221251_OCA.pdf"
+          },
+          {
+            "label": "18 Dec 2026 shareholder update — revised strategy and ambition",
+            "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_18122026175906_PR.pdf"
+          },
+          {
+            "label": "21 Dec 2026 closing price (Foliyo)",
+            "url": "https://foliyo.ai/market/?stock=SKYGOLD"
+          }
+        ],
+        "sourcePath": "/blog/sky-gold-deep-dive/",
+        "milestones": [
+          {
+            "id": "pat",
+            "metric": "FY30 consolidated PAT",
+            "original": "₹945 Cr",
+            "target": "₹1,800 Cr",
+            "actual": "₹234.3 Cr · H1 FY27",
+            "deadline": "31 Mar 2030",
+            "status": "in-progress",
+            "note": "H1 FY27 is not a comparable annual FY30 result; ambition raised 18 Dec.",
+            "history": [
+              {
+                "date": "2026-05-28",
+                "type": "Guidance",
+                "value": "₹945 Cr by FY30",
+                "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_03062026193119_Transcript.pdf"
+              },
+              {
+                "date": "2026-10-27",
+                "type": "Actual",
+                "value": "H1 FY27 PAT ₹234.3 Cr",
+                "url": "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf"
+              },
+              {
+                "date": "2026-12-18",
+                "type": "Revised guidance",
+                "value": "₹1,800 Cr by FY30",
+                "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_18122026175906_PR.pdf"
+              }
+            ]
+          },
+          {
+            "id": "ocf",
+            "metric": "Operating cash flow",
+            "original": "₹180–225 Cr · FY27",
+            "target": "Original FY27 target not reconfirmed",
+            "actual": "₹136.7 Cr · H1 FY27",
+            "deadline": "31 Mar 2027 (original)",
+            "status": "review",
+            "note": "Positive H1 cash flow achieved; management now warns accelerated growth may consume operating cash.",
+            "history": [
+              {
+                "date": "2026-06-24",
+                "type": "Original thesis target",
+                "value": "₹180–225 Cr FY27",
+                "url": "/blog/sky-gold-deep-dive/"
+              },
+              {
+                "date": "2026-10-27",
+                "type": "Actual",
+                "value": "₹136.7 Cr in H1 FY27",
+                "url": "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf"
+              },
+              {
+                "date": "2026-12-18",
+                "type": "Strategy update",
+                "value": "OCF could turn negative during accelerated growth",
+                "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_18122026175906_PR.pdf"
+              }
+            ]
+          },
+          {
+            "id": "roic",
+            "metric": "Return on invested capital",
+            "original": "Capital discipline",
+            "target": ">30%",
+            "actual": "Not yet verified on a consistent basis",
+            "deadline": "Ongoing",
+            "status": "monitoring",
+            "note": "New management target; monitor comparable reported ROIC and returns on incremental capital.",
+            "history": [
+              {
+                "date": "2026-12-18",
+                "type": "New target",
+                "value": "ROIC above 30%",
+                "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_18122026175906_PR.pdf"
+              }
+            ]
+          },
+          {
+            "id": "equity",
+            "metric": "Equity dilution / EPS",
+            "original": "No planned further equity raise through FY30",
+            "target": "Per-share value creation after dilution",
+            "actual": "₹1,701 Cr raised; 2.01 Cr shares issued",
+            "deadline": "Ongoing",
+            "status": "changed",
+            "note": "Original funding commitment changed; post-QIP share count rose approximately 13.0%. Compare future diluted EPS, not PAT alone.",
+            "history": [
+              {
+                "date": "2026-02-10",
+                "type": "Original commitment",
+                "value": "No planned dilution for existing business",
+                "url": "https://skygold.co.in/wp-content/uploads/2026/06/e0a4c69c-e9d0-4a01-91e4-428920f1e81a.pdf"
+              },
+              {
+                "date": "2026-12-08",
+                "type": "Actual",
+                "value": "QIP ₹1,701 Cr at ₹846/share; 15.487 Cr → 17.498 Cr shares",
+                "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_08122026221251_OCA.pdf"
+              }
+            ]
+          },
+          {
+            "id": "debt",
+            "metric": "Net debt reduction",
+            "original": "Net debt-free by FY30",
+            "target": "Original target needs reconfirmation",
+            "actual": "Land sale delayed; growth prioritised",
+            "deadline": "31 Mar 2030 (original)",
+            "status": "review",
+            "note": "Management has deprioritised debt reduction; do not mark a future target missed.",
+            "history": [
+              {
+                "date": "2026-02-10",
+                "type": "Original target",
+                "value": "Net debt-free by FY30",
+                "url": "https://skygold.co.in/wp-content/uploads/2026/06/e0a4c69c-e9d0-4a01-91e4-428920f1e81a.pdf"
+              },
+              {
+                "date": "2026-05-28",
+                "type": "Interim target",
+                "value": "Over 50% net debt reduction in FY27",
+                "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_03062026193119_Transcript.pdf"
+              },
+              {
+                "date": "2026-12-18",
+                "type": "Strategy update",
+                "value": "Land sale delayed; growth and ROIC prioritised",
+                "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_18122026175906_PR.pdf"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "ANTHEM": [{
       "symbol": "ANTHEM",
       "version": 1,
