@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { activeTheses } from '../../lib/theses';
+import classificationFallbacks from '../../../worker/src/classification-fallbacks.json';
 
 // Build-time map of each holding's live thesis, linked from its card to the
 // thesis page under My Journey. A new thesis card links on the next site build.
@@ -80,6 +81,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   </section>
 
   <script type="application/json" id="thesis-map" set:html={JSON.stringify(thesisBySymbol)} />
+  <script type="application/json" id="classification-map" set:html={JSON.stringify(classificationFallbacks)} />
 </Base>
 
 <style is:global>
@@ -157,6 +159,17 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   .benchmark-track::after { content:""; position:absolute; width:1px; height:100%; left:50%; background:var(--muted); opacity:.8; }
   .benchmark-track span { height:100%; display:block; position:absolute; border-radius:4px; background:var(--gain); }
   .benchmark-track span.loss { background:var(--loss); }
+  .period-insights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin-top:1rem; }
+  .period-insight { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:.85rem .95rem; min-width:0; }
+  .period-insight h3 { font-size:.83rem; color:var(--muted); margin:0 0 .55rem; }
+  .period-insight p { margin:0; }
+  .insight-risk { display:flex; justify-content:space-between; gap:.7rem; flex-wrap:wrap; }
+  .insight-label { font-size:.72rem; color:var(--muted); }
+  .insight-value { display:block; font-size:1.25rem; font-weight:800; font-family:var(--font-display); line-height:1.25; }
+  .mover-row { display:flex; align-items:center; justify-content:space-between; gap:.35rem; padding:.18rem 0; font-size:.8rem; }
+  .mover-row a { color:var(--ink); text-decoration:none; font-weight:700; }
+  .mover-row a:hover { color:var(--leaf-deep); text-decoration:underline; }
+  .insight-note { font-size:.72rem; color:var(--muted); margin:.5rem 0 0; }
   .performance-range { color:var(--muted); font-size:.77rem; margin:.65rem 0 0; }
   .performance-warning { border-left:2px solid var(--marigold); padding-left:.65rem; color:var(--muted); font-size:.76rem; margin:.55rem 0 0; }
   .performance-error { color:var(--loss); font-weight:700; font-size:.85rem; }
@@ -197,6 +210,15 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   .alloc-value { font-weight:800; }
   .alloc-track { grid-column:1/-1; height:6px; background:var(--line); border-radius:4px; overflow:hidden; }
   .alloc-track span { display:block; height:100%; border-radius:4px; }
+  .alloc-side { display:grid; gap:.85rem; grid-template-rows:auto 1fr; }
+  .cap-method { font-size:.73rem; color:var(--muted); margin:.75rem 0 0; }
+  .thesis-meter { display:flex; justify-content:space-between; align-items:baseline; gap:.5rem; }
+  .thesis-meter strong { font-family:var(--font-display); font-size:1.35rem; }
+  .thesis-meter span { font-size:.8rem; color:var(--muted); }
+  .tier-row { display:flex; justify-content:space-between; font-size:.83rem; margin:.52rem 0; }
+  .tier-row strong { font-variant-numeric:tabular-nums; }
+  .position-strip { display:flex; height:7px; border-radius:6px; overflow:hidden; gap:2px; background:var(--line); margin:.65rem 0 .45rem; }
+  .position-strip span { height:100%; }
   .allocation-summary { display:flex; gap:1.5rem; flex-wrap:wrap; padding:1rem 1.2rem; margin-bottom:.85rem; }
   .allocation-summary div { flex:1 1 8rem; }
   .allocation-summary .asof { display:block; white-space:normal; }
@@ -208,7 +230,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   .research-link > span { font-size:1.2rem; color:var(--leaf-deep); }
   .portfolio-disclaimer { color:var(--muted); font-size:.75rem; margin:1.25rem 0 0; }
   @media(max-width:940px) { .performance-grid { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:.95rem; } .benchmark-list { padding-left:.9rem; } }
-  @media(max-width:720px) { .portfolio-heading { align-items:flex-start; flex-direction:column; margin-bottom:1.5rem; } .kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; } .kpi-tile { padding:.85rem; } .performance-grid { grid-template-columns:minmax(0,1fr); } .benchmark-list { padding:1rem 0 0; border-left:0; border-top:1px solid var(--line); } .chart-wrap { height:205px; } .allocation-grid,.research-links { grid-template-columns:1fr; } .performance-section { padding:1rem; } .holdings-table th,.holdings-table td { padding:.65rem .7rem; } .info-icon .tooltip { left:auto; right:0; } }
+  @media(max-width:720px) { .period-insights { grid-template-columns:1fr; } .period-insight { padding:.75rem; } .portfolio-heading { align-items:flex-start; flex-direction:column; margin-bottom:1.5rem; } .kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; } .kpi-tile { padding:.85rem; } .performance-grid { grid-template-columns:minmax(0,1fr); } .benchmark-list { padding:1rem 0 0; border-left:0; border-top:1px solid var(--line); } .chart-wrap { height:205px; } .allocation-grid,.research-links { grid-template-columns:1fr; } .performance-section { padding:1rem; } .holdings-table th,.holdings-table td { padding:.65rem .7rem; } .info-icon .tooltip { left:auto; right:0; } }
   @media(max-width:400px) { .portfolio-actions { width:100%; } .performance-preset { padding:.35rem .46rem; } .kpi-note { line-height:1.35; } .asof { font-size:.68rem; } .kpi-label { font-size:.75rem; } .section-heading { gap:.5rem; } }
 </style>
 
@@ -216,11 +238,12 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   const API_URL = import.meta.env.PUBLIC_API_URL || 'http://localhost:8787';
   const apiGet = (path: string) => fetch(new URL(`${API_URL}${path}`));
   const thesisMap: Record<string, {title: string; href: string}> = JSON.parse(document.querySelector('#thesis-map')?.textContent || '{}');
+  const classificationMap: Record<string,{sector:string;capTier:string;asOf:string;source:string}> = JSON.parse(document.querySelector('#classification-map')?.textContent || '{}');
   const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c] || c));
   const valid = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
   const fmtPct = (n: unknown) => valid(n) ? `${n > 0 ? '+' : ''}${n.toFixed(2)}%` : '—';
-  const fmtWeight = (n: unknown) => valid(n) ? `${n.toFixed(1)}%` : '—';
+  const fmtWeight = (n: unknown) => valid(n) ? `${(Math.round(n*10)/10).toFixed(1)}%` : '—';
   const fmtPrice = (n: unknown) => valid(n) ? `₹${n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}` : '—';
   const pctClass = (n: unknown) => valid(n) && n !== 0 ? n > 0 ? 'positive' : 'negative' : '';
   const clamp = (n: unknown) => valid(n) ? Math.min(100, Math.max(0,n)) : 0;
@@ -374,6 +397,30 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
     draw();
     chartCleanup=()=>{ resize.disconnect(); theme.disconnect();canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerleave',leave); };
   }
+  function periodInsights(data:any) {
+    const index = (data.series || []).map((p:any)=>p.portfolioIndex).filter((v:unknown)=>valid(v) && v >= 0) as number[];
+    let peak = 0, maxDrawdown: number | null = null, currentDrawdown: number | null = null;
+    for (const value of index) {
+      peak=Math.max(peak,value);
+      if (peak > 0) {
+        currentDrawdown=(value/peak-1)*100;
+        maxDrawdown=maxDrawdown == null ? currentDrawdown : Math.min(maxDrawdown,currentDrawdown);
+      }
+    }
+    const movements=(data.holdingMovements || []).filter((h:any)=>valid(h.returnPct)).sort((a:any,b:any)=>b.returnPct-a.returnPct);
+    const gainers=movements.filter((h:any)=>h.returnPct>0);
+    const losers=movements.filter((h:any)=>h.returnPct<0).reverse();
+    const movers=(items:any[],empty:string)=>items.length?items.slice(0,3).map(h=>`<div class="mover-row"><a href="/portfolio/stock/${encodeURIComponent(String(h.symbol).toLowerCase())}/">${escapeHtml(h.symbol)}</a><strong class="${pctClass(h.returnPct)}">${fmtPct(h.returnPct)}</strong></div>`).join(''):`<p class="insight-note">${empty}</p>`;
+    const benchmarkReturn=data.benchmark?.returnPct;
+    const ahead=valid(benchmarkReturn)?movements.filter((h:any)=>h.returnPct>benchmarkReturn).length:null;
+    return `<div class="period-insights" aria-label="Selected-period risk and stock price movement">
+      <article class="period-insight"><h3>Portfolio risk</h3><div class="insight-risk"><div><span class="insight-label">Max drawdown</span><strong class="insight-value ${pctClass(maxDrawdown)}">${fmtPct(maxDrawdown)}</strong></div><div><span class="insight-label">From period peak</span><strong class="insight-value ${pctClass(currentDrawdown)}">${fmtPct(currentDrawdown)}</strong></div></div>
+      <p class="insight-note">${ahead == null ? 'Benchmark breadth unavailable' : `${ahead} of ${movements.length} stocks beat Nifty 500`}</p></article>
+      <article class="period-insight"><h3>Top price movers</h3>${movers(gainers,'No positive price moves available.')}</article>
+      <article class="period-insight"><h3>Bottom price movers</h3>${movers(losers,'No negative price moves available.')}</article>
+    </div><p class="insight-note">Drawdowns use the period's cash-flow-adjusted index; stock price moves are not portfolio profit contributions and may predate entry.</p>`;
+  }
+
   function renderPerformance(data:any) {
     const portfolioReturn = data.portfolioReturnPct;
     const fastest = [{label:'Nifty 500',returnPct:data.benchmark?.returnPct},...(data.benchmarks || [])];
@@ -399,7 +446,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
       </div>
       <aside class="benchmark-list"><h3>Benchmark returns</h3>${benchmarkRows}</aside>
     </div>
-    <p class="performance-range">${escapeHtml(fmtDate(data.actualRange.from))} – ${escapeHtml(fmtDate(data.actualRange.to))} · Trading closes · Time-weighted portfolio return (buys and sells adjusted; not annualized).</p>${warnings}`;
+    <p class="performance-range">${escapeHtml(fmtDate(data.actualRange.from))} – ${escapeHtml(fmtDate(data.actualRange.to))} · Trading closes · Time-weighted portfolio return (buys and sells adjusted; not annualized).</p>${warnings}${periodInsights(data)}`;
     renderChart(data.series || []);
   }
 
@@ -436,23 +483,76 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   }
   holdingSort.addEventListener('change',renderHoldings);
 
+  // Compatibility for the Pages preview against an older API. Only reclassify
+  // a known missing row when its own fundamentals endpoint confirms the gap
+  // and the missing weights reconcile to the aggregate Unknown bucket.
+  async function reconcileMissingClassifications(alloc:any) {
+    const needs=(items:any[])=>items?.some(item=>item.name==='Unknown'&&item.weightPct>0);
+    if(!needs(alloc.bySector)&&!needs(alloc.byCapTier))return alloc;
+    const candidates=holdings.filter(h=>classificationMap[h.symbol] && valid(h.weightPct));
+    const checks=await Promise.all(candidates.map(async h=>{
+      try {
+        const response=await apiGet('/api/portfolio/fundamentals?'+new URLSearchParams({symbol:h.symbol}));
+        if(!response.ok)return null;
+        const data=await response.json();
+        if(data.symbol!==h.symbol || !('fundamentals' in data))return null;
+        return {h, f:data.fundamentals, c:classificationMap[h.symbol]};
+      }catch{return null;}
+    }));
+    const confirmed=checks.filter(Boolean) as {h:any;f:any;c:{sector:string;capTier:string;asOf:string;source:string}}[];
+    const used = new Map<string,string>();
+    const fill=(items:any[],field:'sector'|'capTier')=>{
+      const unknown=items?.find(item=>item.name==='Unknown');
+      if(!unknown)return items||[];
+      const missing=confirmed.filter(x=>field==='sector'?!x.f?.sector:!x.f?.marketCapTier);
+      const total=missing.reduce((sum,x)=>sum+x.h.weightPct,0);
+      // Never guess which stocks the aggregate refers to or partially subtract an
+      // unrelated missing holding. Small tolerance accounts for API rounding.
+      if(!missing.length || Math.abs(total-unknown.weightPct)>.06)return items;
+      const map=new Map<string,number>(items.filter(x=>x.name!=='Unknown').map(x=>[x.name,x.weightPct]));
+      for(const x of missing) {
+        map.set(x.c[field],(map.get(x.c[field])||0)+x.h.weightPct);
+        used.set(x.h.symbol,x.c.asOf);
+      }
+      return [...map.entries()].map(([name,weightPct])=>({name,weightPct:Math.round(weightPct*100)/100})).sort((a,b)=>b.weightPct-a.weightPct);
+    };
+    const bySector=fill(alloc.bySector,'sector');
+    const byCapTier=fill(alloc.byCapTier,'capTier');
+    return {...alloc,bySector,byCapTier,classificationFallbacks:[...(alloc.classificationFallbacks||[]),...[...used].map(([symbol,asOf])=>({symbol,asOf}))]};
+  }
   function renderAllocation(alloc:any) {
     const el=$('#allocation');
     if(!alloc || (!alloc.bySector?.length && !alloc.byCapTier?.length)){el.innerHTML='';return;}
     const colors=['#26935b','#d6a245','#64899d','#8c7baa','#98a36b','#467f92','#ba815d','#a89974','#7b9b86'];
-    const breakdown=(title:string,items:any[])=>`<article class="panel alloc-block"><h3>${title}</h3>${items.length ? items.map((item,i)=>`<div class="alloc-row"><span>${escapeHtml(item.name)}</span><span class="alloc-value">${fmtWeight(item.weightPct)}</span><div class="alloc-track" aria-hidden="true"><span style="width:${clamp(item.weightPct)}%;background:${colors[i%colors.length]}"></span></div></div>`).join('') : '<p class="loading">No allocation data.</p>'}</article>`;
+    const breakdown=(title:string,items:any[],note='')=>`<article class="panel alloc-block"><h3>${title}</h3>${items.length ? items.map((item,i)=>`<div class="alloc-row"><span>${escapeHtml(item.name)}</span><span class="alloc-value">${fmtWeight(item.weightPct)}</span><div class="alloc-track" aria-hidden="true"><span style="width:${clamp(item.weightPct)}%;background:${colors[i%colors.length]}"></span></div></div>`).join('') : '<p class="loading">No allocation data.</p>'}${note}</article>`;
     const weights=holdings.filter(h=>valid(h.weightPct)).sort((a,b)=>b.weightPct-a.weightPct);
     const top3=weights.length?weights.slice(0,3).reduce((sum,h)=>sum+h.weightPct,0):null;
     const top=weights[0];
-    const tierCount=holdings.filter(h=>h.sizeTier?.toLowerCase()==='starter').length;
+    const tiers=['Starter','Standard','High-conviction'].map((name,i)=>({name,count:holdings.filter(h=>String(h.sizeTier).toLowerCase()===name.toLowerCase()).length,color:['#64899d','#d6a245','#26935b'][i]}));
+    const other=holdings.length-tiers.reduce((sum,t)=>sum+t.count,0);
+    if(other>0)tiers.push({name:'Unclassified',count:other,color:'#8c7baa'});
+    const thesisCount=holdings.filter(h=>Boolean(thesisMap[h.symbol])).length;
+    const coverage=holdings.length?thesisCount/holdings.length*100:0;
+    const notes=(alloc.classificationFallbacks||[]).map((item:any)=>{
+      const source=classificationMap[item.symbol]?.source;
+      return source?`<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.symbol)}</a> (${escapeHtml(fmtDate(item.asOf))})`:escapeHtml(item.symbol);
+    }).join(', ');
+    const capNote='<p class="cap-method">Custom size buckets: Micro below ₹5,000 Cr; Small ₹5,000–33,500 Cr; Mid ₹33,500–1,06,300 Cr; Large from ₹1,06,300 Cr.</p>';
     el.innerHTML=`<div class="section-heading allocation-heading"><div><h2>Portfolio allocation</h2><p class="section-note">Market value weights among open positions, excluding cash.</p></div></div>
       <div class="panel allocation-summary">
         <div><span class="asof">Largest holding</span><span class="allocation-stat">${top?fmtWeight(top.weightPct):'—'}</span><span class="asof">${escapeHtml(top?.symbol || '')}</span></div>
         <div><span class="asof">Top 3 concentration</span><span class="allocation-stat">${fmtWeight(top3)}</span></div>
         <div><span class="asof">Largest sector</span><span class="allocation-stat">${fmtWeight(alloc.bySector?.[0]?.weightPct)}</span><span class="asof">${escapeHtml(alloc.bySector?.[0]?.name || '')}</span></div>
-        <div><span class="asof">Starter positions</span><span class="allocation-stat">${tierCount} / ${holdings.length}</span></div>
+        <div><span class="asof">Starter positions</span><span class="allocation-stat">${tiers[0].count} / ${holdings.length}</span></div>
       </div>
-      <div class="allocation-grid">${breakdown('Sector allocation',alloc.bySector || [])}${breakdown('Market capitalization',alloc.byCapTier || [])}</div>`;
+      <div class="allocation-grid">${breakdown('Sector allocation',alloc.bySector || [])}<div class="alloc-side">${breakdown('Market capitalization',alloc.byCapTier || [],capNote)}
+      <article class="panel alloc-block"><h3>Position development</h3><div class="thesis-meter"><span>Published investment theses</span><strong>${thesisCount} / ${holdings.length}</strong></div>
+        <div class="mini-track" role="img" aria-label="${thesisCount} of ${holdings.length} holdings have a published thesis"><span style="width:${coverage}%"></span></div>
+        <div class="position-strip" aria-hidden="true">${tiers.filter(t=>t.count>0).map(t=>`<span style="width:${holdings.length?t.count/holdings.length*100:0}%;background:${t.color}"></span>`).join('')}</div>
+        ${tiers.map(t=>`<div class="tier-row"><span>${escapeHtml(t.name)}</span><strong>${t.count}</strong></div>`).join('')}
+        <p class="cap-method">Counts of positions, not portfolio weights.</p>
+      </article></div></div>
+      ${notes?`<p class="cap-method">Classification backup uses dated public market-cap snapshots for ${notes}. Not a live quote.</p>`:''}`;
   }
 
   async function loadPerformance(from:string,to:string,updateUrl=true) {
@@ -523,7 +623,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
       renderKpis();
       renderHoldings();
       initializePerformance(summary.asOfDate);
-      if(a.ok)renderAllocation(await a.json());
+      if(a.ok)renderAllocation(await reconcileMissingClassifications(await a.json()));
       else $('#allocation').innerHTML='<p class="loading">Allocation is temporarily unavailable.</p>';
     } catch {
       $('#kpis').innerHTML='<p class="loading">Could not load the portfolio right now.</p>';
