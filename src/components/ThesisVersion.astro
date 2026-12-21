@@ -2,9 +2,11 @@
 import type { ThesisCard } from '../lib/theses';
 import ThesisDetails from './ThesisDetails.astro';
 import ThesisMilestones from './ThesisMilestones.astro';
+import ThesisOperatingScorecard from './ThesisOperatingScorecard.astro';
 const { card, current = false } = Astro.props as { card: ThesisCard; current?: boolean };
 const short = 'shortForm' in card ? card.shortForm : undefined;
 const milestones = 'milestones' in card ? card.milestones : [];
+const scorecards = 'operatingScorecards' in card ? card.operatingScorecards : [];
 const date = (iso: string) => new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{ day:'numeric',month:'short',year:'numeric',timeZone:'UTC' });
 ---
 <section id={`v${card.version}`} class:list={['version', {current}]}>
@@ -25,6 +27,7 @@ const date = (iso: string) => new Date(iso+'T12:00:00Z').toLocaleDateString('en-
         <div><h3>What I monitor</h3><ul>{short.monitor.map(item=><li>{item}</li>)}</ul></div>
         <div><h3>What breaks the thesis</h3><p>{short.breaks}</p></div>
       </div>
+      {scorecards.length>0 && <ThesisOperatingScorecard scorecards={scorecards} />}
       {milestones.length>0 && <ThesisMilestones milestones={milestones} />}
       <details class="version-detail"><summary>Full thesis, valuation and sources</summary><ThesisDetails card={card}/></details>
     </>

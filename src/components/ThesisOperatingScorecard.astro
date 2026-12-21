@@ -1,0 +1,61 @@
+---
+type Metric={id:string;group:string;label:string;previous:string;latest:string;change:string;tone:string;note:string;sources:string[]};
+type Scorecard={period:string;periodEnd:string;published:string;reviewed:string;summary:string;metrics:Metric[]};
+const { scorecards }=Astro.props as {scorecards:Scorecard[]};
+const ordered=[...scorecards].sort((a,b)=>b.periodEnd.localeCompare(a.periodEnd));
+const date=(iso:string)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+---
+<section class="scorecards" aria-label="Quarterly operating scorecards">
+  <h3>Quarterly execution tracker</h3>
+  {ordered.map((s,i)=>(
+    <details class="quarter" open={i===0}>
+      <summary>{s.period} <span>· Period ended {date(s.periodEnd)}</span></summary>
+      <p class="scorecard-note">{s.summary}</p>
+      {Array.from(new Set(s.metrics.map(m=>m.group))).map(group=>(
+        <section class="group">
+          <h4>{group}</h4>
+          <div class="metric-grid">
+            {s.metrics.filter(m=>m.group===group).map(m=>(
+              <details class="metric">
+                <summary>
+                  <span class="metric-name">{m.label}</span>
+                  <strong class="metric-latest">{m.latest}</strong>
+                  <span class="metric-prior">vs {m.previous}</span>
+                  <span class:list={['metric-change',m.tone]}>{m.change}</span>
+                </summary>
+                <p>{m.note}</p>
+                <div class="source-links">{m.sources.map((url,i)=><a href={url} rel="noopener">Source {i+1} ↗</a>)}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="scorecard-note">Latest call: {date(s.published)} · Reviewed {date(s.reviewed)}. Periods are noted per metric; half-year and quarterly flows are not interchanged.</p>
+    </details>
+  ))}
+</section>
+<style>
+  .scorecards { margin:1.5rem 0 0; }
+  .scorecards h3 { font-size:1.1rem; margin:0 0 .65rem; }
+  .quarter { border:1px solid var(--line); border-radius:var(--radius); padding:.85rem .9rem; margin-bottom:.65rem; }
+  .quarter>summary { cursor:pointer; font-weight:800; font-size:.88rem; }
+  .quarter>summary span { font-weight:500; font-size:.73rem; color:var(--muted); }
+  .scorecard-note { color:var(--muted); font-size:.8rem; line-height:1.5; margin:.7rem 0; }
+  .group h4 { font-size:.8rem; font-weight:800; margin:1rem 0 .35rem; color:var(--leaf-deep); }
+  .metric-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .metric { border:1px solid var(--line); border-radius:var(--radius); padding:.65rem .75rem; min-width:0; }
+  .metric summary { display:flex; flex-direction:column; gap:.27rem; cursor:pointer; list-style:none; }
+  .metric summary::-webkit-details-marker { display:none; }
+  .metric-name { font-size:.77rem; font-weight:750; color:var(--muted); }
+  .metric-name::after { content:' ›'; color:var(--leaf-deep); }
+  .metric[open] .metric-name::after { content:' ⌄'; }
+  .metric-latest { font-size:1.04rem; line-height:1.2; }
+  .metric-prior { font-size:.75rem; color:var(--muted); line-height:1.35; }
+  .metric-change { font-size:.73rem; font-weight:750; }
+  .metric-change.positive { color:var(--leaf-deep); }
+  .metric-change.mixed { color:var(--ink); }
+  .metric p { font-size:.78rem; line-height:1.45; margin:.65rem 0 .4rem; }
+  .source-links { display:flex; flex-wrap:wrap; gap:.5rem; font-size:.71rem; }
+  .source-links a { color:var(--leaf-deep); }
+  @media(max-width:550px){.metric-grid{grid-template-columns:1fr;} .quarter{padding:.6rem;}}
+</style>

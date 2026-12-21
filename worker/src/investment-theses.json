@@ -131,7 +131,7 @@
           "monitor": [
             "FY30 PAT trajectory and diluted EPS growth.",
             "ROIC above 30% per management’s revised ambition; check incremental returns and methodology.",
-            "Operating cash flow, net debt, acquisition returns and additional dilution."
+            "Advance gold, exports, diamond mix, cash conversion, net debt, acquisition returns and additional dilution."
           ],
           "breaks": "Expansion consumes capital without durable per-share earnings growth, acceptable returns or a credible funding and cash-conversion path.",
           "conviction": "Slightly reduced — execution improved, but the funding strategy changed."
@@ -197,6 +197,7 @@
         "monitoringMetrics": [
           "Annual and quarterly consolidated PAT and diluted EPS",
           "ROIC and incremental return on deployed capital",
+          "Advance-gold volume mix, export revenue/mix and diamond jewellery mix; track quarterly changes with explicit period labels",
           "Operating cash flow, free cash flow, working capital and net borrowings",
           "Acquisition deployment, integration and economics",
           "Share count, dilution and capital allocation"
@@ -218,6 +219,14 @@
           {
             "label": "27 Oct 2026 H1 FY27 consolidated results",
             "url": "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf"
+          },
+          {
+            "label": "10 Aug 2026 Q1 FY27 earnings call (transcript reproduction)",
+            "url": "https://stockanalysis.com/quote/bom/541967/transcripts/681628-q1-26-27/"
+          },
+          {
+            "label": "31 Oct 2026 Q2 / H1 FY27 earnings call — operating metrics",
+            "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
           },
           {
             "label": "8 Dec 2026 QIP allotment — ₹1,701 crore, 2.01 crore shares",
@@ -363,6 +372,198 @@
                 "type": "Strategy update",
                 "value": "Land sale delayed; growth and ROIC prioritised",
                 "url": "https://nsearchives.nseindia.com/corporate/SKYGOLD_18122026175906_PR.pdf"
+              }
+            ]
+          }
+        ],
+        "operatingScorecards": [
+          {
+            "period": "Q2 / H1 FY27",
+            "periodEnd": "2026-09-30",
+            "published": "2026-10-31",
+            "reviewed": "2026-12-21",
+            "summary": "Execution improved: revenue and earnings grew, advance gold remained above the annual mix target, exports expanded and operating cash flow turned positive. Check the sustainability of supplier-funded working capital as growth accelerates.",
+            "metrics": [
+              {
+                "id": "advance-gold",
+                "group": "Growth and mix",
+                "label": "Advance gold mix",
+                "previous": "11.5% · FY26; 17% · Q1 FY27",
+                "latest": "~16% · Q2 FY27",
+                "change": "Above 15% FY27 target",
+                "tone": "positive",
+                "note": "Q2 management describes volume share; Q1 calls this sales mix. Avoid treating the 1 pp sequential difference as an exact like-for-like change. Customer-supplied gold lowers funding needs.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_03062026193119_Transcript.pdf",
+                  "https://stockanalysis.com/quote/bom/541967/transcripts/681628-q1-26-27/",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "exports",
+                "group": "Growth and mix",
+                "label": "Export revenue",
+                "previous": "₹376 Cr · Q1 FY27*",
+                "latest": "₹435 Cr · Q2 FY27",
+                "change": "+15.7% QoQ",
+                "tone": "positive",
+                "note": "H1 exports ₹811 Cr, ~18.4% of revenue; FY26 export share was 11%. Q2 share ~18.2% vs ~18.7% Q1, so absolute sales grew while mix stayed similar. *Q1 derived from H1 less Q2.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_03062026193119_Transcript.pdf",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf",
+                  "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf"
+                ]
+              },
+              {
+                "id": "diamond",
+                "group": "Growth and mix",
+                "label": "Natural / lab-grown diamond jewellery",
+                "previous": "~2% of revenue · Q1 FY27",
+                "latest": "~2.6% of revenue · Q2 FY27",
+                "change": "Higher product mix",
+                "tone": "positive",
+                "note": "Premiumisation supports margins but needs inventory and working capital. Monitor realised economics, not just the mix.",
+                "sources": [
+                  "https://stockanalysis.com/quote/bom/541967/transcripts/681628-q1-26-27/",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "revenue",
+                "group": "Growth and mix",
+                "label": "Consolidated revenue",
+                "previous": "₹2,012.8 Cr · Q1 FY27",
+                "latest": "₹2,390.7 Cr · Q2 FY27",
+                "change": "+18.8% QoQ",
+                "tone": "positive",
+                "note": "Q2 +61% YoY. Gold-price movements and advance-gold accounting affect revenue comparability; also track physical volumes.",
+                "sources": [
+                  "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf"
+                ]
+              },
+              {
+                "id": "gross-margin",
+                "group": "Profitability",
+                "label": "Gross margin",
+                "previous": "~9.3% · Q1 FY27",
+                "latest": "9.6% · Q2 FY27",
+                "change": "+27 bps QoQ (reported)",
+                "tone": "positive",
+                "note": "Management attributes improvement mainly to advance-gold and studded product mix; advance-gold fees are recognised without bullion revenue.",
+                "sources": [
+                  "https://stockanalysis.com/quote/bom/541967/transcripts/681628-q1-26-27/",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "ebitda-margin",
+                "group": "Profitability",
+                "label": "EBITDA margin",
+                "previous": "7.79% · Q1 FY27*",
+                "latest": "7.94% · Q2 FY27",
+                "change": "+15 bps QoQ*",
+                "tone": "positive",
+                "note": "*Q1 and change calculated from reported rounded EBITDA/revenue. H1 margin 7.87% vs 6.5% H1 FY26.",
+                "sources": [
+                  "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf"
+                ]
+              },
+              {
+                "id": "pat",
+                "group": "Profitability",
+                "label": "Reported consolidated PAT",
+                "previous": "₹104.9 Cr · Q1 FY27",
+                "latest": "₹129.4 Cr · Q2 FY27",
+                "change": "+23.4% QoQ",
+                "tone": "positive",
+                "note": "H1 ₹234.3 Cr (+111.9% YoY). Q2 includes an exceptional fraud-related provision; focus on reported diluted EPS and governance as well.",
+                "sources": [
+                  "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "ocf",
+                "group": "Cash conversion",
+                "label": "Operating cash flow",
+                "previous": "−₹100.9 Cr · H1 FY26",
+                "latest": "+₹136.7 Cr · H1 FY27",
+                "change": "₹237.6 Cr positive swing",
+                "tone": "positive",
+                "note": "H1 actual, not a quarterly figure. Important progress, but December strategy update warns OCF may turn negative as growth accelerates.",
+                "sources": [
+                  "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "cash-pat",
+                "group": "Cash conversion",
+                "label": "Operating cash flow / PAT",
+                "previous": "−91.2% · H1 FY26*",
+                "latest": "58.3% · H1 FY27*",
+                "change": "Positive cash conversion",
+                "tone": "positive",
+                "note": "*Calculated from reported OCF and PAT; compare like-for-like half-year periods. Do not extrapolate H1 to FY30.",
+                "sources": [
+                  "https://nsearchives.nseindia.in/corporate/SKYGOLD_27102026204333_PressRelease27102026.pdf",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "wc",
+                "group": "Cash conversion",
+                "label": "Net working capital days",
+                "previous": "59 days · Mar; ~60 · Jun 2026",
+                "latest": "55 days · Sep 2026",
+                "change": "−5 days QoQ",
+                "tone": "positive",
+                "note": "Below 60 days, but supplier credit is a meaningful driver. Receivables and inventory increased versus March; payable days rose. Inventory days were 39 in September vs 37 in March.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_03062026193119_Transcript.pdf",
+                  "https://stockanalysis.com/quote/bom/541967/transcripts/681628-q1-26-27/",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "receivables",
+                "group": "Cash conversion",
+                "label": "Receivable days",
+                "previous": "26 days · Mar 2026; 39 · Sep 2025",
+                "latest": "33 days · Sep 2026",
+                "change": "+7 days vs Mar; −6 YoY",
+                "tone": "mixed",
+                "note": "Management attributes the sequential rise to festive-season dispatches. Verify collection in October/November; do not assume it.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "payables",
+                "group": "Cash conversion",
+                "label": "Trade payable days",
+                "previous": "4 days · Mar 2026",
+                "latest": "17 days · Sep 2026",
+                "change": "+13 days",
+                "tone": "mixed",
+                "note": "Payables increased from ₹92 Cr to ₹437 Cr, reflecting supplier credit (including approximately ₹225 Cr diamond inputs). Monitor sustainability and concentration.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf"
+                ]
+              },
+              {
+                "id": "net-debt",
+                "group": "Cash conversion",
+                "label": "Net debt",
+                "previous": "₹550 Cr · Mar 2026",
+                "latest": "₹531 Cr · Sep 2026",
+                "change": "−₹19 Cr",
+                "tone": "positive",
+                "note": "Pre-QIP net debt as reported by management. The land sale remained delayed in December; do not count its proceeds before completion. H1 interest cost fell to 0.89% of sales from 0.96% in H1 FY26.",
+                "sources": [
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_05112026145406_Transcript.pdf",
+                  "https://nsearchives.nseindia.com/corporate/SKYGOLD_18122026175906_PR.pdf"
+                ]
               }
             ]
           }
