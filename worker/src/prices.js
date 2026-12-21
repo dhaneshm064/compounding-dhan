@@ -1,6 +1,7 @@
 import { BROWSER_UA } from './newsfeeds.js';
 import { PORTFOLIO_POLICY } from './portfolio-policy.js';
 import { OFFICIAL_INDEX_NAMES, fetchOfficialIndexHistory } from './index-history.js';
+import { RISK_OFFICIAL_INDICES } from './risk.js';
 import { shareSplitsFor, splitMultiplierSince } from './share-splits.js';
 
 // The stocks this tool tracks, mapped to their yfinance/Yahoo ticker.
@@ -173,7 +174,7 @@ export async function fetchAndStorePrices(env, { years = 3, full = false, overla
   const targets = new Map();
   for (const ticker of Object.values(TRACKED_STOCKS)) targets.set(ticker, 'stock');
   for (const ticker of PEER_TICKERS) targets.set(ticker, 'peer');
-  const analysisIndices = [NIFTY_500_TICKER, ...Object.values(SECTOR_INDEX_TICKERS)];
+  const analysisIndices = [NIFTY_500_TICKER, ...Object.values(SECTOR_INDEX_TICKERS), ...Object.keys(RISK_OFFICIAL_INDICES)];
   for (const ticker of [...Object.values(BENCHMARK_TICKERS), ...analysisIndices]) targets.set(ticker, 'benchmark');
   const coverageByTicker = new Map();
   const firstTrade = await env.DB.prepare('SELECT MIN(trade_date) AS date FROM trades').first();
@@ -197,16 +198,20 @@ export async function fetchAndStorePrices(env, { years = 3, full = false, overla
     const [symbol] = ticker.split('.');
     const latestSplit = shareSplitsFor(symbol).at(-1);
     const split = latestSplit && coverage?.oldestFetch < latestSplit.exDate ? latestSplit : null;
-    const needsBackfill = OFFICIAL_INDEX_NAMES[ticker] && (!earliest || earliest > requiredStart);
+    const riskIndex = RISK_OFFICIAL_INDICES[ticker];
+    const officialName = OFFICIAL_INDEX_NAMES[ticker] || riskIndex;
+    // Risk page ranges are bounded by portfolio inception, even on a light refresh.
+    const riskStart = firstTrade?.date ? new Date(Date.parse(firstTrade.date)-7*86400000).toISOString().slice(0,10) : historyStart;
+    const needsBackfill = officialName && (!earliest || earliest > (riskIndex && firstTrade?.date ? firstTrade.date : requiredStart));
     const latest = full || needsBackfill || split ? null : coverage?.latest;
     const overlap = latest ? new Date(`${latest}T00:00:00Z`) : null;
     if (overlap) overlap.setUTCDate(overlap.getUTCDate() - overlapDays);
     const splitStart = earliest < historyStart ? earliest : historyStart;
     const startDate = split ? splitStart : overlap?.toISOString().slice(0, 10) || null;
-    let rows = OFFICIAL_INDEX_NAMES[ticker]
-      ? await fetchOfficialIndexHistory(OFFICIAL_INDEX_NAMES[ticker], startDate || historyStart, fetchedAt.slice(0, 10))
+    let rows = officialName
+      ? await fetchOfficialIndexHistory(officialName, startDate || (riskIndex ? riskStart : historyStart), fetchedAt.slice(0, 10))
       : [];
-    if (!rows.length) rows = await fetchYahooHistory(ticker, years, startDate, split);
+    if (!rows.length && !ticker.startsWith('INDEX:')) rows = await fetchYahooHistory(ticker, years, startDate || (riskIndex ? riskStart : null), split);
     if (!rows.length) {
       failed.push(ticker);
       return;

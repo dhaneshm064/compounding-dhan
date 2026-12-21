@@ -19,6 +19,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
         <p class="portfolio-subtitle">A 12–18 month investing experiment, tracked in public.</p>
       </div>
       <div class="portfolio-actions">
+        <a href="/portfolio/risk/" class="action-link">Portfolio risk <span aria-hidden="true">↗</span></a>
         <a href="/portfolio/analyze/" class="action-link">Analyze <span aria-hidden="true">↗</span></a>
         <a href="/portfolio/reports/" class="action-link">Monthly reports <span aria-hidden="true">↗</span></a>
       </div>
@@ -76,7 +77,7 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
     <section id="allocation" aria-label="Portfolio allocation"></section>
 
     <section class="research-links" aria-label="Portfolio research">
-      <a href="/portfolio/analyze/" class="panel research-link"><div><h2>Portfolio analysis</h2><p>All-time highs, profit momentum and performance against the market and sectors.</p></div><span aria-hidden="true">↗</span></a>
+      <a href="/portfolio/analyze/" class="panel research-link"><div><h2>Portfolio analysis</h2><p>All-time highs and profit momentum.</p></div><span aria-hidden="true">↗</span></a>
       <a href="/portfolio/reports/" class="panel research-link"><div><h2>Monthly reports</h2><p>Performance, business developments, governance and linked evidence.</p></div><span aria-hidden="true">↗</span></a>
     </section>
     <p class="portfolio-disclaimer">Personal investing journal. Not investment advice. Share prices and returns are as of the available market close; past performance does not guarantee future results.</p>
@@ -162,16 +163,15 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
   .benchmark-track::after { content:""; position:absolute; width:1px; height:100%; left:50%; background:var(--muted); opacity:.8; }
   .benchmark-track span { height:100%; display:block; position:absolute; border-radius:4px; background:var(--gain); }
   .benchmark-track span.loss { background:var(--loss); }
-  .period-insights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin-top:1rem; }
-  .period-insight { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:.85rem .95rem; min-width:0; }
+  .period-insights { margin-top:1rem; }
+  .period-insight { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:.85rem .95rem; min-width:0; text-decoration:none; color:var(--ink); }
+  .period-insight:hover { border-color:var(--leaf); }
+  .risk-cta { font-size:.83rem; color:var(--leaf-deep); font-weight:800; white-space:nowrap; }
   .period-insight h3 { font-size:.83rem; color:var(--muted); margin:0 0 .55rem; }
   .period-insight p { margin:0; }
   .insight-risk { display:flex; justify-content:space-between; gap:.7rem; flex-wrap:wrap; }
   .insight-label { font-size:.72rem; color:var(--muted); }
   .insight-value { display:block; font-size:1.25rem; font-weight:800; font-family:var(--font-display); line-height:1.25; }
-  .mover-row { display:flex; align-items:center; justify-content:space-between; gap:.35rem; padding:.18rem 0; font-size:.8rem; }
-  .mover-row a { color:var(--ink); text-decoration:none; font-weight:700; }
-  .mover-row a:hover { color:var(--leaf-deep); text-decoration:underline; }
   .insight-note { font-size:.72rem; color:var(--muted); margin:.5rem 0 0; }
   .performance-range { color:var(--muted); font-size:.77rem; margin:.65rem 0 0; }
   .performance-warning { border-left:2px solid var(--marigold); padding-left:.65rem; color:var(--muted); font-size:.76rem; margin:.55rem 0 0; }
@@ -414,18 +414,13 @@ const thesisBySymbol: Record<string, { title: string; href: string }> = Object.f
         maxDrawdown=maxDrawdown == null ? currentDrawdown : Math.min(maxDrawdown,currentDrawdown);
       }
     }
-    const movements=(data.holdingMovements || []).filter((h:any)=>valid(h.returnPct)).sort((a:any,b:any)=>b.returnPct-a.returnPct);
-    const gainers=movements.filter((h:any)=>h.returnPct>0);
-    const losers=movements.filter((h:any)=>h.returnPct<0).reverse();
-    const movers=(items:any[],empty:string)=>items.length?items.slice(0,3).map(h=>`<div class="mover-row"><a href="/portfolio/stock/${encodeURIComponent(String(h.symbol).toLowerCase())}/">${escapeHtml(h.symbol)}</a><strong class="${pctClass(h.returnPct)}">${fmtPct(h.returnPct)}</strong></div>`).join(''):`<p class="insight-note">${empty}</p>`;
-    const benchmarkReturn=data.benchmark?.returnPct;
-    const ahead=valid(benchmarkReturn)?movements.filter((h:any)=>h.returnPct>benchmarkReturn).length:null;
-    return `<div class="period-insights" aria-label="Selected-period risk and stock price movement">
-      <article class="period-insight"><h3>Portfolio risk</h3><div class="insight-risk"><div><span class="insight-label">Max drawdown</span><strong class="insight-value ${pctClass(maxDrawdown)}">${fmtPct(maxDrawdown)}</strong></div><div><span class="insight-label">From period peak</span><strong class="insight-value ${pctClass(currentDrawdown)}">${fmtPct(currentDrawdown)}</strong></div></div>
-      <p class="insight-note">${ahead == null ? 'Benchmark breadth unavailable' : `${ahead} of ${movements.length} stocks beat Nifty 500`}</p></article>
-      <article class="period-insight"><h3>Top price movers</h3>${movers(gainers,'No positive price moves available.')}</article>
-      <article class="period-insight"><h3>Bottom price movers</h3>${movers(losers,'No negative price moves available.')}</article>
-    </div><p class="insight-note">Drawdowns use the period's cash-flow-adjusted index; stock price moves are not portfolio profit contributions and may predate entry.</p>`;
+    const range = new URLSearchParams({from:data.requestedRange?.from || data.actualRange?.from || '',to:data.requestedRange?.to || data.actualRange?.to || ''});
+    return `<div class="period-insights"><a class="period-insight" href="/portfolio/risk/?${escapeHtml(range.toString())}" aria-label="Open portfolio risk and stock comparisons">
+      <div><h3>Portfolio risk</h3><p class="insight-note">Stock vs Nifty &amp; sector</p></div>
+      <div><span class="insight-label">Max drawdown</span><strong class="insight-value ${pctClass(maxDrawdown)}">${fmtPct(maxDrawdown)}</strong></div>
+      <div><span class="insight-label">From period peak</span><strong class="insight-value ${pctClass(currentDrawdown)}">${fmtPct(currentDrawdown)}</strong></div>
+      <span class="risk-cta">View risk analysis ↗</span>
+    </a></div>`;
   }
 
   function renderPerformance(data:any) {
