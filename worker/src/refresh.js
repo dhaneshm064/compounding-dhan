@@ -9,7 +9,7 @@ export const REFRESH_STATE_SCHEMA = `
     prices_json TEXT
   )
 `;
-const initialized = new WeakSet();
+const initialized = new WeakMap();
 const COOLDOWN_MS = 15 * 60 * 1000;
 const FAILURE_COOLDOWN_MS = 2 * 60 * 1000;
 const LEASE_MS = 10 * 60 * 1000;
@@ -17,25 +17,30 @@ const LEASE_MS = 10 * 60 * 1000;
 export async function guardedPortfolioRefresh(db, refresh, {
   now = Date.now,
   newToken = () => crypto.randomUUID(),
+  scope = 'portfolio',
 } = {}) {
-  if (!initialized.has(db)) {
-    await db.prepare(REFRESH_STATE_SCHEMA).run();
-    initialized.add(db);
+  // Separate scopes keep targeted benchmark backfills from suppressing daily portfolio refreshes.
+  const table = scope === 'sector' ? 'portfolio_sector_refresh_state' : 'portfolio_refresh_state';
+  const existing = initialized.get(db) || new Set();
+  if (!existing.has(table)) {
+    await db.prepare(REFRESH_STATE_SCHEMA.replace('portfolio_refresh_state', table)).run();
+    existing.add(table);
+    initialized.set(db, existing);
   }
   const started = now();
   const token = newToken();
   // One atomic statement claims an expired lease only outside the cooldown.
   const claim = await db.prepare(`
-    INSERT INTO portfolio_refresh_state (id, lease_token, lease_until)
+    INSERT INTO ${table} (id, lease_token, lease_until)
     VALUES (1, ?, ?)
     ON CONFLICT(id) DO UPDATE SET lease_token = excluded.lease_token,
       lease_until = excluded.lease_until
-    WHERE portfolio_refresh_state.lease_until <= ?
-      AND portfolio_refresh_state.next_allowed_at <= ?
+    WHERE ${table}.lease_until <= ?
+      AND ${table}.next_allowed_at <= ?
   `).bind(token, started + LEASE_MS, started, started).run();
 
   if (!claim.meta?.changes) {
-    const state = await db.prepare('SELECT * FROM portfolio_refresh_state WHERE id = 1').first();
+    const state = await db.prepare(`SELECT * FROM ${table} WHERE id = 1`).first();
     const inProgress = state.lease_until > started;
     return {
       status: inProgress ? 202 : state.prices_json ? 200 : 503,
@@ -62,7 +67,7 @@ export async function guardedPortfolioRefresh(db, refresh, {
     const completed = now();
     const refreshedAt = new Date(completed).toISOString();
     const updated = await db.prepare(`
-      UPDATE portfolio_refresh_state SET lease_token = NULL, lease_until = 0,
+      UPDATE ${table} SET lease_token = NULL, lease_until = 0,
         next_allowed_at = ?, refreshed_at = ?, prices_json = ?
       WHERE id = 1 AND lease_token = ?
     `).bind(completed + (prices.failed.length ? FAILURE_COOLDOWN_MS : COOLDOWN_MS), refreshedAt, JSON.stringify(publicPrices), token).run();
@@ -72,7 +77,7 @@ export async function guardedPortfolioRefresh(db, refresh, {
     return { status: 200, body: { ok: true, cached: false, inProgress: false, refreshedAt, prices: publicPrices } };
   } catch (error) {
     const updated = await db.prepare(`
-      UPDATE portfolio_refresh_state SET lease_token = NULL, lease_until = 0,
+      UPDATE ${table} SET lease_token = NULL, lease_until = 0,
         next_allowed_at = ?, prices_json = NULL
       WHERE id = 1 AND lease_token = ?
     `).bind(now() + FAILURE_COOLDOWN_MS, token).run();

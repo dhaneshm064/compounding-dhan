@@ -167,15 +167,18 @@ async function rebaseMissingCandles(env, ticker, symbol, split, rows) {
  * self-heals recent missing/corrected candles without rewriting years of
  * unchanged history. Pass full:true only for an intentional repair/backfill.
  */
-export async function fetchAndStorePrices(env, { years = 3, full = false, overlapDays = 10 } = {}) {
+export async function fetchAndStorePrices(env, { years = 3, full = false, overlapDays = 10, riskOnly = false } = {}) {
   const fetchedAt = new Date().toISOString();
   let rowsWritten = 0;
   const failed = [];
   const targets = new Map();
-  for (const ticker of Object.values(TRACKED_STOCKS)) targets.set(ticker, 'stock');
-  for (const ticker of PEER_TICKERS) targets.set(ticker, 'peer');
-  const analysisIndices = [NIFTY_500_TICKER, ...Object.values(SECTOR_INDEX_TICKERS), ...Object.keys(RISK_OFFICIAL_INDICES)];
-  for (const ticker of [...Object.values(BENCHMARK_TICKERS), ...analysisIndices]) targets.set(ticker, 'benchmark');
+  if (!riskOnly) {
+    for (const ticker of Object.values(TRACKED_STOCKS)) targets.set(ticker, 'stock');
+    for (const ticker of PEER_TICKERS) targets.set(ticker, 'peer');
+    const analysisIndices = [NIFTY_500_TICKER, ...Object.values(SECTOR_INDEX_TICKERS)];
+    for (const ticker of [...Object.values(BENCHMARK_TICKERS), ...analysisIndices]) targets.set(ticker, 'benchmark');
+  }
+  for (const ticker of Object.keys(RISK_OFFICIAL_INDICES)) targets.set(ticker, 'benchmark');
   const coverageByTicker = new Map();
   const firstTrade = await env.DB.prepare('SELECT MIN(trade_date) AS date FROM trades').first();
   const historyStart = new Date(Date.now() - years * YEAR_SECONDS * 1000).toISOString().slice(0, 10);

@@ -130,3 +130,20 @@ test('expired leases recover and old owners cannot overwrite the new result', as
     assert.equal(cached.body.prices.rowsWritten, 9);
   } finally { f.close(); }
 });
+
+test('sector-only refresh has its own shared cooldown, independent of full refresh', async () => {
+  const f = fixture();
+  let fullCalls = 0, sectorCalls = 0;
+  const full = async () => { fullCalls++; return good(); };
+  const sector = async () => { sectorCalls++; return { prices: { rowsWritten: 4, failed: [] } }; };
+  try {
+    await guardedPortfolioRefresh(f.db, full, f.options);
+    const first = await guardedPortfolioRefresh(f.db, sector, { ...f.options, scope: 'sector' });
+    assert.equal(first.body.cached, false);
+    assert.equal(first.body.prices.rowsWritten, 4);
+    assert.equal((await guardedPortfolioRefresh(f.db, full, f.options)).body.prices.rowsWritten, 1);
+    assert.equal((await guardedPortfolioRefresh(f.db, sector, { ...f.options, scope: 'sector' })).body.cached, true);
+    assert.equal(fullCalls, 1);
+    assert.equal(sectorCalls, 1);
+  } finally { f.close(); }
+});
