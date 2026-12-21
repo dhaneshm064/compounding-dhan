@@ -208,7 +208,10 @@ export default {
       }
       if (url.pathname === '/api/portfolio/refresh') {
         if (request.method === 'POST') {
-          const result = await guardedPortfolioRefresh(env.DB, () => runScheduledRefresh(env));
+          const sectorOnly = url.searchParams.get('scope') === 'sector';
+          const result = sectorOnly
+            ? await guardedPortfolioRefresh(env.DB, async () => ({ prices: await fetchAndStorePrices(env, { riskOnly: true }) }), { scope: 'sector' })
+            : await guardedPortfolioRefresh(env.DB, () => runScheduledRefresh(env));
           return json(result.body, result.status, {
             ...cors,
             'Cache-Control': 'no-store',

@@ -108,3 +108,35 @@ test('refreshes the full cached price range once the feed confirms a split', asy
   assert.equal(requests[2].get('events'), null);
   assert.equal(Number(requests[2].get('period1')) * 1000, Date.parse('2026-10-27'));
 });
+
+test('sector-only refresh backfills precisely the four official risk benchmarks', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-21T12:00:00Z') });
+  const requests = [], writes = [];
+  const db = {
+    prepare(sql) {
+      let values;
+      return {
+        bind(...args) { values = args; return this; },
+        async first() { return { date: '2026-07-01' }; },
+        async all() { return { results: [] }; },
+        get values() { return values; },
+      };
+    },
+    async batch(statements) {
+      writes.push(...statements.map(statement => statement.values));
+      return statements.map(() => ({ meta: { changes: 1 } }));
+    },
+  };
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.ok(options?.body, 'only official index history is requested');
+    const info = JSON.parse(JSON.parse(options.body).cinfo);
+    requests.push(info);
+    return { ok: true, json: async () => [{ INDEX_NAME: info.indexName, HistoricalDate: '21 Dec 2026', CLOSE: '1234.56' }] };
+  });
+  const result = await fetchAndStorePrices({ DB: db }, { riskOnly: true });
+  assert.deepEqual(requests.map(info => info.indexName).sort(), ['NIFTY CHEMICALS', 'NIFTY INDIA RAILWAYS PSU', 'NIFTY METAL', 'NIFTY POWER']);
+  assert.ok(requests.every(info => info.startDate === '24-Jun-2026'));
+  assert.deepEqual(writes.map(values => values[0]).sort(), ['INDEX:NIFTY_CHEMICALS', 'INDEX:NIFTY_POWER', 'INDEX:NIFTY_RAILWAYS_PSU', '^CNXMETAL']);
+  assert.ok(writes.every(values => values[1] === 'benchmark' && values[6] === 1234.56));
+  assert.deepEqual(result, { rowsWritten: 4, failed: [] });
+});
