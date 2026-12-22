@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-21T22:54:37.838Z",
+  "generatedAt": "2026-12-22T21:20:01.886Z",
   "dataThrough": {
-    "NSE": "2026-12-21",
+    "NSE": "2026-12-22",
     "BSE": "2026-12-11"
   },
   "source": {
     "rows": "public/data/flows"
   },
-  "rows": 219100,
+  "rows": 219106,
   "whales": [
     {
       "clientName": "GRAVITON RESEARCH CAPITAL LLP",
@@ -76,11 +76,11 @@
       "clientName": "SBI MUTUAL FUND",
       "clientKey": "SBI MUTUAL FUND",
       "type": "mutual-fund",
-      "deals": 262,
-      "stocks": 131,
-      "buyValue": 641153687642.96,
+      "deals": 263,
+      "stocks": 132,
+      "buyValue": 648260129642.96,
       "sellValue": 98474383750,
-      "lastActivity": "2026-12-18",
+      "lastActivity": "2026-12-22",
       "matchedTrades": 38,
       "matchedLots": 38,
       "sameDayMatchedLots": 31,
